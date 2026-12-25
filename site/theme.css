@@ -1,0 +1,51 @@
+/* NEXT-8's pages: the instrument's own front. A pale plate, black bands, a red LED window, keys with a lamp each. SPDX-License-Identifier: MPL-2.0 */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(FONTS/Barlow-400.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(FONTS/Barlow-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 600; font-display: swap; src: url(FONTS/BarlowSemiCondensed-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 700; font-display: swap; src: url(FONTS/BarlowSemiCondensed-700.woff2) format("woff2"); }
+:root { --navy: #c1c5c8; --hi: #d9dcde; --lo: #b2b6b9; --deep: #1d1f22; --print: #17191b; --soft: #3f4448; --orange: #17191b; --ink: #eceeef; --sil: #e3e7ee; --sil2: #cad1df; --red: #ff282c; --black: #0a0a0c; --amber: #b3180c; color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #b2b6b9; }
+body { margin: 0; color: var(--print); font: 17px/1.55 Barlow, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"), linear-gradient(var(--hi), var(--navy) 46rem, #b2b6b9); }
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3, .key, .tag, button, .name { font-family: BarlowSC, "Arial Narrow", Arial, sans-serif; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; max-width: 60ch; }
+a { color: inherit; text-decoration-color: #d8281a; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+.small { font-size: 15px; color: var(--soft); }
+/* a section: an orange line over it, its name in the band the panel uses */
+.sec { border-top: 2px solid var(--orange); padding: 0 0 26px; margin: 0; }
+.tag { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 700; font-size: 20px; padding: 3px 14px 4px; margin: 0 0 18px; }
+.num { color: #b3180c; margin-right: 6px; } .tag .num { color: #ff6a58; }
+/* the panel's head: the LED window, the name and the tempo beside it; and a section with its two knobs */
+.front { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.head { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.led { flex: none; align-self: stretch; display: flex; align-items: center; width: min(50%, 20rem); background: var(--black); border-radius: 8px; padding: 13px 14px 12px; box-shadow: 0 0 0 3px #8894a2, 0 0 0 4px #5b6167, inset 0 3px 9px #000; }
+.led svg { display: block; width: 100%; height: auto; overflow: visible; }
+.name { min-width: 0; font-weight: 700; font-size: clamp(27px, 5.2vw, 46px); line-height: 1.08; } .name small { display: block; font-size: .56em; margin-top: .34em; letter-spacing: .01em; } .name small i { font-style: normal; color: #b3180c; margin-right: .38em; }
+.filter { background: var(--orange); border-radius: 9px; box-shadow: 0 0 0 3px var(--deep); padding: 0 4px 4px; display: flex; flex-direction: column; min-width: 0; }
+.filter b { font: 700 15px/1 BarlowSC, Arial, sans-serif; letter-spacing: .12em; color: var(--ink); padding: 7px 9px 6px; }
+.filter div { flex: 1; background: linear-gradient(var(--sil), var(--sil2)); border-radius: 0 0 6px 6px; padding: 4px 6px 2px; display: flex; align-items: center; } .filter canvas { display: block; width: 100%; aspect-ratio: 300 / 132; }
+/* a black key with its light */
+.key, .plain, #go { font-weight: 700; font-size: 19px; line-height: 1.2; display: inline-block; position: relative; min-height: 58px; padding: 22px 24px 13px; border: 0; border-radius: 7px; cursor: pointer; text-align: center; text-decoration: none; color: #fff;
+  background: linear-gradient(#474d53, #24282c 48%, #15181b); box-shadow: 0 0 0 2px #06090c, inset 0 1px 0 rgba(255, 255, 255, .26), 0 5px 7px 1px rgba(0, 0, 0, .38); }
+.key::before, .plain::before, #go::before { content: ""; position: absolute; top: 5px; left: 50%; width: 40px; height: 6px; margin-left: -20px; border-radius: 2px; background: #4d1013; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .5); }
+.key.on::before, #go.on::before, .key:hover::before, button:not(:disabled):hover::before { background: #ff4a48; box-shadow: 0 0 12px 1px var(--red), inset 0 0 2px #ffd0cc; }
+.key:active, button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .55; cursor: default; }
+/* the pads: white and black keys, a lamp at the top of each */
+.pad { appearance: none; border: 0; padding: 0; aspect-ratio: 100 / 128; width: 100%; display: block; position: relative; cursor: pointer; border-radius: 6px; background: linear-gradient(#f4f5f6, #e6e8ea 78%, #c9cccf 79%, #dfe1e3); box-shadow: 0 0 0 2px #17191b, 0 4px 5px 1px rgba(0, 0, 0, .3); }
+.pad:nth-child(3n + 2) { background: linear-gradient(#2d3034, #1f2225 78%, #0d0e10 79%, #24272a); }
+.pad::before { content: ""; position: absolute; top: 11%; left: 50%; width: 46%; height: 7%; min-height: 4px; margin-left: -23%; border-radius: 2px; background: #7c2a24; }
+.pad.on::before, .pad.now::before { background: #ff3a28; box-shadow: 0 0 9px 1px #ff3a28; }
+.pad span { position: absolute; left: 0; right: 0; bottom: 26%; text-align: center; color: #17191b; font: 700 clamp(15px, 2.4vw, 22px)/1 BarlowSC, Arial, sans-serif; } .pad:nth-child(3n + 2) span { color: #fff; }
+.row16 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .row16 > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; border-bottom: 2px solid var(--orange); padding-bottom: 7px; } .row16 .pad { cursor: default; }
+/* the series' sign: a box, one half of it filled */
+.half { font-family: BarlowSC, Arial, sans-serif; font-weight: 700; letter-spacing: .04em; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+.half svg { width: 25px; height: 25px; flex: none; }
+[hidden] { display: none !important; }
+.boxes a, .more { color: #eceeef; } .boxes a .small { color: #c3c8cc; } #log, textarea { color: #d5d9dc !important; }
+@media (max-width: 36rem) { .head { gap: 14px; } .led { padding: 9px 10px; } .filter canvas { max-width: 17rem; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

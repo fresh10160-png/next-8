@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "hr.juso.next8"
     compileSdk = 35
-    defaultConfig { applicationId = "hr.juso.next8"; minSdk = 26; targetSdk = 35; versionCode = 3; versionName = "0.1.2" }
+    defaultConfig { applicationId = "hr.juso.next8"; minSdk = 26; targetSdk = 35; versionCode = 4; versionName = "0.1.3" }
     val key = file(System.getenv("NEXT8_KEY") ?: "../key.jks")      // your own key, not in the source
     signingConfigs { if (key.exists()) create("rel") { storeFile = key; storePassword = System.getenv("NEXT8_PASS"); keyAlias = "next8"; keyPassword = System.getenv("NEXT8_PASS") } }
     buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"); signingConfig = signingConfigs.findByName("rel") ?: signingConfigs.getByName("debug") } }

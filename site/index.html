@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXT-8: a mid-nineties groovebox from an FM-1 and a phone</title>
+<meta name="description" content="A firmware for the M-VAVE FM-1 and an Android app that work as one groovebox of the nineties over a USB cable. Free and open source.">
+<meta name="theme-color" content="#27506d">
+<meta property="og:title" content="NEXT-8">
+<meta property="og:description" content="An FM-1 and an Android phone as one groovebox of the nineties.">
+<meta property="og:url" content="{{SITE}}">
+<meta property="og:image" content="{{SITE}}img/film-wide.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/*THEME*/
+header .wrap { padding-top: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 18px; }
+h1 { font-size: clamp(33px, 7.4vw, 58px); font-weight: 700; margin: 26px 0 10px; max-width: 20ch; }
+.lede { font-size: 20px; max-width: 46ch; margin: 0 0 24px; }
+.keys { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 34px; }
+.hero { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 3px #070b0f; margin: 0 0 34px; background: #000; }
+.film { display: block; width: 100%; max-width: 46rem; height: auto; border-radius: 10px; box-shadow: 0 0 0 3px #070b0f; margin: 0 0 14px; background: #000; }
+.steps { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.steps h3, .two h3 { font-size: 22px; margin: 0 0 6px; }
+.demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 20px 0 14px; }
+.shots { display: grid; grid-template-columns: minmax(0, 2.22fr) minmax(0, 1fr); gap: 16px; align-items: start; margin: 0 0 20px; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 3px #070b0f; }
+.shots .px { image-rendering: pixelated; }
+.two { display: grid; gap: 8px 34px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.two p { margin-bottom: 1.1em; }
+dl { margin: 0; display: grid; gap: 12px 24px; grid-template-columns: max-content 1fr; }
+dt { font-weight: 600; } dd { margin: 0; max-width: 60ch; }
+.boxes { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.boxes a { display: block; text-decoration: none; background: var(--deep); border-radius: 8px; padding: 16px 18px; box-shadow: 0 0 0 2px var(--orange); }
+.boxes b { font: 700 27px/1.1 BarlowSC, Arial, sans-serif; display: block; }
+.big { font-size: 32px; margin: 0 0 12px; } .big svg { width: 38px; height: 38px; }
+footer { border-top: 2px solid var(--orange); padding: 18px 0 40px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; font-weight: 600; } nav a { padding: 6px 0; }
+@media (max-width: 36rem) { .front { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr; } .shots .px { width: 62%; } .demo { grid-template-columns: repeat(6, 1fr); } dl { display: block; } dd { margin: 0 0 14px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><a class="half" href="#halfbox">{{MARK}}HALFBOX</a><a href="{{REPO}}">Source</a></div>
+  <div class="front">
+    <div class="head" role="img" aria-label="NEXT-8, version {{VERSION}}"><div class="led" id="led"></div><div class="name"><span id="nm">NEXT-8</span><small id="vs"><i>VERSION</i>{{VERSION}}</small></div></div>
+    <div class="filter" aria-hidden="true"><b>REALTIME MODIFY</b><div><canvas id="k1"></canvas></div></div>
+  </div>
+  <h1>The nineties, in two halves</h1>
+  <p class="lede">Your FM-1 makes the sound. Your Android phone is the front panel. One USB cable makes them one instrument.</p>
+  <div class="keys"><a class="key on" href="install/">Install</a><a class="key" href="emu/">Try the FM-1 half in the browser</a></div>
+  <img class="hero" src="img/next-8.jpg" width="1600" height="1091" alt="NEXT-8, FM-1 plus phone: the front panel on a phone and the FM-1's screen beside it, lit in the dark">
+</div></header>
+<main class="wrap">
+  <section class="sec"><h2 class="tag">Listen</h2>
+    <div class="front"><div class="head" id="now" role="status" aria-label="No pattern playing"><div class="led" id="led2"></div><div class="name"><span id="nm2"></span><small id="bp2"></small></div></div>
+    <div class="filter" aria-hidden="true"><b>REALTIME MODIFY</b><div><canvas id="k2"></canvas></div></div></div>
+    <div class="demo" id="demo"></div>
+    <audio id="audio" preload="none" src="app/demo.mp3"></audio>
+    <p class="small">Twelve of the sixteen first patterns, rendered by the firmware's own code. A key plays one, the same key stops it.</p>
+  </section>
+  <section class="sec" id="watch"><h2 class="tag">Watch</h2>
+    <video class="film" controls playsinline preload="none" poster="img/film.jpg" width="1280" height="720" src="app/next-8.mp4"></video>
+    <p class="small">The Canon in D from an empty pattern, in eight steps and 75 seconds. Both screens are its own, filmed in the simulator.</p>
+  </section>
+  <section class="sec"><h2 class="tag">Put it together</h2>
+    <div class="steps">
+      <div><h3><span class="num">1</span> App</h3><p>Android 8 or newer. Android asks you to allow installs from the browser.</p><a class="key" href="app/{{APK}}" download>Download the app</a></div>
+      <div><h3><span class="num">2</span> Firmware</h3><p>The app puts it on the FM-1 over the same cable: tap the name NEXT-8, then Install. Or do it from Chrome or Edge.</p><a class="key" href="install/">Open the installer</a></div>
+      <div><h3><span class="num">3</span> Guide</h3><p>Press the ? key. Eight things to try, one touch at a time; it goes on when you have done it.</p><a class="key" href="manual/">Read the manual</a></div>
+    </div>
+  </section>
+  <section class="sec"><h2 class="tag">One instrument</h2>
+    <div class="shots"><img src="manual/img/phone.png" width="1600" height="720" loading="lazy" alt="The front on the phone: knobs, part keys, the LED window, the dial and sixteen pads"><img class="px" src="manual/img/fm1.png" width="240" height="240" loading="lazy" alt="The FM-1's screen: the same LED window, four knobs, the parts and the pads"></div>
+    <div class="two">
+      <div><h3>Take it apart as it plays</h3><p>Eight parts on eight keys, in and out with a touch. The same keys take out the kick, the snare or the hats alone.</p></div>
+      <div><h3>28 voices, 69 tones</h3><p>Basses, leads, stabs, pads, keys, voices and effects, and twelve rhythm sets, with a reverb or delay and a chorus or flanger.</p></div>
+      <div><h3>Phrases on the pads</h3><p>Hold a pad and a part of another pattern plays along, in time, up to eight at once.</p></div>
+      <div><h3>Timing you can bend</h3><p>A grid, 71 grooves or a shuffle over what you played. Your notes stay as they were.</p></div>
+      <div><h3>An arpeggiator with 34 styles</h3><p>Hold a chord and it runs, over up to three octaves each way, with accents.</p></div>
+      <div><h3>Notes you can see</h3><p>The phone adds a note view: tap one in, tap it out, drag it longer. Patterns are files you can keep and share.</p></div>
+    </div>
+  </section>
+  <section class="sec"><h2 class="tag">How close to an MC-303</h2><dl>
+    <dt>Documented</dt><dd>The front, its way of working, the parts, phrases, play quantize and Realtime Modify follow what Roland's owner's manual describes.</dd>
+    <dt>Measured</dt><dd>Levels, basses, bass drums and cymbals, on published recordings of an MC-303 and of the machines it took after.</dd>
+    <dt>Different</dt><dd>69 tones, not 448. The FM-1 keeps 21 patterns of yours, the phone as many as fit. The sounds come near in kind, not one by one.</dd>
+    <dt>Not Roland's</dt><dd>None of its samples, patterns, groove tables or code are in it. The drums are CC0, public domain or made here: <a href="{{REPO}}/blob/main/app/tools/shots/SOURCES.tsv">where from</a>.</dd>
+    <dt>Tested</dt><dd>{{TESTED}}</dd>
+  </dl></section>
+  <section class="sec" id="halfbox"><h2 class="half big" style="padding-top:22px">{{MARK}}HALFBOX</h2>
+    <p>Old grooveboxes, rebuilt as two halves. The FM-1 is one half of the box: the sound, the keys, four knobs. The phone is the other: the whole front panel, as the original had it. Free, open, one box at a time.</p>
+    <div class="boxes">
+      <a href="https://fresh10160-png.github.io/apm5/"><b>APM-5</b><span class="small">After the Yamaha AN200 of 2001</span></a>
+      <a href="https://fresh10160-png.github.io/triode/"><b>TRIODE</b><span class="small">After the Korg EMX-1 of 2003</span></a>
+      <a href="#led"><b>NEXT-8</b><span class="small">After the Roland MC-303 of 1996. You are here.</span></a>
+    </div>
+    <p style="margin-top:20px">They live in <a href="https://fresh10160-png.github.io/">fresh's playground for ungifted kids</a>, with a wavetable synth and a tape recorder.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <nav aria-label="Pages"><a href="install/">Install</a><a href="emu/">Emulator</a><a href="manual/">Manual</a><a href="{{REPO}}">Source</a><a href="firmware/{{PKG}}">{{PKG}}</a></nav>
+  <p class="small">You install it at your own risk; the installer can put M-VAVE's own firmware back. MPL-2.0. Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. Roland, MC-303, Yamaha, AN200, Korg, EMX-1, M-VAVE and FM-1 are names of their owners. NEXT-8 is not affiliated with any of them.</p>
+</div></footer>
+<script>
+/*PANEL*/
+const $ = i => document.getElementById(i), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* the start, as on the FM-1: the segments' test, numbers running, the name letter by letter while the filter opens */
+const k1 = knobs($("k1"), "img/"); leds($("led"), "{{VERSION}}"); k1(.72, .55);
+if (!still) { const nm = $("nm"), vs = $("vs"); let n = 0; nm.textContent = "\u00a0"; vs.style.visibility = "hidden"; leds($("led"), "8.8.8.8."); k1(0, 0);
+  const t = setInterval(() => { n++; const u = Math.min(1, n / 18), e = 1 - (1 - u) ** 3; k1(.72 * e, .55 * e); nm.textContent = "NEXT-8".slice(0, Math.max(0, n >> 1) - 1) || "\u00a0"; if (n > 3 && n < 14) leds($("led"), String(1000 + n * 7919 % 9000)); if (n === 14) { leds($("led"), "{{VERSION}}"); vs.style.visibility = ""; } if (n >= 18) clearInterval(t); }, 75); }
+/* twelve patterns, twelve keys */
+const D = {{DEMO}}, a = $("audio"), pads = [], k2 = knobs($("k2"), "img/"); let cur = -1;
+const show = () => { const d = D[cur]; leds($("led2"), d ? d[0] : "----"); $("nm2").textContent = d ? d[1] : "PRESS A KEY"; $("bp2").innerHTML = d ? "<i>BPM</i>" + d[2] + ".0" : "TO HEAR IT"; $("now").setAttribute("aria-label", d ? "Playing " + d[1] : "No pattern playing"); k2(d ? d[6] : .5, d ? d[7] : .5); pads.forEach((k, i) => { k.classList.toggle("on", i === cur); k.setAttribute("aria-pressed", i === cur); }); };
+D.forEach((d, i) => { const k = document.createElement("button"); k.type = "button"; k.className = "pad"; k.innerHTML = "<span>" + (i + 1) + "</span>"; k.setAttribute("aria-label", "Play " + d[1]); k.onclick = () => { if (cur === i) { a.pause(); cur = -1; } else { cur = i; const go = () => { a.currentTime = d[3] + .03; a.play(); }; a.readyState ? go() : (a.addEventListener("loadedmetadata", go, { once: true }), a.load()); } show(); }; pads.push(k); $("demo").append(k); });
+a.addEventListener("timeupdate", () => { if (cur >= 0 && !a.seeking) { const t = a.currentTime + .02, i = D.findIndex(d => t >= d[3] && t < d[3] + d[4]); if (i >= 0 && i !== cur) { cur = i; show(); } } }); a.addEventListener("ended", () => { cur = -1; show(); }); show();
+</script>
+</body>
+</html>

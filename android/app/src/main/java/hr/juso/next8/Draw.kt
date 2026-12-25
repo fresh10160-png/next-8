@@ -29,6 +29,8 @@ class Draw(private val f5: Typeface, private val f6: Typeface, private val f7: T
     private fun put(b: Bitmap, a: Int, e: Int, f: Int, g: Int, x: Float, y: Float, x2: Float, y2: Float) { if (x2 - x < .01f || y2 - y < .01f) return; sr.set(a, e, f, g); dr.set(x, y, x2, y2); c.drawBitmap(b, sr, dr, bp) }
     fun all(b: Bitmap, x: Float, y: Float, w: Float, h: Float, al: Int = 255) { bp.alpha = al; put(b, 0, 0, b.width, b.height, x, y, x + w, y + h); bp.alpha = 255 }
     /** the body: plain silver, lighter above */
+    /** the sign of the HALFBOX series, a box with one half filled: s high, from x on */
+    fun series(x: Float, y: Float, s: Float) { rect(x, y - s / 2, s * .46f, s, C.INK); val t = s * .13f; frame(x + s * .58f + t / 2, y - s / 2 + t / 2, s * .42f - t, s - t, C.INK, t) }
     fun plate(W: Float) { p.style = Paint.Style.FILL; p.color = -1; p.shader = LinearGradient(0f, 0f, 0f, 540f, 0xFFD3D6D8.toInt(), 0xFFB2B6B9.toInt(), Shader.TileMode.CLAMP); c.drawRect(0f, 0f, W, 540f, p); p.shader = null }
     fun knob(cx: Float, cy: Float, rad: Float, v: Float, mid: Boolean) { val s = rad / 1.62f * 5.2f; all(sk.knob, cx - s / 2, cy - s / 2, s, s); c.save(); c.rotate(-135f + 270f * v, cx, cy); all(sk.ptr, cx - s / 2, cy - s / 2, s, s); c.restore() }
     fun ticks(cx: Float, cy: Float, rad: Float, mid: Boolean) { for (i in 0..10) { val a = Math.toRadians(135.0 + 27.0 * i); val q = cos(a).toFloat(); val s = sin(a).toFloat(); val o = rad * 1.30f; p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.BUTT; p.shader = null; p.strokeWidth = 1.8f; p.color = C.INK; c.drawLine(cx + q * rad * 1.17f, cy + s * rad * 1.15f, cx + q * o, cy + s * o, p) }

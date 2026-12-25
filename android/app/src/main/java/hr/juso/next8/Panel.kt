@@ -115,7 +115,7 @@ class Panel(ctx: Context, private val link: Link, private val host: Host) : View
         d.rect(kx(132f), 166f, kx(577f), 2f, C.INK); for ((i, n) in listOf("BD", "SD", "HH", "CLP", "CYM", "TOM/PERC", "HIT", "OTHERS").withIndex()) d.text(n, kx(167f + i * 73f), 245f, 12f, C.INK, w = 6); for (i in 0..7) d.text(if (i == 0) "R" else "$i", kx(167f + i * 73f), 179.4f, 17f, C.INK)
         for ((i, n) in listOf("TEMPO", "PTN SET", "PTN/\nSONG", "RPS SET", "TONE").withIndex()) n.split('\n').forEachIndexed { j, q -> d.text(q, kx(739f + i * 46.5f), 187f + j * 12f, 11f, C.INK, max = kx(44f)) }
         d.text("SELECT", kx(832f), 229f, 13f, C.INK, max = kx(60f)); d.text("VALUE", kx(902f), 364f, 13f, C.INK, 0)
-        d.text("NEXT-8", kx(1130f), 236f, 27f, C.INK, w = 8, max = kx(112f), sp = .018f); d.text("HALFBOX", kx(1130f), 256f, 11f, C.INK, w = 6, sp = .218f)
+        d.text("NEXT-8", kx(1130f), 236f, 27f, C.INK, w = 8, max = kx(112f), sp = .018f); val hw = d.width("HALFBOX", 12f, 7, .16f) + 17f; d.series(kx(1130f) - hw / 2, 256.4f, 12f); d.text("HALFBOX", kx(1130f) - hw / 2 + 17f, 256.4f, 12f, C.INK, 0, sp = .16f)
         d.rect(kx(130f), 386f, kx(970f), 20f, C.INK, 3f)
         for (w in wd) w.print(); face = b; return b }
     // ------------------------------------------------------------------- the display
@@ -133,7 +133,8 @@ class Panel(ctx: Context, private val link: Link, private val host: Host) : View
         if (st != null && !guiding && !helping) { val a = kx(1149f); d.text("PADS:", a, 388f, 9.5f, 0xFF4A4D50.toInt(), w = 6, sp = .06f); d.text(padsAre(st), a, 400f, 12f, C.INK, max = kx(76f)) }
         if (st != null && !asked) { asked = true; if (host.first()) open(Page.GUIDE) }
         if (page == Page.TONES) { val k = (st?.part ?: 0) * 100 + if (tcat >= 0) tcat else Tables.TCAT[Pattern.tone(link.pat, st?.part ?: 0).coerceIn(Tables.TCAT.indices)]; if (k != popKey) { popKey = k; refresh() } }
-        if (page != Page.NONE) { d.rect(kx(126f), 6f, kx(1068f), 376f, 0x70000000, 8f); d.glass(kx(130f), 10f, kx(1060f), 368f); for (w in pop) w.draw(); extra() }
+        if (page != Page.NONE) { val v0 = wd[0]; d.rect(kx(10f), 8f, kx(116f), 150f, 0xFFCFD2D4.toInt()); d.frame(kx(12f) + 1, 11f, kx(106f) - 2, 144f, C.INK, 2f, 5f); d.path.rewind(); d.path.addRoundRect(RectF(kx(12f), 10f, kx(118f), 31f), floatArrayOf(6f, 6f, 6f, 6f, 0f, 0f, 0f, 0f), Path.Direction.CW); d.fill(C.INK); d.text("VOLUME", kx(65f), 20.8f, 12f, -1, w = 6, sp = .08f); cv.save(); cv.translate(kx(15f), 0f); v0.print(); v0.draw(); cv.restore()
+            d.rect(kx(126f), 6f, kx(1068f), 376f, 0x70000000, 8f); d.glass(kx(130f), 10f, kx(1060f), 368f); for (w in pop) w.draw(); extra() }
         if (task != null || helping) { guideTick(); val q = task; if (helping) helpOf?.let { ring(it) } else if (q != null && stepAt < q.steps.size) for (n in q.steps[stepAt].at) mark(n)?.let { ring(it) }; bar() }
         cv.restore(); if (fwRun || (st?.playing == true) || t() - saidAt < 3100) postInvalidateOnAnimation() }
 

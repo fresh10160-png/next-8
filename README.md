@@ -1,5 +1,7 @@
 # NEXT-8
 
+![NEXT-8: the front on a phone, the FM-1's screen beside it](docs/img/cover.jpg)
+
 A mid-nineties groovebox for the M-VAVE FM-1 and an Android phone, played as one instrument. Third in the HALFBOX series, after
 [APM-5](https://github.com/fresh10160-png/apm5) and [TRIODE](https://github.com/fresh10160-png/triode).
 The FM-1 makes the sound and plays on its own; the phone is the whole front panel.
@@ -20,6 +22,8 @@ The FM-1 makes the sound and plays on its own; the phone is the whole front pane
 
 It is a big firmware: it takes the place of the one on the FM-1 and of the patterns and sounds that one keeps there. Save those first.
 Going back is installing the other firmware again.
+
+[Manual](app/docs/MANUAL.md)
 
 ## Build
 
