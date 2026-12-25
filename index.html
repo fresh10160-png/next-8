@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXT-8: a mid-nineties groovebox from an FM-1 and a phone</title>
+<meta name="description" content="A firmware for the M-VAVE FM-1 and an Android app that work as one groovebox of the nineties over a USB cable. Free and open source.">
+<meta name="theme-color" content="#27506d">
+<meta property="og:title" content="NEXT-8">
+<meta property="og:description" content="An FM-1 and an Android phone as one groovebox of the nineties.">
+<meta property="og:url" content="https://fresh10160-png.github.io/next-8/">
+<meta property="og:image" content="https://fresh10160-png.github.io/next-8/img/film-wide.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* NEXT-8's pages: the instrument's own front. A pale plate, black bands, a red LED window, keys with a lamp each. SPDX-License-Identifier: MPL-2.0 */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/Barlow-400.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/Barlow-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 600; font-display: swap; src: url(fonts/BarlowSemiCondensed-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 700; font-display: swap; src: url(fonts/BarlowSemiCondensed-700.woff2) format("woff2"); }
+:root { --navy: #c1c5c8; --hi: #d9dcde; --lo: #b2b6b9; --deep: #1d1f22; --print: #17191b; --soft: #3f4448; --orange: #17191b; --ink: #eceeef; --sil: #e3e7ee; --sil2: #cad1df; --red: #ff282c; --black: #0a0a0c; --amber: #b3180c; color-scheme: light; }
+* { box-sizing: border-box; }
+html { background: #b2b6b9; }
+body { margin: 0; color: var(--print); font: 17px/1.55 Barlow, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"), linear-gradient(var(--hi), var(--navy) 46rem, #b2b6b9); }
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3, .key, .tag, button, .name { font-family: BarlowSC, "Arial Narrow", Arial, sans-serif; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; max-width: 60ch; }
+a { color: inherit; text-decoration-color: #d8281a; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+.small { font-size: 15px; color: var(--soft); }
+/* a section: an orange line over it, its name in the band the panel uses */
+.sec { border-top: 2px solid var(--orange); padding: 0 0 26px; margin: 0; }
+.tag { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 700; font-size: 20px; padding: 3px 14px 4px; margin: 0 0 18px; }
+.num { color: #b3180c; margin-right: 6px; } .tag .num { color: #ff6a58; }
+/* the panel's head: the LED window, the name and the tempo beside it; and a section with its two knobs */
+.front { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.head { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.led { flex: none; align-self: stretch; display: flex; align-items: center; width: min(50%, 20rem); background: var(--black); border-radius: 8px; padding: 13px 14px 12px; box-shadow: 0 0 0 3px #8894a2, 0 0 0 4px #5b6167, inset 0 3px 9px #000; }
+.led svg { display: block; width: 100%; height: auto; overflow: visible; }
+.name { min-width: 0; font-weight: 700; font-size: clamp(27px, 5.2vw, 46px); line-height: 1.08; } .name small { display: block; font-size: .56em; margin-top: .34em; letter-spacing: .01em; } .name small i { font-style: normal; color: #b3180c; margin-right: .38em; }
+.filter { background: var(--orange); border-radius: 9px; box-shadow: 0 0 0 3px var(--deep); padding: 0 4px 4px; display: flex; flex-direction: column; min-width: 0; }
+.filter b { font: 700 15px/1 BarlowSC, Arial, sans-serif; letter-spacing: .12em; color: var(--ink); padding: 7px 9px 6px; }
+.filter div { flex: 1; background: linear-gradient(var(--sil), var(--sil2)); border-radius: 0 0 6px 6px; padding: 4px 6px 2px; display: flex; align-items: center; } .filter canvas { display: block; width: 100%; aspect-ratio: 300 / 132; }
+/* a black key with its light */
+.key, .plain, #go { font-weight: 700; font-size: 19px; line-height: 1.2; display: inline-block; position: relative; min-height: 58px; padding: 22px 24px 13px; border: 0; border-radius: 7px; cursor: pointer; text-align: center; text-decoration: none; color: #fff;
+  background: linear-gradient(#474d53, #24282c 48%, #15181b); box-shadow: 0 0 0 2px #06090c, inset 0 1px 0 rgba(255, 255, 255, .26), 0 5px 7px 1px rgba(0, 0, 0, .38); }
+.key::before, .plain::before, #go::before { content: ""; position: absolute; top: 5px; left: 50%; width: 40px; height: 6px; margin-left: -20px; border-radius: 2px; background: #4d1013; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .5); }
+.key.on::before, #go.on::before, .key:hover::before, button:not(:disabled):hover::before { background: #ff4a48; box-shadow: 0 0 12px 1px var(--red), inset 0 0 2px #ffd0cc; }
+.key:active, button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .55; cursor: default; }
+/* the pads: white and black keys, a lamp at the top of each */
+.pad { appearance: none; border: 0; padding: 0; aspect-ratio: 100 / 128; width: 100%; display: block; position: relative; cursor: pointer; border-radius: 6px; background: linear-gradient(#f4f5f6, #e6e8ea 78%, #c9cccf 79%, #dfe1e3); box-shadow: 0 0 0 2px #17191b, 0 4px 5px 1px rgba(0, 0, 0, .3); }
+.pad:nth-child(3n + 2) { background: linear-gradient(#2d3034, #1f2225 78%, #0d0e10 79%, #24272a); }
+.pad::before { content: ""; position: absolute; top: 11%; left: 50%; width: 46%; height: 7%; min-height: 4px; margin-left: -23%; border-radius: 2px; background: #7c2a24; }
+.pad.on::before, .pad.now::before { background: #ff3a28; box-shadow: 0 0 9px 1px #ff3a28; }
+.pad span { position: absolute; left: 0; right: 0; bottom: 26%; text-align: center; color: #17191b; font: 700 clamp(15px, 2.4vw, 22px)/1 BarlowSC, Arial, sans-serif; } .pad:nth-child(3n + 2) span { color: #fff; }
+.row16 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .row16 > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; border-bottom: 2px solid var(--orange); padding-bottom: 7px; } .row16 .pad { cursor: default; }
+/* the series' sign: a box, one half of it filled */
+.half { font-family: BarlowSC, Arial, sans-serif; font-weight: 700; letter-spacing: .04em; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+.half svg { width: 25px; height: 25px; flex: none; }
+[hidden] { display: none !important; }
+.boxes a, .more { color: #eceeef; } .boxes a .small { color: #c3c8cc; } #log, textarea { color: #d5d9dc !important; }
+@media (max-width: 36rem) { .head { gap: 14px; } .led { padding: 9px 10px; } .filter canvas { max-width: 17rem; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* a version not yet tried on the real thing says so first */
+.test { border: 2px solid currentColor; border-radius: 6px; padding: 12px 16px; margin: 0 0 24px; max-width: 60ch; }
+
+header .wrap { padding-top: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 18px; }
+h1 { font-size: clamp(33px, 7.4vw, 58px); font-weight: 700; margin: 26px 0 10px; max-width: 20ch; }
+.lede { font-size: 20px; max-width: 46ch; margin: 0 0 24px; }
+.keys { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 34px; }
+.hero { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 3px #070b0f; margin: 0 0 34px; background: #000; }
+.film { display: block; width: 100%; max-width: 46rem; height: auto; border-radius: 10px; box-shadow: 0 0 0 3px #070b0f; margin: 0 0 14px; background: #000; }
+.steps { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.steps h3, .two h3 { font-size: 22px; margin: 0 0 6px; }
+.demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 20px 0 14px; }
+.shots { display: grid; grid-template-columns: minmax(0, 2.22fr) minmax(0, 1fr); gap: 16px; align-items: start; margin: 0 0 20px; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 3px #070b0f; }
+.shots .px { image-rendering: pixelated; }
+.two { display: grid; gap: 8px 34px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.two p { margin-bottom: 1.1em; }
+dl { margin: 0; display: grid; gap: 12px 24px; grid-template-columns: max-content 1fr; }
+dt { font-weight: 600; } dd { margin: 0; max-width: 60ch; }
+.boxes { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.boxes a { display: block; text-decoration: none; background: var(--deep); border-radius: 8px; padding: 16px 18px; box-shadow: 0 0 0 2px var(--orange); }
+.boxes b { font: 700 27px/1.1 BarlowSC, Arial, sans-serif; display: block; }
+.big { font-size: 32px; margin: 0 0 12px; } .big svg { width: 38px; height: 38px; }
+footer { border-top: 2px solid var(--orange); padding: 18px 0 40px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; font-weight: 600; } nav a { padding: 6px 0; }
+@media (max-width: 36rem) { .front { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr; } .shots .px { width: 62%; } .demo { grid-template-columns: repeat(6, 1fr); } dl { display: block; } dd { margin: 0 0 14px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><a class="half" href="#halfbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9v20H2z" fill="currentColor"/><path d="M14.25 3.25h6.5v17.5h-6.5z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>HALFBOX</a><a href="https://github.com/fresh10160-png/next-8">Source</a></div>
+  <div class="front">
+    <div class="head" role="img" aria-label="NEXT-8, version 0.1.2"><div class="led" id="led"></div><div class="name"><span id="nm">NEXT-8</span><small id="vs"><i>VERSION</i>0.1.2</small></div></div>
+    <div class="filter" aria-hidden="true"><b>REALTIME MODIFY</b><div><canvas id="k1"></canvas></div></div>
+  </div>
+  <h1>The nineties, in two halves</h1>
+  <p class="lede">Your FM-1 makes the sound. Your Android phone is the front panel. One USB cable makes them one instrument.</p>
+  <p class="test" id="test"><b>This is a test version.</b> It runs in a simulator and on an emulated FM-1. Nobody has tried it on a real one yet. It takes the place of the firmware on your FM-1 and of what that one has saved there, so back that up first. Tell us what goes wrong: <a href="https://github.com/fresh10160-png/next-8/issues">issues</a>.</p>
+  <div class="keys"><a class="key on" href="install/">Install</a><a class="key" href="emu/">Try the FM-1 half in the browser</a></div>
+  <img class="hero" src="img/next-8.jpg" width="1600" height="1091" alt="NEXT-8, FM-1 plus phone: the front panel on a phone and the FM-1's screen beside it, lit in the dark">
+</div></header>
+<main class="wrap">
+  <section class="sec"><h2 class="tag">Listen</h2>
+    <div class="front"><div class="head" id="now" role="status" aria-label="No pattern playing"><div class="led" id="led2"></div><div class="name"><span id="nm2"></span><small id="bp2"></small></div></div>
+    <div class="filter" aria-hidden="true"><b>REALTIME MODIFY</b><div><canvas id="k2"></canvas></div></div></div>
+    <div class="demo" id="demo"></div>
+    <audio id="audio" preload="none" src="app/demo.mp3"></audio>
+    <p class="small">Twelve of the sixteen first patterns, rendered by the firmware's own code. A key plays one, the same key stops it.</p>
+  </section>
+  <section class="sec" id="watch"><h2 class="tag">Watch</h2>
+    <video class="film" controls playsinline preload="none" poster="img/film.jpg" width="1280" height="720" src="app/next-8.mp4"></video>
+    <p class="small">Warehouse, a rave track from an empty pattern, in eight steps and 65 seconds: a breakbeat, a bass that grinds, a stab, a hoover, the drop. Both screens are its own, filmed in the simulator.</p>
+  </section>
+  <section class="sec"><h2 class="tag">Put it together</h2>
+    <div class="steps">
+      <div><h3><span class="num">1</span> App</h3><p>Android 8 or newer. Android asks you to allow installs from the browser.</p><a class="key" href="app/NEXT-8-0.1.3.apk" download>Download the app</a></div>
+      <div><h3><span class="num">2</span> Firmware</h3><p>The app puts it on the FM-1 over the same cable: tap the name NEXT-8, then Install. Or do it from Chrome or Edge.</p><a class="key" href="install/">Open the installer</a></div>
+      <div><h3><span class="num">3</span> Guide</h3><p>Press the ? key. Eight things to try, one touch at a time; it goes on when you have done it.</p><a class="key" href="manual/">Read the manual</a></div>
+    </div>
+  </section>
+  <section class="sec"><h2 class="tag">One instrument</h2>
+    <div class="shots"><img src="manual/img/phone.png" width="1600" height="720" loading="lazy" alt="The front on the phone: knobs, part keys, the LED window, the dial and sixteen pads"><img class="px" src="manual/img/fm1.png" width="240" height="240" loading="lazy" alt="The FM-1's screen: the same LED window, four knobs, the parts and the pads"></div>
+    <div class="two">
+      <div><h3>Take it apart as it plays</h3><p>Eight parts on eight keys, in and out with a touch. The same keys take out the kick, the snare or the hats alone.</p></div>
+      <div><h3>28 voices, 69 tones</h3><p>Basses, leads, stabs, pads, keys, voices and effects, and twelve rhythm sets, with a reverb or delay and a chorus or flanger.</p></div>
+      <div><h3>Phrases on the pads</h3><p>Hold a pad and a part of another pattern plays along, in time, up to eight at once.</p></div>
+      <div><h3>Timing you can bend</h3><p>A grid, 71 grooves or a shuffle over what you played. Your notes stay as they were.</p></div>
+      <div><h3>An arpeggiator with 34 styles</h3><p>Hold a chord and it runs, over up to three octaves each way, with accents.</p></div>
+      <div><h3>Notes you can see</h3><p>The phone adds a note view: tap one in, tap it out, drag it longer. Patterns are files you can keep and share.</p></div>
+    </div>
+  </section>
+  <section class="sec"><h2 class="tag">How close to an MC-303</h2><dl>
+    <dt>Documented</dt><dd>The front, its way of working, the parts, phrases, play quantize and Realtime Modify follow what Roland's owner's manual describes.</dd>
+    <dt>Measured</dt><dd>Levels, basses, bass drums and cymbals, on published recordings of an MC-303 and of the machines it took after.</dd>
+    <dt>Different</dt><dd>69 tones, not 448. The FM-1 keeps 21 patterns of yours, the phone as many as fit. The sounds come near in kind, not one by one.</dd>
+    <dt>Not Roland's</dt><dd>None of its samples, patterns, groove tables or code are in it. The drums are CC0, public domain or made here: <a href="https://github.com/fresh10160-png/next-8/blob/main/app/tools/shots/SOURCES.tsv">where from</a>.</dd>
+    <dt>Tested</dt><dd>In a simulator, on an emulation of the FM-1's chip, and the app against the same firmware. Nothing of it has been confirmed on a real FM-1 yet.</dd>
+  </dl></section>
+  <section class="sec" id="halfbox"><h2 class="half big" style="padding-top:22px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9v20H2z" fill="currentColor"/><path d="M14.25 3.25h6.5v17.5h-6.5z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>HALFBOX</h2>
+    <p>Old grooveboxes, rebuilt as two halves. The FM-1 is one half of the box: the sound, the keys, four knobs. The phone is the other: the whole front panel, as the original had it. Free, open, one box at a time.</p>
+    <div class="boxes">
+      <a href="https://fresh10160-png.github.io/apm5/"><b>APM-5</b><span class="small">After the Yamaha AN200 of 2001</span></a>
+      <a href="https://fresh10160-png.github.io/triode/"><b>TRIODE</b><span class="small">After the Korg EMX-1 of 2003</span></a>
+      <a href="#led"><b>NEXT-8</b><span class="small">After the Roland MC-303 of 1996. You are here.</span></a>
+    </div>
+    <p style="margin-top:20px">They live in <a href="https://ungiftedkids.github.io/">fresh's playground for ungifted kids</a>, with a wavetable synth and a tape recorder.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <nav aria-label="Pages"><a href="install/">Install</a><a href="emu/">Emulator</a><a href="manual/">Manual</a><a href="https://github.com/fresh10160-png/next-8">Source</a><a href="firmware/next-8-0.1.2.fwsc">next-8-0.1.2.fwsc</a></nav>
+  <p class="small">You install it at your own risk; the installer can put M-VAVE's own firmware back. MPL-2.0. Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. Roland, MC-303, Yamaha, AN200, Korg, EMX-1, M-VAVE and FM-1 are names of their owners. NEXT-8 is not affiliated with any of them.</p>
+</div></footer>
+<script>
+/* the panel's parts: the LED window, two knobs with their red arcs, the pads. SPDX-License-Identifier: MPL-2.0 */
+function leds(el, text) {           /* seven segments a digit, the dark ones just visible; four digits */
+  const S = { 0: 63, 1: 6, 2: 91, 3: 79, 4: 102, 5: 109, 6: 125, 7: 7, 8: 127, 9: 111, "-": 64, P: 115, A: 119, U: 62, O: 63, F: 113, E: 121, r: 80, d: 94, n: 84, o: 92, " ": 0 };
+  const seg = ["M3 2H15L13 4.4H5Z", "M16 3V14.4L14.7 15.6 13.6 14.4V5.2Z", "M16 17.6V29L13.6 26.8V17.6L14.7 16.4Z", "M3 30H15L13 27.6H5Z", "M2 17.6 3.3 16.4 4.4 17.6V26.8L2 29Z", "M2 3 4.4 5.2V14.4L3.3 15.6 2 14.4Z", "M4 16 5.2 14.8H12.8L14 16 12.8 17.2H5.2Z"];
+  const cells = []; for (const c of text) { if (c === "." && cells.length) cells[cells.length - 1].dot = true; else cells.push({ c, dot: false }); } while (cells.length < 4) cells.push({ c: " " });
+  el.innerHTML = `<svg viewBox="0 0 ${cells.length * 21 + 4} 34" aria-hidden="true"><g transform="skewX(-6) translate(4 1)">` + cells.map((x, i) => `<g transform="translate(${i * 21} 0)">` + seg.map((d, k) => { const on = (S[x.c] || 0) >> k & 1; return `<path d="${d}" fill="${on ? "#ff3034" : "#2c0a0c"}"${on ? ' style="filter:drop-shadow(0 0 1.1px #ff282c)"' : ""}/>`; }).join("") + `<circle cx="19" cy="29" r="1.7" fill="${x.dot ? "#ff3034" : "transparent"}"/></g>`).join("") + "</g></svg>";
+}
+function knobs(cv, img) {           /* CUTOFF and RESONANCE as the app draws them: arc, ticks, the rendered knob, its pointer; returns set(a, b), 0 to 1 */
+  const K = new Image(), Q = new Image(); let v = [0, 0], ready = 0;
+  const draw = () => {
+    const w = cv.clientWidth, d = Math.min(3, devicePixelRatio || 1); if (!w) return; cv.width = w * d; cv.height = w * 132 / 300 * d; const g = cv.getContext("2d"), s = w * d / 300; g.setTransform(s, 0, 0, s, 0, 0);
+    [["CUTOFF", 78], ["RESONANCE", 222]].forEach(([t, x], i) => {
+      const y = 59, r = 32, ro = r * 1.36, th = r * .19, a0 = Math.PI * .75, a = v[i]; g.lineWidth = th; g.strokeStyle = "#a6b0c0"; g.beginPath(); g.arc(x, y, ro, a0, a0 + Math.PI * 1.5); g.stroke();
+      if (a > 0) { g.strokeStyle = "#e0301f"; g.beginPath(); g.arc(x, y, ro, a0, a0 + Math.PI * 1.5 * a); g.stroke(); }
+      g.strokeStyle = "rgba(20,25,31,.7)"; g.lineWidth = 1.2; for (let k = 0; k <= 10; k++) { const an = a0 + Math.PI * .15 * k; g.beginPath(); g.moveTo(x + Math.cos(an) * (ro - th * .5), y + Math.sin(an) * (ro - th * .5)); g.lineTo(x + Math.cos(an) * (ro + th * .62), y + Math.sin(an) * (ro + th * .62)); g.stroke(); }
+      if (ready === 2) { const rot = -135 + 270 * a, k = r / 20, z = K.height / 3, f = -rot / 22.5, n = Math.floor((f - Math.floor(f)) * 12); g.drawImage(K, n % 4 * z, (n >> 2) * z, z, z, x - 32 * k, y - 32 * k, 64 * k, 64 * k); g.save(); g.translate(x, y); g.rotate(rot * Math.PI / 180); g.drawImage(Q, -9 * k, -32 * k, 18 * k, 34 * k); g.restore(); }
+      g.fillStyle = "#12171d"; g.font = "700 14px BarlowSC, Arial Narrow, Arial, sans-serif"; g.textAlign = "center"; g.fillText(t, x, 124);
+    });
+  };
+  K.onload = Q.onload = () => { ready++; draw(); }; K.src = img + "knob.webp"; Q.src = img + "pointer.webp"; addEventListener("resize", draw); document.fonts && document.fonts.ready.then(draw);
+  return (a, b) => { a = Math.round(a * 500) / 500; b = Math.round(b * 500) / 500; if (a !== v[0] || b !== v[1]) { v = [a, b]; draw(); } };
+}
+function steps(el) { el.innerHTML = Array(4).fill("<div>" + '<i class="pad"></i>'.repeat(4) + "</div>").join(""); const k = [...el.querySelectorAll("i")]; return (n, now = -1) => k.forEach((e, i) => { e.className = "pad" + (i === now ? " now" : i < n ? " on" : ""); }); }
+
+const $ = i => document.getElementById(i), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* the start, as on the FM-1: the segments' test, numbers running, the name letter by letter while the filter opens */
+const k1 = knobs($("k1"), "img/"); leds($("led"), "0.1.2"); k1(.72, .55);
+if (!still) { const nm = $("nm"), vs = $("vs"); let n = 0; nm.textContent = "\u00a0"; vs.style.visibility = "hidden"; leds($("led"), "8.8.8.8."); k1(0, 0);
+  const t = setInterval(() => { n++; const u = Math.min(1, n / 18), e = 1 - (1 - u) ** 3; k1(.72 * e, .55 * e); nm.textContent = "NEXT-8".slice(0, Math.max(0, n >> 1) - 1) || "\u00a0"; if (n > 3 && n < 14) leds($("led"), String(1000 + n * 7919 % 9000)); if (n === 14) { leds($("led"), "0.1.2"); vs.style.visibility = ""; } if (n >= 18) clearInterval(t); }, 75); }
+/* twelve patterns, twelve keys */
+const D = [["A01", "Daylight", 122, 0, 7.869, 1.967, 0.504, 0.504], ["A09", "House", 124, 7.869, 7.742, 1.935, 0.504, 0.504], ["A10", "Trance", 142, 15.611, 6.761, 1.69, 0.504, 0.504], ["A07", "Hip Hop", 91, 22.371, 5.275, 2.637, 0.504, 0.504], ["A13", "Techno", 136, 27.646, 7.059, 1.765, 0.504, 0.504], ["A11", "Trip Hop", 84, 34.705, 8.571, 2.857, 0.504, 0.504], ["A14", "Jungle", 166, 43.276, 5.783, 1.446, 0.504, 0.504], ["A12", "Garage", 128, 49.059, 7.5, 1.875, 0.504, 0.504], ["A15", "Hoover", 140, 56.559, 6.857, 1.714, 0.504, 0.504], ["A06", "Breaks", 172, 63.417, 5.581, 1.395, 0.504, 0.504], ["A02", "Acid 16", 130, 68.998, 7.385, 1.846, 0.409, 0.819], ["A16", "Ambient", 96, 76.383, 7.5, 2.5, 0.504, 0.504]], a = $("audio"), pads = [], k2 = knobs($("k2"), "img/"); let cur = -1;
+const show = () => { const d = D[cur]; leds($("led2"), d ? d[0] : "----"); $("nm2").textContent = d ? d[1] : "PRESS A KEY"; $("bp2").innerHTML = d ? "<i>BPM</i>" + d[2] + ".0" : "TO HEAR IT"; $("now").setAttribute("aria-label", d ? "Playing " + d[1] : "No pattern playing"); k2(d ? d[6] : .5, d ? d[7] : .5); pads.forEach((k, i) => { k.classList.toggle("on", i === cur); k.setAttribute("aria-pressed", i === cur); }); };
+D.forEach((d, i) => { const k = document.createElement("button"); k.type = "button"; k.className = "pad"; k.innerHTML = "<span>" + (i + 1) + "</span>"; k.setAttribute("aria-label", "Play " + d[1]); k.onclick = () => { if (cur === i) { a.pause(); cur = -1; } else { cur = i; const go = () => { a.currentTime = d[3] + .03; a.play(); }; a.readyState ? go() : (a.addEventListener("loadedmetadata", go, { once: true }), a.load()); } show(); }; pads.push(k); $("demo").append(k); });
+a.addEventListener("timeupdate", () => { if (cur >= 0 && !a.seeking) { const t = a.currentTime + .02, i = D.findIndex(d => t >= d[3] && t < d[3] + d[4]); if (i >= 0 && i !== cur) { cur = i; show(); } } }); a.addEventListener("ended", () => { cur = -1; show(); }); show();
+</script>
+</body>
+</html>
