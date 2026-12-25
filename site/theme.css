@@ -49,3 +49,5 @@ button:disabled { opacity: .55; cursor: default; }
 .boxes a, .more { color: #eceeef; } .boxes a .small { color: #c3c8cc; } #log, textarea { color: #d5d9dc !important; }
 @media (max-width: 36rem) { .head { gap: 14px; } .led { padding: 9px 10px; } .filter canvas { max-width: 17rem; margin: 0 auto; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* a version not yet tried on the real thing says so first */
+.test { border: 2px solid currentColor; border-radius: 6px; padding: 12px 16px; margin: 0 0 24px; max-width: 60ch; }

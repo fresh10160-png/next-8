@@ -1,12 +1,18 @@
 # NEXT-8
 
+> **Version 0.1.2 is a test version.** It runs in a simulator and on an emulated FM-1. Nobody has tried it on a real one yet.
+> It takes the place of the firmware on your FM-1 and of what that one has saved there, so back that up first.
+> Please report what goes wrong in the [issues](https://github.com/fresh10160-png/next-8/issues).
+
 ![NEXT-8: the front on a phone, the FM-1's screen beside it](docs/img/cover.jpg)
 
 A mid-nineties groovebox for the M-VAVE FM-1 and an Android phone, played as one instrument. Third in the HALFBOX series, after
 [APM-5](https://github.com/fresh10160-png/apm5) and [TRIODE](https://github.com/fresh10160-png/triode).
 The FM-1 makes the sound and plays on its own; the phone is the whole front panel.
 
-**In progress.** Everything here runs in a simulator and on an emulated chip. Nothing of it has run on a real FM-1 yet.
+**[Install](https://fresh10160-png.github.io/next-8/install/)** the firmware and the app from one page ·
+**[Listen, watch, read](https://fresh10160-png.github.io/next-8/)** ·
+**[Try the FM-1 half in the browser](https://fresh10160-png.github.io/next-8/emu/)**
 
 ## What it does
 
