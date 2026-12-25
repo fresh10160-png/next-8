@@ -1,38 +1,34 @@
-/* SPDX-License-Identifier: MPL-2.0
- * Copyright (C) 2026 Charles Vestal */
-/* The template: the smallest complete fm1-base firmware. Copy this directory to start a firmware.
- * This header is the app's half of the contract with the platform (device/unity.c, host/plat_host.c). */
+/* SPDX-License-Identifier: MPL-2.0 */
+/* NEXT-8's half of the contract with fm1-base (device/unity.c, host/plat_host.c) */
 #pragma once
 #include <stdint.h>
 #include "plat.h"
-
 #define APP_NAME "NEXT-8"
-#define APP_SPLASH_RGB RGB(242, 120, 72)
-#define APP_BLOCK 128u                   /* frames per audio block: 5.8 ms at 44.1 kHz */
-#define APP_TOUCH                        /* velocity and pressure from the keys (lib/touch.h) */
-
-
-int template_ble_off(void);
-
-/* the store: the app's objects, the panel calibration (the platform's) and Bluetooth's address and pairing among
- * them, and their flash offsets */
+#ifndef APP_VERSION
+#define APP_VERSION "0.1.2"
+#endif
+#define APP_SPLASH
+#define APP_BLOCK 128u
+#define APP_TOUCH
+#define APP_CANVAS_PX (240u * 100u)
+#define APP_SYSEX_BYTE
+#define APP_SYSEX
+int app_sysex(const uint8_t *p, uint32_t n);
+#define APP_USB_CAPTURE
+const int32_t *app_usb_capture(const int32_t *lr, uint32_t n);
 enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_NOBJ };
-#define APP_STORE_MAP {0xFC000u, 0xE5000u}
-
-/* the objects a computer may keep as files (fm1.toml companion = true: web/companion, tools/fm1_companion.py): object,
- * kind, what it may do, the file's name. Never OBJ_PANEL (the unit's own) or OBJ_BLE (this FM-1's pairings) */
-int app_file_busy(void);                 /* 1: no file written now (playing) */
-void app_file_changed(uint32_t obj);     /* the computer wrote obj: load it again */
-
-/* the contract: the platform calls these */
-void app_init(void);                     /* boot: the engine, then the saved settings (or defaults) */
-void app_render(int32_t *lr, uint32_t n, uint32_t master_q12);   /* audio interrupt: n stereo frames, 24-bit */
-void app_panic(void);                    /* silence now (before an update rewrites the flash) */
-void app_ui_init(void);                  /* the first screen, after the splash */
-void app_frame(void);                    /* the UI: input and a redraw, about 60 times a second */
-void app_input_only(void);               /* between frames: input only */
-void app_say(const char *a, const char *b);   /* a short message on the screen and to a screen reader */
-
-/* the host simulator's checks (host/plat_host.c "expect"): octave, wave, note (-1 none), dirty, turnsN */
+#define APP_STORE_MAP {0xFC000u, 0xE5000u}                      /* the settings, sets and songs; the calibration */
+/* the user patterns, a sector each */
+#define NUSER 21u
+#define USER_AT(s) (0xE7000u + (s) * 4096u)
+void app_init(void);
+void app_render(int32_t *lr, uint32_t n, uint32_t master_q12);
+void app_panic(void);
+void app_ui_init(void);
+void app_splash(void);
+void app_frame(void);
+void app_input_only(void);
+void app_say(const char *a, const char *b);
+void app_sysex_byte(uint8_t b);
 #define APP_HOST_EXPECT
 int app_expect(const char *what, int *got);

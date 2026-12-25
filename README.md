@@ -1,34 +1,44 @@
 # NEXT-8
 
-A groovebox for the M-VAVE FM-1 and an Android phone, after the layout and the way of working of the Roland MC-303 of 1996. The third HALFBOX,
-after APM-5 and TRIODE. NEXT-8 is a working name. **State: a sound test.** The engine, the drums, eight tones and three patterns are there and run
-on the chip's emulator; it has not been on a real FM-1 yet.
+A mid-nineties groovebox for the M-VAVE FM-1 and an Android phone, played as one instrument. Third in the HALFBOX series, after
+[APM-5](https://github.com/fresh10160-png/apm5) and [TRIODE](https://github.com/fresh10160-png/triode).
+The FM-1 makes the sound and plays on its own; the phone is the whole front panel.
 
-## What is here
+**In progress.** Everything here runs in a simulator and on an emulated chip. Nothing of it has run on a real FM-1 yet.
 
-| | |
-| --- | --- |
-| `app/dsp/` | the engine: `n8.h` (types), `voice.h` (a voice: waves, filter, envelopes, one-shots), `eng.c` (parts, events, mixing, both cores), `fx.c` (reverb, delays, chorus, flanger); `waves.c`, `drums.c`, `patterns.c` are generated |
-| `app/app.c`, `app.h`, `fm1.toml` | the firmware around it. The screen is still fm1-base's template: PLAY starts, SEQ goes to the next pattern, and it shows load, the most voices and buffers missed |
-| `app/tools/` | what makes the generated files; `render.py` builds the engine for the computer |
-| `app/tools/shots/` | every recorded or worked-out sound as it goes in; `SOURCES.tsv` says what each is made from |
-| `measure/` | the measuring scripts and what they printed (`logs/`) |
-| `design/` | the front panel for the phone and the FM-1's screen: sources and pictures |
-| `docs/NOTES.md` | what was measured, decided, and is left to do |
+## What it does
 
-`app/docs/MANUAL.md`, `app/site/` and `app/web/` still are the template's.
+- A rhythm part and seven more, 28 voices, 69 tones in seven kinds, twelve rhythm sets, two effects.
+- Patterns of 1 to 32 measures: 16 to start with, 21 places of your own on the FM-1, as many as you like on the phone.
+- Sixteen pads: notes, steps, patterns, or phrases that play along with the pattern (RPS), eight at once.
+- Play Quantize that never touches the notes: a grid, 71 grooves, shuffle. An arpeggiator with 34 styles.
+- Realtime Modify: LFO, cutoff, resonance, envelope; what you turn while recording is recorded.
+- A guide on the phone: eight things to try, one touch at a time; what every key does; what the FM-1's own keys are.
+- On the phone also: the notes to draw in, patterns as files, the FM-1's sound over the cable and as a WAV, the installer.
+
+## Before you install it
+
+It is a big firmware: it takes the place of the one on the FM-1 and of the patterns and sounds that one keeps there. Save those first.
+Going back is installing the other firmware again.
 
 ## Build
 
-    git submodule update --init --recursive
-    base/tools/setup_toolchain.sh          # once
-    ./build.sh                 # app/build/*.fwsc
+    git clone --recursive https://github.com/fresh10160-png/next-8
+    base/tools/setup_toolchain.sh          # JieLi's compiler and SDK
+    ./build.sh --release 0.1.2             # app/build/next-8-0.1.2.fwsc
+    cd android && gradle :app:assembleDebug
 
-The generated files, from `app/` (numpy, scipy, soundfile, numba):
+`tests/run_tests.sh` tests the sequencer and the firmware on this computer; in `android/`, `gradle :app:testDebugUnitTest` tests the app
+against that firmware.
 
-    python3 tools/waves.py; python3 tools/drums.py; python3 tools/patterns.py
-    python3 tools/levels.py                # every part set to its place in the mix, writes levels.json
+## Where things are
 
-Listening on the computer: `cd measure; mkdir -p out; python3 demo.py`.
+- `app/seq.c` the sequencer, `app/dsp/` the sound, `app/panel.h` the front, `app/screen.h` the FM-1's screen, `app/app.c` the rest
+- `app/tools/` makes the waves, drums, tones, rhythm sets, grooves and patterns, and measures the mix
+- `design/` the first design of the front and the screen; `measure/` the scripts and logs of the sound test the engine came from
+- `android/` the app; `android/render/` its knobs, modelled and rendered here
+- [PROTOCOL.md](PROTOCOL.md) the link, [docs/ENGINE.md](docs/ENGINE.md) the sound, [docs/FACTS.md](docs/FACTS.md) what the original is and what is different
 
-MPL-2.0. The recordings used are CC0 or public domain. NEXT-8 is not connected with Roland.
+No sample, pattern or logo of Roland's is in it. The drums are CC0, public domain or made here
+([sources](app/tools/shots/SOURCES.tsv)). Built on [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and
+[felucca-bsp](https://github.com/hugelton/felucca-bsp) by Leo Kuroshita. Not affiliated with Roland or M-VAVE. MPL-2.0.

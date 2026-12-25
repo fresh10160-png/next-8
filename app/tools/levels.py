@@ -1,13 +1,26 @@
-"""each part heard alone and set to its place"""
-import os,sys,json,numpy as np; sys.path[:0]=[os.path.dirname(os.path.abspath(__file__))]
-import patterns as P,render as R
-from scipy import signal
-def kw(x): b,a=signal.butter(2,60/22050,'high'); y=signal.lfilter(b,a,x,axis=0); b,a=signal.butter(1,1600/22050,'high'); return y+.58*signal.lfilter(b,a,y,axis=0)
-def lk(x): e=(kw(x)**2).sum(1); c=np.r_[0,np.cumsum(e)]; q=((c[17640:]-c[:-17640])/17640)[::4410]; q=q[q>q.max()*.03]; return -.7+10*np.log10(q.mean()+1e-12)
-f=os.path.dirname(os.path.abspath(__file__))+'/levels.json'; LV={p.n:[1.,1.,1.,1.,1.,1.,1.,1.] for p in P.P}
-for it in range(3):
-    json.dump(LV,open(f,'w')); assert not os.system(f'{sys.executable} '+os.path.dirname(os.path.abspath(__file__))+'/patterns.py >/dev/null'); R.so='/tmp/n8lv%d.so'%it; R.build(); L=R.L()
-    for i,p in enumerate(P.P):
-        for k,g in enumerate(P.GOAL[p.n]):
-            y,_=L.song(i,p.bars*240/p.bpm,255&~(1<<k),0.); d=g-lk(y); LV[p.n][k]=round(LV[p.n][k]*10**(d/20),3)
-json.dump(LV,open(f,'w')); os.system(f'{sys.executable} '+os.path.dirname(os.path.abspath(__file__))+'/patterns.py'); print(LV)
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
+"""every tone as loud at LEVEL 100 as its kind should stand beside the drums (LUFS alone, dry) -> levels.json, then tones.py. Run it twice after new tones"""
+import json, subprocess, sys
+from pathlib import Path
+import n8, tones
+GOAL = [-20., -19.5, -20.5, -21., -20.5, -20.5, -22.]             # bass, lead, stab, pad, keys, brass and voice, effects; the drums play at about -13.5
+def phrase(cat):                                               # (start, length, notes) in seconds
+    s = .121
+    if cat == 0: return [(i * s, s * (1.8 if i % 4 == 0 else .9), (n,)) for i, n in zip((0, 2, 3, 6, 8, 10, 11, 14, 16, 18, 19, 22, 24, 26, 27, 30), (33, 33, 36, 33, 31, 33, 40, 28) * 2)], 4.
+    if cat == 1: return [(i * s * 2, s * 1.8, (n,)) for i, n in enumerate((69, 72, 76, 72, 67, 71, 74, 79, 69, 72, 76, 81, 65, 69, 72, 76))], 4.
+    if cat in (2,): return [(i * s, s * 1.4, c) for i, c in zip((0, 3, 6, 10, 13, 16, 19, 22, 26, 29), ((57, 60, 64), (57, 60, 64), (55, 59, 62), (57, 60, 64), (53, 57, 60)) * 2)], 4.
+    if cat == 3: return [(0, 1.9, (57, 60, 64, 67)), (1.95, 1.9, (53, 57, 60, 64))], 4.
+    if cat == 6: return [(0, 1.9, (60,)), (2., 1.8, (55,))], 4.
+    return [(i * s * 2, s * 1.8, c) for i, c in enumerate(((57, 60, 64), (60, 64, 69), (55, 59, 62), (59, 62, 67)) * 4)], 4.
+def measure(L, i, cat):
+    L.vc_reset(); L.vc_drums(1, 0); L.vc_part(1, n8.q(tone=i)); ph, sec = phrase(cat); at = []
+    for t, d, ns in ph:
+        for n in ns: at += [(t, lambda n=n: L.vc_on(1, n, 100)), (t + d, lambda n=n: L.vc_off(1, n))]
+    x = n8.render(L, sec, at); return n8.loudness(x), abs(x).max()
+if __name__ == "__main__":
+    L = n8.lib(); out = {}; bad = []
+    for i, (cat, name, _) in enumerate(tones.T):
+        l, pk = measure(L, i, cat); g = tones.LV.get(name, .5) * min(10 ** ((GOAL[cat] - l) / 20), .55 / pk); out[name] = round(min(g, 30.), 3); bad.append((name, round(l - GOAL[cat], 1), round(pk, 2)))
+    json.dump(out, open(tones.f, "w"), indent=0); subprocess.run([sys.executable, Path(__file__).parent / "tones.py"], check=True)
+    print("off before, dB; peak:", *(f"{n} {a:+} {p}" for n, a, p in bad), sep="\n  ")
