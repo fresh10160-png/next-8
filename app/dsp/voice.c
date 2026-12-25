@@ -5,6 +5,7 @@
 #include "plat.h"
 #include "../voice.h"
 #include "n8.h"
+#include "warm.h"
 #define inline __inline__ __attribute__((always_inline))        /* code that runs from RAM may call none in the flash */
 #include "fastmath.h"
 #undef inline
@@ -40,6 +41,7 @@ typedef struct {
 static ch_t C[NCH];
 static float bL, bR, bg, bpm = 130.0f;
 static float bus[2][4][CT];
+static warm_t warm; uint8_t vc_dry;     /* the last touch: warm.h */
 
 static int16_t IMA_S[89] = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130,
     143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878,
@@ -415,6 +417,7 @@ void vc_render(float *l, float *r, uint32_t n)           /* n: thirty-twos */
             bL += (x - bL) * 0.0135f; bR += (y - bR) * 0.0135f;
             l[i] = (x + bL * bg) * 0.62f; r[i] = (y + bR * bg) * 0.62f;
         }
+        if (!vc_dry) warm_run(&warm, l, r, CT, 2.75f);
         l += CT; r += CT; n -= CT;
     }
 }

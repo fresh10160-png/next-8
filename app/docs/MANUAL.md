@@ -24,7 +24,7 @@ A pattern has eight parts: R, the drums, and 1 to 7. It is 1 to 32 measures long
 
 ## Sounds
 
-Hold a part key and its tones open: 69 in seven kinds, or twelve rhythm sets for R. They change while the pattern plays.
+Hold a part key and its tones open: 75 in seven kinds, or twelve rhythm sets for R. They change while the pattern plays.
 
 **Realtime Modify** works on the part you picked: LFO, CUTOFF, RESONANCE, ENVELOPE. After FUNC the same knobs do what the black
 labels say: glide, level, panpot, release. The red numbers 1 to 4 are the FM-1's own knobs.
@@ -47,6 +47,8 @@ labels say: glide, level, panpot, release. The red numbers 1 to 4 are the FM-1's
 - **EFFECT**: a reverb or delay, and a chorus or flanger. SHIFT and pads 5 to 8 set their types and how much of the part goes there.
 
 SHIFT and a pad open a page of settings, FUNC, SHIFT and a pad a command, such as LENGTH or INIT PATTERN.
+Pad 16 has the machine's own settings, SELECT goes from one to the next: METRONOME, PAD VELOCITY, SYNC OUT, SPEAKER, and FINISH, a soft
+curve over the whole mix, as on tape.
 
 ## The keys of the FM-1
 

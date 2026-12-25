@@ -16,8 +16,8 @@ The FM-1 makes the sound and plays on its own; the phone is the whole front pane
 
 ## What it does
 
-- A rhythm part and seven more, 28 voices, 69 tones in seven kinds, twelve rhythm sets, two effects.
-- Patterns of 1 to 32 measures: 16 to start with, 21 places of your own on the FM-1, as many as you like on the phone.
+- A rhythm part and seven more, 36 voices, 75 tones in seven kinds, twelve rhythm sets, two effects.
+- Patterns of 1 to 32 measures: 18 to start with, 21 places of your own on the FM-1, as many as you like on the phone.
 - Sixteen pads: notes, steps, patterns, or phrases that play along with the pattern (RPS), eight at once.
 - Play Quantize that never touches the notes: a grid, 71 grooves, shuffle. An arpeggiator with 34 styles.
 - Realtime Modify: LFO, cutoff, resonance, envelope; what you turn while recording is recorded.
@@ -49,6 +49,7 @@ against that firmware.
 - `android/` the app; `android/render/` its knobs, modelled and rendered here
 - [PROTOCOL.md](PROTOCOL.md) the link, [docs/ENGINE.md](docs/ENGINE.md) the sound, [docs/FACTS.md](docs/FACTS.md) what the original is and what is different
 
-No sample, pattern or logo of Roland's is in it. The drums are CC0, public domain or made here
-([sources](app/tools/shots/SOURCES.tsv)). Built on [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and
+No sample, pattern or logo of Roland's is in it. The drums and the waves are made here on a computer ([how](docs/ENGINE.md)). The
+piano's overtones and how they die away were measured on Alexander Holm's Salamander Grand Piano
+([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)); its recordings are not in here. Built on [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and
 [felucca-bsp](https://github.com/hugelton/felucca-bsp) by Leo Kuroshita. Not affiliated with Roland or M-VAVE. MPL-2.0.

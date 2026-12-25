@@ -110,7 +110,7 @@ static void page_show(void)
     case 13: tell_s("KEY SHIFT", (int32_t)q[PT_KEY] - 64); break;
     case 14: tell_s("ARP OCTAVE", (int32_t)P.arp[AP_OCT] - 64); break;
     default: { static const char *const M[4] = {"OFF", "ALWAYS", "REC", "PLAY+REC"}; static const char *const S[3] = {"SPEAKER AUTO", "SPEAKER ON", "SPEAKER OFF"};
-               if (pn.field == 0) tell("METRONOME", M[set.metro & 3u]); else if (pn.field == 1u) telln("PAD VELOCITY", set.vel); else if (pn.field == 2u) tell("SYNC OUT", set.sync_out ? "ON" : "OFF"); else tell(S[set.speaker % 3u], ""); break; }
+               if (pn.field == 0) tell("METRONOME", M[set.metro & 3u]); else if (pn.field == 1u) telln("PAD VELOCITY", set.vel); else if (pn.field == 2u) tell("SYNC OUT", set.sync_out ? "ON" : "OFF"); else if (pn.field == 3u) tell(S[set.speaker % 3u], ""); else tell("FINISH", set.dry ? "OFF" : "ON"); break; }
     }
 }
 static void cmd_show(void)
@@ -226,7 +226,7 @@ static void pn_dial(int32_t e)
         case 12: sq_knob(pn.part, PT_BEND, (uint32_t)clamp(q[PT_BEND] + e, 0, 24)); break;
         case 13: sq_knob(pn.part, PT_KEY, (uint32_t)clamp(q[PT_KEY] + e, 40, 88)); break;
         case 14: turn(&P.arp[AP_OCT], e > 0 ? 1 : -1, 61, 67); break;
-        default: if (pn.field == 0) set.metro = (uint8_t)clamp(set.metro + (e > 0 ? 1 : -1), 0, 3); else if (pn.field == 1u) set.vel = (uint8_t)clamp(set.vel + e, 0, 127); else if (pn.field == 2u) set.sync_out = e > 0; else set.speaker = (uint8_t)clamp(set.speaker + (e > 0 ? 1 : -1), 0, 2); set_t = plat_ms(); break;
+        default: if (pn.field == 0) set.metro = (uint8_t)clamp(set.metro + (e > 0 ? 1 : -1), 0, 3); else if (pn.field == 1u) set.vel = (uint8_t)clamp(set.vel + e, 0, 127); else if (pn.field == 2u) set.sync_out = e > 0; else if (pn.field == 3u) set.speaker = (uint8_t)clamp(set.speaker + (e > 0 ? 1 : -1), 0, 2); else set.dry = e < 0; set_t = plat_ms(); break;
         }
         page_show();
         return;
@@ -347,7 +347,7 @@ static void pn_button(uint32_t b, int down)
     case BT_MODE: pn.song = pn.song ? 0 : 1; pn.songat = 0; pn.sel = SL_PTN; tell(pn.song ? "SONG MODE" : "PATTERN MODE", ""); break;
     case BT_SELL: case BT_SELR:
         if (pn.edit >= ED_CMD) { uint32_t n = cmd_fields(pn.edit - ED_CMD); pn.field = (uint8_t)((pn.field + (b == BT_SELR ? 1u : n - 1u)) % n); cmd_show(); break; }
-        if (pn.edit == ED_PAGE + 15u) { pn.field = (uint8_t)((pn.field + (b == BT_SELR ? 1u : 3u)) & 3u); page_show(); break; }
+        if (pn.edit == ED_PAGE + 15u) { pn.field = (uint8_t)((pn.field + (b == BT_SELR ? 1u : 4u)) % 5u); page_show(); break; }
         { static const char *const SN[NSL] = {"TEMPO", "PATTERN SET", "PATTERN", "RPS SET", "TONE"}; pn.edit = 0; pn.sel = (uint8_t)((pn.sel + (b == BT_SELR ? 1u : NSL - 1u)) % NSL); tell(pn.sel == SL_PTN && pn.song ? "SONG" : SN[pn.sel], ""); }
         break;
     case BT_BWD:

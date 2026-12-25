@@ -2,58 +2,57 @@
 
 ## Where the flash goes
 
-- App area 0x4000..0xE0000, the most an FM-1 allows: the image may be 896,956 bytes. It is about 879 KB: drums 454, waves and pads 278, sixteen
-  patterns 22, tones and rhythm sets 9, the rest is the platform and the program.
+- App area 0x4000..0xE0000, the most an FM-1 allows: the image may be 896,956 bytes. It is about 885 KB: drums, waves, eighteen patterns
+  (35 KB), tones and rhythm sets, the platform and the program.
 - The user's 21 patterns at 0xE7000..0xFBFFF, a sector each; calibration at 0xE5000; settings, pattern sets and songs together at 0xFC000.
 
 ## The engine
 
-- 28 voices on sixteen channels (eight parts, eight phrases), 32 samples a control tick, 44.1 kHz, both cores.
-- A voice: a wave (cycles, three tables to the octave, or a pad's loop) through a resonant low-pass of two or four poles, an amplifier, two
-  envelopes, an LFO. A drum is a one-shot.
+- 36 voices on sixteen channels (eight parts, eight phrases), 32 samples a control tick, 44.1 kHz, both cores. When the FM-1 is busier than
+  91 % the quietest voices give way.
+- A voice: a wave (cycles, three tables to the octave, or a sampled one: its beginning, then a loop) through a resonant low-pass of two or
+  four poles, an amplifier, two envelopes, an LFO. A drum is a one-shot, or two that sound together.
 - Tables are read by a four-point cubic: 8 to 13 dB cleaner than a straight line, which left overtones that do not belong at -45 dB.
-- Emulated: no buffer missed at 360 MHz, nor at half of that with the first pattern. Not run on a real FM-1.
+- The loops of the voices and of the effects run from RAM, unrolled by four.
+- Emulated at 240 MHz with the chip's own timing: no buffer missed, about 70 % busy on the fullest patterns. Not run on a real FM-1.
 
-## The sounds
+## The drums
 
-- `ix` 255 in `drm_t`: eight logarithmic bits a sample (mu = 255), about 38 dB over its noise. Anything else: four-bit ADPCM, `ix` its first step.
-- Four bits are good for kicks (50 dB) and bad for cymbals (4 to 17 dB): that was the sand in them. So cymbals, claps, snares and
-  rims have eight bits, the cymbals the full 44.1 kHz and their whole tail.
-- A cymbal is chosen from about 600 CC0 recordings by two numbers: `dist`, how its third-octave bands move in time against the
-  original's, in dB, and `grain`, how lumpy its spectrum is, a ringing metal or sand. Then its bands are led to die as the original's do, and
-  everything under 240 Hz is cut.
-- Result: bands 4.7 to 4.5 dB, grain 2.7 to about 0.9 off.
-- Then softened by ear (0.1.1): partials that ring out over their neighbours are drawn down to them (they stood 11 to 19 dB over, now 6 to 10; plain
-  noise is about 5), a little noise of the same shape is laid between, the clang around 3 to 5 kHz is lowered, the crash is shorter, and all of them
-  are 1 to 6 dB quieter. `SOFT` and `DOWN` in `app/tools/drums.py`.
-- Kicks: circuits whose numbers were searched until their bands move as the original's . The weakest are
-  k_wood (10.8) and k_break (9.9).
-- HOUSE BASS: numbers searched against the house bass line at 55 Hz, overtone by overtone, within a few dB up to the twentieth
-  (`app/tools/bass.json`).
-- Toms, hits, the clave, the zap and the scratch are circuits and mixtures worked out in `app/tools/models.py` and `drums.py`.
-- Every one-shot is CC0, public domain or made here: `app/tools/shots/SOURCES.tsv` says from where. As far as the sources say, none is a recording of a Roland machine.
+146 for twelve sets, all made here on a computer (`app/tools/shots/drums`): metal (sums of partials that do not fit together), noise, sines and
+gliding bodies, led band by band along the outline measured on the original's drums and on the machines it took after
+(`app/tools/outline.py`). The numbers of the outline are all that comes from there.
+
+- Most are kept in two parts (`drums.tsv`): what lies low at a low rate, the bright part at 32 to 44 kHz for as long as it is heard.
+- Four bits a sample for what has a pitch, three or two for noise, where the coding's own noise is only a little more of the same, six on a
+  logarithmic scale for metal. The coder leads its noise under the sound's own spectrum (`bitn.py`, `logq.py`).
+- Metal and wide drums get a side voice of their own: added on the left, taken away on the right. A drum struck softly is darker, and no two
+  strokes are quite the same in pitch and level.
+
+## The waves
+
+Worked out sine by sine (`app/tools/rom.py`): sections of players who each have a pitch and a vibrato of their own, singers with a throat, a
+struck string, a tine before its pickup, brass, an oboe, an upright bass, a clavinet, plucked strings. Four bits a sample behind a predictor of
+four taps for each wave, 18 to 44 dB over the coding's noise. What repeats turns a whole number of times in its loop, so no loop is heard.
+
+The piano follows how the partials of three notes rise and die (`piano.json`): numbers measured on Alexander Holm's
+[Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3), CC BY 3.0. None of its recordings is in here.
+
+HOUSE BASS: numbers searched against the original's house bass line at 55 Hz, overtone by overtone, within a few dB up to the twentieth
+(`app/tools/bass.json`).
+
+## The last touch
+
+A soft curve for all that lies below three and a half kilohertz, as on tape (`app/dsp/warm.h`), then a limiter that sees a peak 32 samples before it
+comes and turns the level, never the wave (`out.h`). SHIFT and pad 16, FINISH turns the curve off.
 
 ## Levels
 
-- `app/tools/levels.py` plays every tone alone and sets it so that LEVEL 100 stands where its kind belongs (bass -20 LUFS, pads -21 and so on), and
+- `app/tools/levels.py` plays every tone alone and sets it so that LEVEL 100 stands where its kind belongs (bass -14.8 LUFS, the others about -25), and
   no short sound comes over 0.55 of full scale.
-- `app/tools/mix.py --balance` sets each part's LEVEL in the patterns the same way: the drums at -13.5 LUFS, basses -19.5, chords about -21.
+- `app/tools/mix.py --balance` sets each part's LEVEL in the patterns the same way: the drums at -13.5 LUFS, basses -14.8, chords about -25; `tuned.json` has what was turned after that.
 - `app/tools/mix.py` prints what came out: loudness, octaves, voices, each part alone.
 
-## The mix
-
-Levels by octave, dB under the loudest, 25-60 60-120 120-250 250-500 500-1k 1-2k 2-4k 4-8k 8-16k Hz:
-
-| | | LUFS |
-| --- | --- | --- |
-| House | 0 -1 -6 -8 -12 -16 -21 -23 -24 | -12.0 |
-| the original's house pattern 18 | 0 -1 -6 -9 -13 -11 -22 -14 -16 | -10.9 |
-| Trance | 0 0 -4 -7 -11 -13 -17 -23 -25 | -11.6 |
-| the original's trance pattern 2 | -3 0 -7 -12 -15 -16 -21 -15 -13 | -9.9 |
-| Trip Hop | 0 -2 -4 -8 -13 -18 -20 -20 -23 | -12.9 |
-| the original's trip hop pattern 3 | 0 -5 -13 -13 -14 -23 -22 -21 -21 | -12.2 |
-
-Width: ours 0.14 to 0.18, the original's 0.14 to 0.41. So there is room for more in the stereo picture.
+@MIX@
 
 ## What it was measured against
 

@@ -18,6 +18,7 @@ uint32_t vc_level(void);                                     /* channels soundin
 void vc_bend(uint32_t ch, float semi);
 void vc_load(uint32_t pct);                                 /* the processor's load, now and then: too much, and fewer voices sound */
 void vc_boost(float g);                                      /* LOW BOOST: how much of what lies under 95 Hz again, 0..1.4 */
+extern uint8_t vc_dry;                   /* 1: without the soft curve on the way out (dsp/warm.h) */
 uint32_t vc_ntones(void);
 const char *vc_tone(uint32_t n, uint32_t *cat);
 uint32_t vc_nkits(void);

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""the drums: shots/drums/ (all made on a computer, docs/SOUNDS.md; drums.tsv says how each is kept, how loud, where it stands) -> dsp/drums.c. A sound is
+"""the drums: shots/drums/ (all made on a computer, docs/ENGINE.md; drums.tsv says how each is kept, how loud, where it stands) -> dsp/drums.c. A sound is
 kept whole, or in two: what lies low at a low rate and four bits, its bright part at a full rate and two or three. Noise can take that: the coding's
 own noise is led under its spectrum and is only a little more of the same."""
 import hashlib, json, pickle, tempfile, numpy as np, soundfile as sf
