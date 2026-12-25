@@ -5,6 +5,7 @@
 #include "voice.h"
 #include "patterns.h"
 #include "fastmath.h"
+#include "dsp/out.h"
 #define P sq_pat
 #define NPAT (NFACT + NUSER)
 #define NSETS 30u
@@ -314,12 +315,13 @@ static void midi_in(void)
     }
     if (sq_ext() && !sq_playing() && frames - quiet > 88200u) sq_clock(0);
 }
-static inline float top(float x) { float a = fm_fabsf(x), u; if (a <= 0.8f) return x; u = (a - 0.8f) * 4.0f; a = 0.8f + 0.25f * u / (1.0f + u); return x < 0.0f ? -a : a; }
+#define ROOM 0.56f                        /* 5 dB kept over the mix for the peaks: the limiter (out.h) is there for what goes over all the same */
 static int32_t cap[2u * APP_BLOCK];
 const int32_t *app_usb_capture(const int32_t *lr, uint32_t n) { (void)lr; (void)n; return cap; }
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 {
     static float l[APP_BLOCK], r[APP_BLOCK], ck, gain, cph, cenv;
+    static out_t out;
     static uint8_t was;
     uint32_t i, on = (uint32_t)sq_playing(), k;
     float want = (float)master_q12 * (1.0f / 4096.0f) * 7600000.0f, full = 7600000.0f, dg, vo = (float)(127u - set.quiet) * (1.0f / 127.0f);
@@ -331,11 +333,14 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     frames += n;
     dg = (want - gain) * (1.0f / (float)n);
     for (i = 0; i < n; i++) {
-        float a, b, c = 0;
+        float c = 0;
         if (cenv > 0.001f) { cph += cph < 0.5f ? 0.0f : 0.0f; c = cenv * fm_sin_turns((float)(frames + i) * (cenv > 0.3f ? 0.045f : 0.034f)); cenv *= 0.9985f; }
-        a = top((l[i] + c) * vo); b = top((r[i] + c) * vo);
-        cap[2u * i] = (int32_t)(a * full); cap[2u * i + 1u] = (int32_t)(b * full);                /* the cable has the sound even while the speaker rests */
-        gain += dg; lr[2u * i] = spk_quiet ? 0 : (int32_t)(a * gain); lr[2u * i + 1u] = spk_quiet ? 0 : (int32_t)(b * gain);
+        l[i] = (l[i] + c) * vo; r[i] = (r[i] + c) * vo;
+    }
+    out_run(&out, l, r, n, ROOM);
+    for (i = 0; i < n; i++) {
+        cap[2u * i] = (int32_t)(l[i] * full); cap[2u * i + 1u] = (int32_t)(r[i] * full);          /* the cable has the sound even while the speaker rests */
+        gain += dg; lr[2u * i] = spk_quiet ? 0 : (int32_t)(l[i] * gain); lr[2u * i + 1u] = spk_quiet ? 0 : (int32_t)(r[i] * gain);
     }
     if (set.sync_out && !sq_ext()) {
         if (on != was) { plat_midi_send(0x0Fu | (on ? 0xFAu : 0xFCu) << 8, TO_USB); ck = 0; }
@@ -452,7 +457,7 @@ void app_init(void)
 {
     uint32_t i, k;
     int kept = keep_load();
-    if (!kept || set.magic != SET_MAGIC) { memset(&set, 0, sizeof set); set.magic = SET_MAGIC; set.sync_out = 1; set.metro = 2; set.boost = 38; }
+    if (!kept || set.magic != SET_MAGIC) { memset(&set, 0, sizeof set); set.magic = SET_MAGIC; set.sync_out = 1; set.metro = 2; set.boost = 26; }
     if (!kept || sets.magic != SET_MAGIC) {
         sets.magic = SET_MAGIC;
         for (i = 0; i < NSETS; i++) for (k = 0; k < NPAD; k++) { uint32_t n = i * NPAD + k; sets.p[i][k] = n < NPAT ? (uint8_t)n : 255u; n = (i * 5u + k / 4u) % NFACT; sets.r[i][k].pat = (uint8_t)n; sets.r[i][k].part = (uint8_t)(k % 4u ? k % 4u : 0u); }

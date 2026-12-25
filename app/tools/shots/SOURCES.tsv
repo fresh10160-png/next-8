@@ -40,3 +40,4 @@ cym-cabasa.wav	cymbal, led	vcsl/Struck_Idiophones__Cabasa__Cabasa1_Rub_v1_rr1_Mi
 cym-shaker.wav	cymbal, led	SAMPire/sampire/samples/machines/tr909/tr909-shaker.flac
 cym-maracas.wav	cymbal, led	vcsl/Struck_Idiophones__Shaker_-_Legacy__shake2.wav
 cym-tamb_old.wav	cymbal, led	vcsl/Struck_Idiophones__Tambourine_5_-_Legacy__tamb3_rr3.wav
+own-*.wav			made here by tools/outline.py: metal partials, noise and sines of our own, led by band levels and decay times measured on the instrument's hits. No recording in them.	MPL-2.0

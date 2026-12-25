@@ -2,6 +2,7 @@
 /* NEXT-8's half of the contract with fm1-base (device/unity.c, host/plat_host.c) */
 #pragma once
 #include <stdint.h>
+#define APP_GAIN(m) (((m) * (m) >> 12) * (m) >> 12)    /* MASTER's law: the cube, 18 dB down in the middle; the square was loud all the way */
 #include "plat.h"
 #define APP_NAME "NEXT-8"
 #ifndef APP_VERSION

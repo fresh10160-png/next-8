@@ -34,7 +34,7 @@ typedef struct {
     float lph, lrate, lfo, sh, lpit, lcut, lamp;         /* the LFO of the channel */
 } ch_t;
 static ch_t C[NCH];
-static float bL, bR, bg, lim = 1.0f, bpm = 130.0f;
+static float bL, bR, bg, bpm = 130.0f;
 static float bus[2][4][CT];
 
 static const int16_t IMA_S[89] = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130,
@@ -340,14 +340,10 @@ void vc_render(float *l, float *r, uint32_t n)           /* n: thirty-twos */
         else { job(0u); job(1u); }
         for (i = 0; i < CT; i++) { l[i] = bus[0][0][i] + bus[1][0][i]; r[i] = bus[0][1][i] + bus[1][1][i]; A[i] = bus[0][2][i] + bus[1][2][i]; B[i] = bus[0][3][i] + bus[1][3][i]; }
         fx_run(A, B, l, r, CT);
-        for (i = 0; i < CT; i++) {       /* the boost: what lies under 95 Hz again; then a soft ceiling */
-            float x = l[i], y = r[i], a;
+        for (i = 0; i < CT; i++) {       /* the boost: what lies under 95 Hz again. No ceiling here: the limiter on the way out has the peaks (out.h) */
+            float x = l[i], y = r[i];
             bL += (x - bL) * 0.0135f; bR += (y - bR) * 0.0135f;
-            x = (x + bL * bg) * 0.62f; y = (y + bR * bg) * 0.62f;
-            a = fm_maxf(fm_fabsf(x), fm_fabsf(y)) * lim;
-            if (a > 0.92f) lim += (0.92f / a * lim - lim) * 0.08f; else lim += (1.0f - lim) * 0.00006f;
-            x *= lim; y *= lim;
-            l[i] = fm_clampf(x, -0.98f, 0.98f); r[i] = fm_clampf(y, -0.98f, 0.98f);
+            l[i] = (x + bL * bg) * 0.62f; r[i] = (y + bR * bg) * 0.62f;
         }
         l += CT; r += CT; n -= CT;
     }
