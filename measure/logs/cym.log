@@ -1,0 +1,22 @@
+633 candidates
+CH909     0.16s  bands 4.7 grain 0.7 eq 2 +3 raw/hat_tap.flac || bands 5.2 grain 0.3 eq 2 -3 dancrane78.github.io/drums/packs/bigrusty/ch.wav
+OH909     0.70s  bands 4.1 grain 0.8 eq 3 -3 diophones__Hi-Hat_Cymbal__HiHat_HitLoose_rr2_Mid.wav || bands 4.1 grain 0.9 eq 3 -3 diophones__Hi-Hat_Cymbal__HiHat_HitLoose_rr1_Mid.wav
+CR909     0.80s  bands 4.3 grain 1.2 eq 3 -3 raw/w_cr.wav || bands 3.6 grain 1.8 eq 3 +3 ampire/samples/machines/linndrum/linndrum-crash.flac
+606ch     0.08s  bands 3.1 grain 1.2 eq 3 +3 raw/hat_star.flac || bands 3.9 grain 1.1 eq 2 +3 raw/hat_zap.flac
+RD909     1.07s  bands 4.2 grain 0.8 eq 2 +0 dancrane78.github.io/drums/packs/swirly/cy.wav || bands 4.0 grain 1.0 eq 2 +0 SAMPire/sampire/samples/machines/dmx/dmx-crash.flac
+707ch     0.06s  bands 4.1 grain 0.8 eq 2 +0 dancrane78.github.io/drums/packs/spacoustic/ch.wav || bands 4.1 grain 0.8 eq 2 +0 raw/drum_cymbal_closed.flac
+78ch      0.15s  bands 4.9 grain 1.6 eq 3 +3 synthesizer-percussion/samples/ClosedHiHat01-01.flac || bands 5.0 grain 1.7 eq 3 +0 dancrane78.github.io/drums/packs/synthperc/ch.wav
+Realch1   0.08s  bands 4.4 grain 0.5 eq 2 +0 y-drums/Samples/h14/cl/rr1/hh_tight_tip_vl5_rr1.flac || bands 4.3 grain 0.8 eq 3 +3 dancrane78.github.io/drums/packs/bigrusty/ch.wav
+Roomch    0.22s  bands 4.0 grain 0.7 eq 4 -3 Idiophones__Hi-Hat_Cymbal__HiHat_HitC_v2_rr1_Mid.wav || bands 4.1 grain 0.7 eq 3 -3 Idiophones__Hi-Hat_Cymbal__HiHat_HitC_v2_rr2_Mid.wav
+707oh     0.33s  bands 4.3 grain 0.9 eq 3 +0 rums/Samples/h14/ohl/rr1/hh_quarter_tip_vl5_rr1.flac || bands 4.1 grain 1.1 eq 3 -3 diophones__Hi-Hat_Cymbal__HiHat_HitLoose_rr1_Mid.wav
+78oh      0.39s  bands 4.2 grain 1.6 eq 2 +3 /samples/packs/drum-machines/cr-78/cr-78-cymbal.flac || bands 5.1 grain 2.2 eq 4 +3 dancrane78.github.io/drums/packs/synthperc/cy.wav
+Realoh1   1.08s  bands 4.1 grain 1.1 eq 2 +0 dancrane78.github.io/drums/packs/swirly/cy.wav || bands 4.4 grain 0.9 eq 3 +0 drums/Samples/h14/cl/rr1/hh_quarter_tip_vl5_rr1.flac
+Roomoh    0.45s  bands 4.9 grain 0.5 eq 4 -3 rums/Samples/h14/ohl/rr1/hh_quarter_tip_vl5_rr1.flac || bands 3.8 grain 1.2 eq 4 -3 diophones__Hi-Hat_Cymbal__HiHat_HitLoose_rr1_Mid.wav
+Tambouri  0.37s  bands 4.0 grain 1.1 eq 4 +3 k_Idiophones__Tambourine_1__Tamb1_Hit_v2_rr1_Mid.wav || bands 4.5 grain 1.4 eq 6 +3 uck_Idiophones__Tambourine_5_-_Legacy__tamb3_rr1.wav
+Shaketam  0.29s  bands 4.4 grain 1.4 eq 6 +3 ones__Tambourine_3_-_Legacy__tambourine_down_rr1.wav || bands 4.8 grain 1.8 eq 5 -3 k_Idiophones__Tambourine_2__Tamb2_Hit_v2_rr2_Mid.wav
+Ridecymb  0.82s  bands 5.3 grain 1.3 eq 9 +0 dancrane78.github.io/drums/packs/swirly/cy.wav || bands 5.2 grain 1.5 eq 7 +3 raw/w_sp.wav
+Cabasaup  0.16s  bands 4.2 grain 0.6 eq 1 +0 truck_Idiophones__Cabasa__Cabasa1_Rub_v1_rr1_Mid.wav || bands 4.0 grain 0.7 eq 3 +0 truck_Idiophones__Cabasa__Cabasa1_Rub_v2_rr2_Mid.wav
+Shaker    0.05s  bands 4.5 grain 3.0 eq 2 +0 ire/sampire/samples/machines/tr909/tr909-shaker.flac || bands 4.7 grain 3.0 eq 2 +0 sampire/samples/machines/simmons/simmons-shaker.flac
+Maracas   0.16s  bands 4.9 grain 1.5 eq 4 +0 vcsl/Struck_Idiophones__Shaker_-_Legacy__shake2.wav || bands 5.0 grain 1.6 eq 4 +0 ire/sampire/samples/machines/tr606/tr606-shaker.flac
+78tamb    0.24s  bands 3.6 grain 1.0 eq 3 +0 mples/packs/drum-machines/cr-78/cr-78-tamb-long.flac || bands 4.7 grain 1.0 eq 3 +0 ples/packs/drum-machines/cr-78/cr-78-tamb-short.flac
+done

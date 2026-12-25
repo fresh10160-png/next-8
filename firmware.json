@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "next8",
+  "name": "NEXT-8",
+  "author": "Juso",
+  "license": "MPL-2.0",
+  "tagline": "a sound test",
+  "description": "A sound and load test.",
+  "tags": ["synth"],
+  "source": "https://github.com/fresh10160-png/next-8",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader"]
+  },
+  "credits": "Built on fm1-base."
+}

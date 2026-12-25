@@ -1,0 +1,20 @@
+HOUSE     all      0   -2   -7   -9  -13  -16  -20  -19  -20  width 0.16 crest 11.8
+          drums   -1    0   -4  -10  -17  -16  -18  -15  -15  width 0.06 crest 13.1
+          pad    -66  -64   -4    0   -5   -8  -14  -26  -46  width 0.62 crest 14.7
+TRANCE    all      0   -1   -5   -8  -11  -13  -17  -17  -19  width 0.14 crest 11.1
+          drums   -1    0   -4   -9  -17  -16  -17  -13  -15  width 0.05 crest 13.9
+          pad    -57  -12    0    0   -4   -4   -8  -20  -43  width 0.60 crest 16.1
+TRIP HOP  all      0   -3   -4   -9  -13  -18  -22  -18  -16  width 0.18 crest 12.8
+          drums  -10    0   -1  -10  -14  -19  -19  -15  -12  width 0.10 crest 15.5
+          pad    -54  -16   -1    0   -5  -10  -18  -31  -56  width 0.54 crest 15.5
+E-10 Goa Trance Drums Pattern    -9    0   -6  -14  -22  -21  -20  -14  -14  width 0.05 crest 12.1
+E-15 Goa Trance Drums Fill In     0    0  -13  -20  -21  -19  -17  -15  -17  width 0.07 crest 10.1
+A-48 Trance Pattern Break 3      -4    0   -8  -24  -29  -31  -24  -15  -12  width 0.13 crest 10.1
+B-09 House Pattern 1              0   -6  -14  -13  -13  -15  -24  -19  -18  width 0.30 crest 11.2
+B-26 House Pattern 18             0   -1   -6   -9  -13  -11  -22  -14  -16  width 0.28 crest 12.2
+B-28 House Pattern 20             0    0   -7  -11  -17  -19  -19  -16  -16  width 0.28 crest 11.2
+A-30 Trance Pattern 2            -3    0   -7  -12  -15  -16  -21  -15  -13  width 0.14 crest 11.5
+A-40 Trance Pattern 12           -6    0   -7  -13  -18  -17  -17  -19  -19  width 0.20 crest 12.2
+C-21 Trip Hop Pattern 3           0   -5  -13  -13  -14  -23  -22  -21  -21  width 0.27 crest 10.9
+C-25 Trip Hop Pattern 7          -1    0  -13   -5  -17  -20  -21  -15  -14  width 0.41 crest 12.4
+B-33 Hip Hop Pattern 3            0   -2  -10  -11  -10  -12  -16  -15  -15  width 0.51 crest 14.5

@@ -1,0 +1,8 @@
+Realch1   clean over hiss, dB by octave 500:14 1000:10 2000:13 4000:13 8000:13 | dies: original -9 -23 / ours -8 -19 -39 | re/samples/machines/mpc60/mpc60-hat.flac
+707ch     clean over hiss, dB by octave 500:15 1000:10 2000:11 4000:14 8000:13 | dies: original -7 / ours -7 -18 -37 | re/samples/machines/mpc60/mpc60-hat.flac
+606ch     clean over hiss, dB by octave 500:5 1000:5 2000:11 4000:15 8000:14 | dies: original -8 -25 / ours -12 -33 | 563739196, 'noise': 0.10445059898652734}
+Realoh1   clean over hiss, dB by octave 500:22 1000:14 2000:17 4000:16 8000:15 | dies: original 1 1 0 -2 -10 -25 / ours -5 -6 -8 -12 -18 -27 | 78.github.io/drums/packs/bigrusty/cy.wav
+707oh     clean over hiss, dB by octave 500:15 1000:12 2000:15 4000:15 8000:14 | dies: original -3 -4 -5 -11 / ours -4 -6 -10 -15 -25 -33 | les/h14/cl/rr1/hh_loose_tip_vl5_rr1.flac
+78oh      clean over hiss, dB by octave 500:3 1000:3 2000:4 4000:10 8000:8 | dies: original -3 -7 -12 -20 / ours -2 -5 -7 -20 | r-percussion/samples/OpenHiHat02-01.flac
+Ridecymb  clean over hiss, dB by octave 500:10 1000:12 2000:13 4000:13 8000:12 | dies: original -3 -5 -7 -12 -21 -33 / ours -2 -4 -7 -13 -23 -34 | ane78.github.io/drums/packs/tr808/rd.wav
+Tambouri  clean over hiss, dB by octave 500:2 1000:8 2000:7 4000:13 8000:12 | dies: original -6 -15 -20 -33 / ours -4 -9 -21 -30 -55 | __Tambourine_2__Tamb2_Hit_v2_rr2_Mid.wav

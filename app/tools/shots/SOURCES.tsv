@@ -1,0 +1,42 @@
+# file	kind	made from (all CC0 / public domain; circuits are worked out by app/tools/models.py)
+606bd1.wav	one-shot	circuit:bd99 {'f': 53.908, 'amt': 0.3161, 'tp': 0.09, 'd': 0.1143, 'shape': 0.2889, 'click': 1.3863, 'snap': 0.0029, 'drive': 0.0, 'lp': 655.323, 'knock': 0.3336}
+Drybd1.wav	one-shot	circuit:sweep {'a': 236.3003, 'b': 58.699, 'tp': 0.0366, 'd': 0.3613, 'fm': 0.9402, 'fr': 0.5, 'drive': 0.2607, 'lp': 2223.6114, 'knock': 0.8915}
+Drybd3.wav	one-shot	raw/bd_zome.flac
+Elecbd.wav	one-shot	circuit:sweep {'a': 301.7463, 'b': 73.67, 'tp': 0.0266, 'd': 0.154, 'fm': 0.6423, 'fr': 2.7619, 'drive': 1.5378, 'lp': 13391.0938, 'knock': 0.6221}
+Distbd1.wav	one-shot	circuit:sweep {'a': 125.7267, 'b': 48.4835, 'tp': 0.1168, 'd': 0.4602, 'fm': 0.4002, 'fr': 3.0, 'drive': 1.3871, 'lp': 8008.7853, 'knock': 0.5011}
+Cavebd.wav	one-shot	circuit:sweep {'a': 414.0033, 'b': 73.063, 'tp': 0.0133, 'd': 0.2651, 'fm': 1.1384, 'fr': 1.1012, 'drive': 0.9377, 'lp': 200.0, 'knock': 0.7339}
+Junglebd.wav	one-shot	raw/bd_zome.flac
+Rapsd.wav	one-shot	karoryfer.frankensnare/Samples/20m_basic/top/sn_vl7_rr1.flac
+Jnglesd1.wav	one-shot	karoryfer.unruly-drums/Samples/s14/btm/rr1/s14_rcshank_vl4_rr1.flac
+Drysd1.wav	one-shot	karoryfer.unruly-drums/Samples/s14/top/rr1/s14_rimshot_vl6_rr1.flac
+80809sd.wav	one-shot	circuit:sd99 {'f': 244.79136044510815, 'tone': 0.25095519809137506, 'snap': 1.148088209777, 'd': 0.14593225027356643, 'dn': 0.30196565695231986, 'br': 5338.165784156703}
+Clipsd2.wav	one-shot	circuit:sd88 {'f': 153.1692442112801, 'tone': 0.705042996043094, 'snap': 0.76554321233854, 'd': 0.10315008097141437, 'dn': 0.2936367812308456}
+Tightsd.wav	one-shot	karoryfer.frankensnare/Samples/20m_basic/top/sn_vl6_rr1.flac
+Hypersd2.wav	one-shot	karoryfer.unruly-drums/Samples/s22/ohr/rr1/s22_rcshank_vl4_rr1.flac
+Hc2clap.wav	one-shot	synthesizer-percussion/samples/Clap01.flac
+Rapclap1.wav	one-shot	circuit:clap {'fc': 1236.7818885725433, 'q': 1.5085225629351402, 'gap': 0.008328277950227551, 'tail': 0.10115454647381181, 'n3': 2, 'br': 0.31367124061077856}
+707clap.wav	one-shot	circuit:clap {'fc': 1399.6270115597922, 'q': 1.6769041362282207, 'gap': 0.0089986988864003, 'tail': 0.14901358666755926, 'n3': 3, 'br': 0.35402695275041773}
+Rimshot.wav	one-shot	karoryfer.frankensnare/Samples/10_basic/top/ss_vl4_rr1.flac
+Tinyrim2.wav	one-shot	uzu-drumkit/rim/10_rim_switchangel.wav
+Hicongas.wav	one-shot	vcsl/Struck_Membranophones__Darbuka__Darbuka_2_hit_vl1_rr2.wav
+Locongao.wav	one-shot	vcsl/Struck_Membranophones__Conga__Quinto_HitN_v2_rr2_Sum.wav
+Hibongoo.wav	one-shot	vcsl/Struck_Membranophones__Darbuka__Darbuka_2_hit_vl2_rr2.wav
+Lobongoo.wav	one-shot	vcsl/Struck_Membranophones__Bongos__BongoH_Hit1_v1_rr1_Mid.wav
+Cowbell.wav	one-shot	vcsl/Struck_Idiophones__Cowbells__Cowbell1_Hit_v3_rr1_Mid.wav
+78cowbel.wav	one-shot	SAMPire/sampire/samples/machines/sp1200/sp1200-cowbell.flac
+cym-CH909.wav	cymbal, led	raw/hat_tap.flac
+cym-OH909.wav	cymbal, led	vcsl/Struck_Idiophones__Hi-Hat_Cymbal__HiHat_HitLoose_rr2_Mid.wav
+cym-CR909.wav	cymbal, led	karoryfer.unruly-drums/Samples/c16/cl/rr1/cr_edge_vl4_rr1.flac
+cym-606ch.wav	cymbal, led	raw/hat_star.flac
+cym-RD909.wav	cymbal, led	dancrane78.github.io/drums/packs/swirly/cy.wav
+cym-707ch.wav	cymbal, led	dancrane78.github.io/drums/packs/spacoustic/ch.wav
+cym-78ch.wav	cymbal, led	synthesizer-percussion/samples/ClosedHiHat01-01.flac
+cym-Realch1.wav	cymbal, led	karoryfer.unruly-drums/Samples/h14/cl/rr1/hh_tight_tip_vl5_rr1.flac
+cym-707oh.wav	cymbal, led	karoryfer.unruly-drums/Samples/h14/ohl/rr1/hh_quarter_tip_vl5_rr1.flac
+cym-Realoh1.wav	cymbal, led	dancrane78.github.io/drums/packs/swirly/cy.wav
+cym-Tambouri.wav	cymbal, led	vcsl/Struck_Idiophones__Tambourine_1__Tamb1_Hit_v2_rr1_Mid.wav
+cym-Shaketam.wav	cymbal, led	vcsl/Struck_Idiophones__Tambourine_3_-_Legacy__tambourine_down_rr1.wav
+cym-Cabasaup.wav	cymbal, led	vcsl/Struck_Idiophones__Cabasa__Cabasa1_Rub_v1_rr1_Mid.wav
+cym-Shaker.wav	cymbal, led	SAMPire/sampire/samples/machines/tr909/tr909-shaker.flac
+cym-Maracas.wav	cymbal, led	vcsl/Struck_Idiophones__Shaker_-_Legacy__shake2.wav
+cym-78tamb.wav	cymbal, led	vcsl/Struck_Idiophones__Tambourine_5_-_Legacy__tamb3_rr3.wav

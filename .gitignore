@@ -1,0 +1,11 @@
+app/build/
+__pycache__/
+measure/ref/
+measure/dl/
+measure/out/
+measure/src/
+measure/raw/
+*.pkl
+*.npy
+*.jks
+*.keystore

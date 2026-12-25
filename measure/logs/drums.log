@@ -1,0 +1,50 @@
+606bd1     3.3 +2.3 eq0.9 dc  0 dr0.9 SAMPire/sampire/samples/packs/drum-machines/cr-78/cr-78-kick.flac
+606bd3     6.6 +0.3 eq0.3 dc 14 dr0.0 68723319, 'click': 0.29992632346477693, 'snap': 0.006875378682474279, 'ln': 0.9}
+Drybd1     9.5 -2.6 eq0.8 dc  6 dr0.0 raw/bd_sone.flac
+Drybd3    10.8 -2.0 eq1.2 dc  0 dr0.0 raw/bd_zome.flac
+Elecbd     9.4 +4.1 eq1.2 dc  6 dr1.2 raw/bd_zome.flac
+Distbd1    7.4 +1.6 eq1.0 dc  5 dr0.0 uzu-drumkit/bd/13_bd_mot4i.wav
+Distbd3    9.3 -1.7 eq0.3 dc  7 dr0.1 SAMPire/sampire/samples/machines/sp404/sp404-kick.flac
+Cavebd     8.9 +3.6 eq0.0 dc 37 dr0.0 raw/bd_boom.flac
+Junglebd   9.9 +6.6 eq1.2 dc  0 dr0.2 raw/bd_zome.flac
+Jnglebd2  10.2 +0.0 eq0.8 dc  0 dr0.0 uzu-drumkit/bd/13_bd_mot4i.wav
+Blipbd     8.9 -0.3 eq0.9 dc 15 dr2.0 5280480456765454, 'ln': 0.7, 'fm': 1.7151674965406418, 'fr': 1.1036709370621247}
+Rapsd      5.6 +0.0 eq1.0 dc  0 dr0.0 karoryfer.frankensnare/Samples/20m_basic/top/sn_vl7_rr1.flac
+Jnglesd1   5.9 +0.0 eq1.2 dc  0 dr0.1 karoryfer.unruly-drums/Samples/s14/btm/rr1/s14_rcshank_vl4_rr1.flac
+Jnglesd2   6.1 +2.6 eq1.2 dc  0 dr0.3 karoryfer.frankensnare/Samples/10_basic/btm/sn_vl6_rr1.flac
+Drysd1     5.5 +5.9 eq1.2 dc  2 dr0.3 karoryfer.unruly-drums/Samples/s14/top/rr1/s14_rimshot_vl6_rr1.flac
+80809sd    6.2 -1.1 eq1.2 dc 24 dr0.2 7, 'd': 0.14593225027356643, 'dn': 0.30196565695231986, 'br': 5338.165784156703}
+Elecsd1    7.2 -0.8 eq1.1 dc 33 dr0.2 uzu-drumkit/sd/13_sd_switchangel_2.wav
+Clipsd2    6.0 -2.1 eq1.0 dc  0 dr0.0 4, 'snap': 0.76554321233854, 'd': 0.10315008097141437, 'dn': 0.2936367812308456}
+Funkysd1   5.9 -2.3 eq1.2 dc  2 dr0.6 karoryfer.frankensnare/Samples/20m_basic/top/sn_vl7_rr1.flac
+Tightsd    6.1 -1.7 eq0.8 dc 61 dr0.0 karoryfer.frankensnare/Samples/20m_basic/top/sn_vl6_rr1.flac
+Hypersd2   7.2 -0.4 eq1.1 dc  0 dr0.4 karoryfer.unruly-drums/Samples/s22/ohr/rr1/s22_rcshank_vl4_rr1.flac
+Hc2clap    7.2 +1.8 eq1.1 dc  0 dr0.1 dancrane78.github.io/drums/packs/tr808/cp.wav
+Rapclap1   6.4 +0.0 eq1.1 dc 55 dr0.9 28277950227551, 'tail': 0.10115454647381181, 'n3': 2, 'br': 0.31367124061077856}
+Realclap   7.1 -1.4 eq1.2 dc  0 dr0.0 823279076638167, 'tail': 0.1589776746163648, 'n3': 2, 'br': 0.39180204373573413}
+707clap    6.0 -0.4 eq0.8 dc 23 dr0.0 89986988864003, 'tail': 0.14901358666755926, 'n3': 3, 'br': 0.35402695275041773}
+606ch      6.8 -0.4 eq1.2 dc  3 dr0.5 'q': 0.4736908156962579, 'cut': 6356.311563739196, 'noise': 0.10445059898652734}
+707ch      5.4 +0.5 eq1.2 dc 29 dr0.5 SAMPire/sampire/samples/machines/mpc60/mpc60-hat.flac
+78ch       7.9 +0.2 eq1.2 dc  8 dr1.4 , 'q': 0.8275428523879773, 'cut': 7984.4285863464, 'noise': 0.21013811318894843}
+Realch1    5.7 +1.3 eq0.8 dc  2 dr0.0 SAMPire/sampire/samples/machines/mpc60/mpc60-hat.flac
+Roomch     6.3 +2.0 eq1.2 dc  8 dr0.0 raw/hat_tap.flac
+707oh      5.4 +0.0 eq1.1 dc 28 dr0.0 karoryfer.unruly-drums/Samples/h14/cl/rr1/hh_loose_tip_vl5_rr1.flac
+Realoh1    6.1 +0.0 eq1.1 dc 13 dr0.3 dancrane78.github.io/drums/packs/bigrusty/cy.wav
+78oh       6.9 +5.2 eq1.1 dc 13 dr0.0 synthesizer-percussion/samples/OpenHiHat02-01.flac
+Roomoh     5.3 +0.6 eq1.1 dc 31 dr0.0 SAMPire/sampire/samples/machines/linndrum/linndrum-crash.flac
+Rimshot    7.3 +3.3 eq1.1 dc 12 dr0.0 karoryfer.frankensnare/Samples/10_basic/top/ss_vl4_rr1.flac
+Tinyrim2   7.7 +7.0 eq1.2 dc 35 dr0.0 uzu-drumkit/rim/10_rim_switchangel.wav
+Tambouri   6.3 -1.3 eq1.2 dc 14 dr0.0 vcsl/Struck_Idiophones__Tambourine_2__Tamb2_Hit_v2_rr2_Mid.wav
+Shaketam   6.3 -2.2 eq1.2 dc  0 dr0.0 vcsl/Struck_Idiophones__Tambourine_2__Tamb2_Hit_v2_rr2_Mid.wav
+78tamb     4.8 -0.1 eq0.4 dc 51 dr0.0 SAMPire/sampire/samples/packs/drum-machines/cr-78/cr-78-tamb-long.flac
+Cabasaup   6.7 -0.6 eq0.8 dc  4 dr0.5 vcsl/Struck_Idiophones__Cabasa__Cabasa1_Rub_v2_rr2_Mid.wav
+Shaker     6.8 -2.8 eq1.1 dc 36 dr0.0 uzu-drumkit/sh/10_sh_switchangel.wav
+Maracas    7.8 +0.0 eq1.2 dc  0 dr0.0 synthesizer-percussion/samples/Shaker04.flac
+Hicongas   8.0 -2.9 eq1.1 dc 32 dr0.0 vcsl/Struck_Membranophones__Darbuka__Darbuka_2_hit_vl1_rr2.wav
+Locongao   4.8 +0.9 eq1.0 dc 22 dr0.6 vcsl/Struck_Membranophones__Conga__Quinto_HitN_v2_rr2_Sum.wav
+Hibongoo   7.1 +5.2 eq0.8 dc 23 dr0.0 vcsl/Struck_Membranophones__Darbuka__Darbuka_2_hit_vl2_rr2.wav
+Lobongoo   7.5 +2.4 eq0.3 dc  0 dr0.7 vcsl/Struck_Membranophones__Bongos__BongoH_Hit1_v1_rr1_Mid.wav
+Cowbell    5.6 -4.0 eq0.9 dc 32 dr0.8 vcsl/Struck_Idiophones__Cowbells__Cowbell1_Hit_v3_rr1_Mid.wav
+78cowbel   6.1 +0.6 eq1.0 dc 31 dr0.1 SAMPire/sampire/samples/packs/drum-machines/cr-78/cr-78-cowbell.flac
+Ridecymb   6.0 +1.1 eq1.2 dc  0 dr0.0 dancrane78.github.io/drums/packs/tr808/rd.wav
+median 6.6094640390652275

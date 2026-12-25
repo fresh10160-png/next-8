@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXT-8 on the FM-1 itself</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ff6a5c}a:hover{color:#ffb0a8}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 860px; box-sizing: border-box; overflow: hidden; background-color: #3a3d41; font-family: 'Saira Semi Condensed', 'Arial Narrow', sans-serif; color: #f2f3f4">
+
+<sc-for list="{{ knobs }}" as="k" hint-placeholder-count="8">
+<div style="position: absolute; left: {{k.lx}}px; top: {{k.ty}}px; width: 150px; font-size: 14px; line-height: 17px; font-weight: 500; text-align: center; color: #c5c9cd">{{k.fm}}</div>
+<div style="position: absolute; left: {{k.kx}}px; top: {{k.ky}}px; width: {{k.d}}px; height: {{k.d}}px; border-radius: 60px; background-color: #1d1f21; box-shadow: 0 5px 8px rgba(0,0,0,0.45), inset 0 0 0 7px #2c2f32"></div>
+<div style="position: absolute; left: {{k.lx}}px; top: {{k.by}}px; width: 150px; font-size: 18px; line-height: 21px; font-weight: 700; text-align: center">{{k.name}}</div>
+<div style="position: absolute; left: {{k.lx}}px; top: {{k.sy}}px; width: 150px; font-size: 14px; line-height: 17px; font-weight: 600; text-align: center; color: #ff9187">{{k.sub}}</div>
+</sc-for>
+
+<sc-for list="{{ buttons }}" as="b" hint-placeholder-count="14">
+<div style="position: absolute; left: {{b.x}}px; top: {{b.y}}px; width: {{b.w}}px; height: {{b.h}}px; box-sizing: border-box; padding: 5px 2px; border-radius: 9px; background-color: #55534f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center">
+<span style="font-size: 13px; line-height: 14px; font-weight: 500; color: #d5d3cf">{{b.fm}}</span>
+<span style="font-size: 14px; line-height: 15px; font-weight: 700; white-space: pre-line">{{b.name}}</span>
+</div>
+</sc-for>
+
+<div style="position: absolute; left: 353px; top: 20px; width: 514px; height: 514px; border-radius: 22px; background-color: #0b0b0c"></div>
+<div style="position: absolute; left: 370px; top: 37px; width: 480px; height: 480px; overflow: hidden; background-color: #c3c6c8">
+<div style="position: absolute; left: 0px; top: 0px; width: 480px; height: 166px; background-color: #1b0b0b; border-bottom: 4px solid #17181a"></div>
+<div style="position: absolute; left: 20px; top: 8px; width: 190px; font-size: 18px; line-height: 22px; font-weight: 700; text-align: center; color: #d6b9b6">CURRENT</div>
+<div style="position: absolute; left: 270px; top: 8px; width: 190px; font-size: 18px; line-height: 22px; font-weight: 700; text-align: center; color: #d6b9b6">NEXT</div>
+<svg role="img" aria-label="Current A12, next A13" viewBox="0 0 480 100" style="position: absolute; left: 0px; top: 32px; width: 480px; height: 100px">
+<path d="M224 32L256 48L224 64Z" fill="#ff3222"></path>
+<sc-for list="{{ digits }}" as="d" hint-placeholder-count="6"><g transform="{{d.at}}"><path d="{{d.off}}" fill="#3a1110"></path><path d="{{d.on}}" fill="#ff3222"></path></g></sc-for>
+</svg>
+<div style="position: absolute; left: 20px; top: 136px; width: 440px; display: flex; justify-content: space-between; font-size: 18px; line-height: 22px; font-weight: 700; color: #d6b9b6"><span>PATTERN</span><span>GROOVE 12</span><span>132.0</span></div>
+<sc-for list="{{ rtm }}" as="r" hint-placeholder-count="4">
+<div style="position: absolute; left: {{r.x}}px; top: 176px; width: 120px; font-size: 18px; line-height: 22px; font-weight: 700; text-align: center; color: #17181a">{{r.name}}</div>
+<svg aria-hidden="true" viewBox="-40 -40 80 80" style="position: absolute; left: {{r.kx}}px; top: 200px; width: 80px; height: 80px"><circle cx="0" cy="0" r="31" fill="#232527"></circle><circle cx="0" cy="0" r="19" fill="#dfe1e3"></circle><g transform="{{r.rot}}"><path d="M0 -30V-6" stroke="#17181a" stroke-width="6"></path></g></svg>
+<div style="position: absolute; left: {{r.x}}px; top: 280px; width: 120px; font-size: 26px; line-height: 28px; font-weight: 700; text-align: center; color: #17181a">{{r.v}}</div>
+</sc-for>
+<sc-for list="{{ parts }}" as="p" hint-placeholder-count="8">
+<div style="position: absolute; left: {{p.x}}px; top: 318px; width: 52px; height: 48px; box-sizing: border-box; border: 3px solid #111213; border-radius: 4px; background-color: {{p.bg}}; color: #ffffff; font-size: 22px; line-height: 26px; font-weight: 700; text-align: center">{{p.n}}<div style="width: 24px; height: 7px; margin: 3px auto 0px; background-color: {{p.led}}"></div></div>
+</sc-for>
+<sc-for list="{{ pads }}" as="p" hint-placeholder-count="16">
+<div style="position: absolute; left: {{p.x}}px; top: 380px; width: 27px; height: {{p.h}}px; box-sizing: border-box; border: 2px solid #111213; background-color: {{p.bg}}"><div style="width: 15px; height: 8px; margin: 8px auto 0px; background-color: {{p.led}}"></div></div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 34px; top: 560px; width: 1212px; height: 282px; border-radius: 24px; background-color: #242629"></div>
+<sc-for list="{{ blacks }}" as="b" hint-placeholder-count="11">
+<div style="position: absolute; left: {{b.x}}px; top: 574px; width: 64px; height: 100px; box-sizing: border-box; padding: 8px 1px; border-radius: 30px; background-color: #57454a; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 15px; font-weight: 700; text-align: center; white-space: pre-line">{{b.name}}</div>
+</sc-for>
+<sc-for list="{{ whites }}" as="w" hint-placeholder-count="16">
+<div style="position: absolute; left: {{w.x}}px; top: 684px; width: 64px; height: 112px; border-radius: 30px; background-color: {{w.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 26px; line-height: 28px; font-weight: 700"><span style="width: 24px; height: 7px; border-radius: 3px; background-color: {{w.led}}"></span>{{w.n}}</div>
+</sc-for>
+<div style="position: absolute; left: 60px; top: 804px; width: 1160px; font-size: 18px; line-height: 24px; font-weight: 600; text-align: center; color: #e3e5e7">White keys: the 16 pads. Steps, patterns (PTN SET), phrases (RPS SET) or notes.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+var SEG = { '1': 6, '2': 91, '3': 79, 'A': 119 };
+var BAR = ['M5 2H29L25 7H9Z', 'M31 4V28L28 31L26 27V9Z', 'M31 36V60L26 55V37L28 33Z', 'M5 62H29L25 57H9Z', 'M3 36L6 33L8 37V55L3 60Z', 'M3 4L8 9V27L6 31L3 28Z', 'M7 32L10 29.5H24L27 32L24 34.5H10Z'];
+class Component extends DCLogic {
+renderVals() {
+var K = (fm, x, y, d, name, sub) => ({ fm: fm, lx: x - 75, ty: y - d / 2 - 24, kx: x - d / 2, ky: y - d / 2, d: d, by: y + d / 2 + 8, sy: y + d / 2 + 29, name: name, sub: sub });
+var row = [['FX', 'EFFECT'], ['SEL', 'SHIFT'], ['ENV', 'ATTACK\nDECAY'], ['LFO', 'MOD\nRATE'], ['EDIT', 'FUNC'], ['GLO', 'SELECT'], ['HOME', 'PLAY\nMODE'], ['SAVE', 'ENTER'], ['ARP', 'ARP ON'], ['SEQ', 'PTN SET\nRPS SET'], ['PLAY', 'PLAY\nSTOP'], ['REC', 'REC\nSTEP REC']];
+var black = [2, 4, 7, 9, 11, 14], hit = [0, 3, 6, 8, 11, 14];
+return {
+knobs: [K('MASTER', 92, 104, 88, 'VOLUME', 'LOW BOOST'), K('SELECT', 262, 104, 88, 'PART', 'MUTE'), K('PRESETS', 92, 306, 88, 'VALUE', 'PATTERN, TONE'), K('ALGORITHM', 262, 306, 88, 'TIMING', 'QUANTIZE TYPE'), K('KNOB 1', 936, 98, 72, 'LFO', 'PORTA'), K('KNOB 2', 1030, 98, 72, 'CUTOFF', 'LEVEL'), K('KNOB 3', 1124, 98, 72, 'RESO', 'PANPOT'), K('KNOB 4', 1218, 98, 72, 'ENV', 'RELEASE')].map((k, i) => i > 3 ? Object.assign(k, {}) : k),
+buttons: row.map((b, i) => ({ fm: b[0], name: b[1], x: 884 + (i % 6) * 64.5, y: 250 + Math.floor(i / 6) * 92, w: 60, h: 84 })).concat([{ fm: 'OCT-', name: 'OCTAVE -', x: 40, y: 450, w: 136, h: 58 }, { fm: 'OCT+', name: 'OCTAVE +', x: 184, y: 450, w: 136, h: 58 }]),
+digits: 'A12A13'.split('').map((c, i) => { var v = SEG[c]; return { at: 'translate(' + (i < 3 ? 26 + i * 64 : 274 + (i - 3) * 64) + ' 2) skewX(-5) scale(1.5)', on: BAR.filter((_, j) => v >> j & 1).join(''), off: BAR.filter((_, j) => !(v >> j & 1)).join('') || 'M0 0' }; }),
+rtm: [['LFO', 36, 0.28], ['CUTOFF', 84, 0.66], ['RESO', 61, 0.48], ['DECAY', 48, 0.38]].map((r, i) => ({ name: r[0], v: r[1], x: i * 120, kx: i * 120 + 20, rot: 'rotate(' + (r[2] * 270 - 135) + ')' })),
+parts: ['R', '1', '2', '3', '4', '5', '6', '7'].map((n, i) => ({ n: n, x: 10 + i * 58.6, bg: i === 1 ? '#3f4346' : '#7d8387', led: i === 6 ? '#5a2420' : '#ff3222' })),
+pads: Array.from({ length: 16 }, (_, i) => ({ x: 9 + i * 29, h: black.indexOf(i) >= 0 ? 86 : 72, bg: black.indexOf(i) >= 0 ? '#26282b' : '#e9ebec', led: hit.indexOf(i) >= 0 ? '#ff3222' : black.indexOf(i) >= 0 ? '#5a2420' : '#a98883' })),
+blacks: [['R\nBD', 129], ['1\nSD', 202], ['2\nHH', 275], ['3\nCLP', 421], ['4\nCYM', 494], ['5\nTOM', 640], ['6\nHIT', 713], ['7\nOTH', 786], ['PART\nMUTE', 932], ['RHY\nMUTE', 1005], ['TAP', 1151]].map((b) => ({ name: b[0], x: b[1] - 32 })),
+whites: Array.from({ length: 16 }, (_, i) => ({ n: i + 1, x: 60 + i * 73, bg: hit.indexOf(i) >= 0 ? '#7a5a1c' : '#56423f', led: hit.indexOf(i) >= 0 ? '#ffc14d' : '#8f7772' })) };
+}
+}
+</script>
+</body>
+</html>

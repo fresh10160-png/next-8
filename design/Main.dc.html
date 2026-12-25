@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXT-8, the front panel on the phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#17181a}a:hover{color:#a81410}
+</style>
+</helmet>
+<div style="position: relative; width: 1200px; height: 540px; box-sizing: border-box; overflow: hidden; background-color: #c3c6c8; background-image: linear-gradient(#d3d6d8, #b2b6b9); font-family: 'Saira Semi Condensed', 'Arial Narrow', sans-serif; color: #17181a; user-select: none">
+
+<sc-for list="{{ boxes }}" as="b" hint-placeholder-count="6">
+<div style="position: absolute; left: {{b.x}}px; top: 10px; width: {{b.w}}px; height: 146px; box-sizing: border-box; border: 2px solid #17181a; border-radius: 6px"></div>
+<div style="position: absolute; left: {{b.x}}px; top: 10px; width: {{b.w}}px; height: 21px; border-radius: 6px 6px 0px 0px; background-color: #17181a; color: #e6e8ea; font-size: 12px; line-height: 21px; font-weight: 600; letter-spacing: 1px; text-align: center">{{b.name}}</div>
+</sc-for>
+
+<sc-for list="{{ knobs }}" as="k" hint-placeholder-count="9">
+<svg aria-hidden="true" viewBox="-40 -40 80 80" style="position: absolute; left: {{k.x}}px; top: 38px; width: 76px; height: 76px">
+<path d="M-24.7 24.7L-27.6 27.6M-34 7.5L-37.6 8.3M-32.4 -13.4L-36 -14.9M-20.5 -28.2L-22.8 -31.3M0 -35L0 -39M20.5 -28.2L22.8 -31.3M32.4 -13.4L36 -14.9M34 7.5L37.6 8.3M24.7 24.7L27.6 27.6" stroke="#17181a" stroke-width="1.8" fill="none"></path>
+<circle cx="1.5" cy="3" r="30" fill="#000000" opacity="0.28"></circle>
+<circle cx="0" cy="0" r="30" fill="#232527"></circle>
+<circle cx="0" cy="0" r="27.5" fill="none" stroke="#3b3e41" stroke-width="4.5" stroke-dasharray="3.6 3.6"></circle>
+<circle cx="0" cy="0" r="19" fill="#c9ccce"></circle>
+<circle cx="0" cy="-0.8" r="18" fill="#dfe1e3"></circle>
+<g transform="{{k.rot}}"><path d="M0 -29V-7" stroke="{{k.hand}}" stroke-width="4.6" stroke-linecap="round"></path></g>
+</svg>
+<div style="position: absolute; left: {{k.lx}}px; top: 114px; width: 116px; font-size: 13px; line-height: 15px; font-weight: 700; text-align: center; color: {{k.nameInk}}">{{k.name}}</div>
+<div style="position: absolute; left: {{k.lx}}px; top: 131px; width: 116px; display: flex; justify-content: center"><span style="padding: 0px 6px; background-color: {{k.subBg}}; color: #eceeef; font-size: 11px; line-height: 15px; font-weight: 600; letter-spacing: 0.4px">{{k.sub}}</span></div>
+<div style="position: absolute; left: {{k.nx}}px; top: 36px; width: 18px; height: 18px; border-radius: 9px; background-color: {{k.numBg}}; color: #ffffff; font-size: 12px; line-height: 18px; font-weight: 700; text-align: center">{{k.num}}</div>
+</sc-for>
+
+<sc-for list="{{ keys }}" as="b" hint-placeholder-count="26">
+<div style="position: absolute; left: {{b.tx}}px; top: {{b.ty}}px; width: {{b.tw}}px; font-size: {{b.fs}}px; line-height: 14px; font-weight: 700; text-align: center; white-space: nowrap">{{b.name}}</div>
+<button type="button" aria-label="{{b.label}}" aria-pressed="{{b.on}}" onClick="{{b.tap}}" style="position: absolute; left: {{b.x}}px; top: {{b.y}}px; width: {{b.w}}px; height: {{b.h}}px; padding: 0px; border: 2px solid #111213; border-radius: 5px; cursor: pointer; background-color: {{b.bg}}; box-shadow: inset 0 2px 0 {{b.hi}}, 0 3px 4px rgba(0,0,0,0.35); color: {{b.ink}}; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px">
+<span style="display: {{b.ledShow}}; width: 20px; height: 5px; border-radius: 2px; background-color: {{b.led}}; box-shadow: 0 0 {{b.glow}}px {{b.led}}"></span>
+<span style="display: {{b.glyphShow}}">{{b.glyph}}</span>
+</button>
+</sc-for>
+
+<div style="position: absolute; left: 132px; top: 166px; width: 577px; border-top: 2px solid #17181a"></div>
+<sc-for list="{{ drumNames }}" as="d" hint-placeholder-count="8">
+<div style="position: absolute; left: {{d.x}}px; top: 238px; width: 73px; font-size: 12px; line-height: 14px; font-weight: 600; text-align: center; color: {{d.ink}}">{{d.name}}</div>
+</sc-for>
+
+<sc-for list="{{ selects }}" as="s" hint-placeholder-count="5">
+<div style="position: absolute; left: {{s.x}}px; top: 166px; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="width: 11px; height: 11px; border-radius: 6px; background-color: {{s.led}}; box-shadow: 0 0 {{s.glow}}px {{s.led}}"></span>
+<span style="font-size: 11px; line-height: 12px; font-weight: 700; text-align: center">{{s.name}}</span>
+</div>
+</sc-for>
+<div style="position: absolute; left: 800px; top: 221px; width: 64px; font-size: 13px; line-height: 16px; font-weight: 700; text-align: center">SELECT</div>
+
+<button type="button" aria-label="Value dial: next pattern" onClick="{{ turn }}" style="position: absolute; left: 773px; top: 256px; width: 118px; height: 118px; padding: 0px; border: 0px; border-radius: 59px; cursor: pointer; background-color: transparent">
+<svg aria-hidden="true" viewBox="-59 -59 118 118" style="display: block; width: 118px; height: 118px">
+<circle cx="2" cy="4" r="54" fill="#000000" opacity="0.3"></circle>
+<circle cx="0" cy="0" r="54" fill="#1b1c1e"></circle>
+<circle cx="0" cy="0" r="50" fill="none" stroke="#34373a" stroke-width="5" stroke-dasharray="4.4 4.33"></circle>
+<circle cx="0" cy="0" r="45" fill="#26282a"></circle>
+<g transform="{{ dialRot }}"><circle cx="0" cy="-26" r="12.5" fill="#17181a"></circle><circle cx="0" cy="-25" r="11" fill="#303336"></circle></g>
+</svg>
+</button>
+<div style="position: absolute; left: 902px; top: 356px; width: 44px; font-size: 13px; line-height: 16px; font-weight: 700">VALUE</div>
+
+<div style="position: absolute; left: 1072px; top: 222px; width: 116px; text-align: center">
+<div style="font-size: 27px; line-height: 27px; font-weight: 800; letter-spacing: 0.5px">NEXT-8</div>
+<div style="font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 2.4px">HALFBOX</div>
+</div>
+
+<div style="position: absolute; left: 342px; top: 262px; width: 367px; height: 116px; box-sizing: border-box; border: 3px solid #17181a; border-radius: 6px; background-color: #1b0b0b">
+<div style="position: absolute; left: 14px; top: 4px; width: 138px; font-size: 12px; line-height: 15px; font-weight: 700; letter-spacing: 1px; text-align: center; color: #d6b9b6">CURRENT</div>
+<div style="position: absolute; left: 209px; top: 4px; width: 138px; font-size: 12px; line-height: 15px; font-weight: 700; letter-spacing: 1px; text-align: center; color: #d6b9b6">NEXT</div>
+<svg role="img" aria-label="{{ readout }}" viewBox="0 0 361 66" style="position: absolute; left: 0px; top: 20px; width: 361px; height: 66px">
+<path d="M172 22L190 33L172 44Z" fill="{{ arrow }}"></path>
+<sc-for list="{{ digits }}" as="d" hint-placeholder-count="6">
+<g transform="{{d.at}}"><path d="{{d.off}}" fill="#3a1110"></path><path d="{{d.on}}" fill="#ff3222"></path></g>
+</sc-for>
+</svg>
+<sc-for list="{{ lamps }}" as="l" hint-placeholder-count="4">
+<div style="position: absolute; left: {{l.x}}px; top: 91px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 14px; font-weight: 600; color: #d6b9b6"><span style="width: 9px; height: 9px; border-radius: 5px; background-color: {{l.led}}; box-shadow: 0 0 {{l.glow}}px {{l.led}}"></span>{{l.name}}</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 130px; top: 386px; width: 970px; height: 20px; border-radius: 3px; background-color: #17181a"></div>
+<sc-for list="{{ marks }}" as="m" hint-placeholder-count="16">
+<div style="position: absolute; left: {{m.x}}px; top: 386px; width: 56px; font-size: 13px; line-height: 20px; font-weight: 700; text-align: center; color: {{m.ink}}">{{m.n}}</div>
+</sc-for>
+
+<sc-for list="{{ pads }}" as="p" hint-placeholder-count="16">
+<button type="button" aria-label="{{p.label}}" aria-pressed="{{p.on}}" onClick="{{p.tap}}" style="position: absolute; left: {{p.x}}px; top: 412px; width: 57px; height: {{p.h}}px; box-sizing: border-box; padding: 9px 1px 6px; border: 2px solid #111213; border-radius: 4px 4px 8px 8px; cursor: pointer; background-color: {{p.bg}}; box-shadow: inset 0 3px 0 {{p.hi}}, inset 0 -7px 0 {{p.lo}}, 0 3px 4px rgba(0,0,0,0.4); color: {{p.ink}}; font-family: inherit; font-size: 11.5px; line-height: 13px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
+<span style="width: 24px; height: 6px; border-radius: 2px; background-color: {{p.led}}; box-shadow: 0 0 {{p.glow}}px {{p.led}}"></span>
+<span style="white-space: pre-line; text-align: center; padding-bottom: 8px">{{p.text}}</span>
+</button>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":540}}'>
+var SEG = { '0': 63, '1': 6, '2': 91, '3': 79, '4': 102, '5': 109, '6': 125, '7': 7, '8': 127, '9': 111, 'A': 119, 'b': 124, 'C': 57, 'd': 94, 'E': 121, 'F': 113, 'G': 61, 'H': 118, 'n': 84, 'o': 92, 'P': 115, 'r': 80, 't': 120, 'U': 62, 'u': 28, '-': 64, ' ': 0 };
+var BAR = ['M5 2H29L25 7H9Z', 'M31 4V28L28 31L26 27V9Z', 'M31 36V60L26 55V37L28 33Z', 'M5 62H29L25 57H9Z', 'M3 36L6 33L8 37V55L3 60Z', 'M3 4L8 9V27L6 31L3 28Z', 'M7 32L10 29.5H24L27 32L24 34.5H10Z'];
+var RED = '#ff3222', DARK = '#6a2723';
+var BLACK = [2, 4, 7, 9, 11, 14];
+var EDIT = ['ARP\nSTYLE', 'GRID', 'GROOVE', 'SHUFFLE', 'DELAY\nTYPE', 'DELAY\nLEVEL', 'CHORUS\nTYPE', 'CHORUS\nLEVEL', 'LFO\nWAVE', 'LFO\nPITCH', 'LFO\nFILTER', 'LFO\nAMP', 'BEND\nRANGE', 'OUT\nASSIGN', '', 'SYSTEM'];
+var PHR = ['Acid 1', 'Acid 2', 'Hoover', 'Stab', 'Piano', 'Perc 1', 'Perc 2', 'Roll', 'Bleep', 'Pad', 'Choir', 'Zap', 'Clav', 'Organ', 'Vox', 'Crash'];
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { play: false, step: 0, part: 1, how: 'select', mute: { 6: true }, rmute: {}, sel: 2, set: '', func: false, shift: false, fx: 0, q: 1, arp: false, env: 0, lfo: 0, ptn: 11, rec: false, scale: 0, rps: { 0: true, 5: true },
+trig: { 0: [0, 4, 8, 12], 1: [0, 3, 6, 8, 11, 14], 2: [2, 6, 10, 14], 3: [4, 12], 4: [0], 5: [7, 15], 6: [0, 10], 7: [3, 9] } };
+}
+componentWillUnmount() { clearInterval(this.clock); }
+go() { if (this.state.play) { clearInterval(this.clock); this.setState({ play: false, step: 0 }); return; } this.clock = setInterval(() => this.setState((s) => ({ step: (s.step + 1) % 16 })), 115); this.setState({ play: true }); }
+renderVals() {
+var s = this.state, set = (o) => () => this.setState(o), flip = (k) => () => this.setState((q) => { var o = {}; o[k] = !q[k]; return o; });
+var ptn = (n) => 'AbCdEFGH'[Math.floor(n / 16) % 8] + ('0' + (n % 16 + 1)).slice(-2);
+var now = s.sel === 0 ? '132' : s.sel === 4 ? 'b0' + (s.part + 1) : s.set === 'rps' ? 'P01' : ptn(s.ptn), nxt = s.sel === 0 ? '- 0' : s.sel === 4 ? 'P' + ('0' + s.part).slice(-2) : s.set === 'rps' ? 'n-' + Object.keys(s.rps).filter((k) => s.rps[k]).length : ptn(s.ptn + 1);
+var digits = (now + nxt).split('').map((c, i) => { var v = SEG[c] || 0; return { at: 'translate(' + (i < 3 ? 22 + i * 44 : 215 + (i - 3) * 44) + ' 1) skewX(-5)', on: BAR.filter((_, j) => v >> j & 1).join('') || 'M0 0', off: BAR.filter((_, j) => !(v >> j & 1)).join('') || 'M0 0' }; });
+var K = (x, name, sub, v, n) => ({ x: x - 38, lx: x - 58, nx: x - 44, name: name, sub: sub || ' ', subBg: sub ? (s.func ? '#c2170f' : '#17181a') : 'transparent', nameInk: s.func && sub ? '#5b5e61' : '#17181a', rot: 'rotate(' + (v * 270 - 135) + ')', hand: '#17181a', num: n || '', numBg: n ? '#c2170f' : 'transparent' });
+var boxes = [{ x: 12, w: 152, name: 'VOLUME' }, { x: 172, w: 150, name: 'ARPEGGIO' }, { x: 320, w: 152, name: 'PLAY QUANTIZE' }, { x: 470, w: 146, name: 'EFFECT' }, { x: 624, w: 564, name: 'REALTIME MODIFY' }];
+var knobs = [K(50, 'VOLUME', '', 0.7), K(124, 'LOW BOOST', '', 0.35), K(226, 'ACCENT RATE', 'OCTAVE RANGE', 0.5), K(370, 'TIMING', 'VELOCITY', 0.62), K(520, 'TIME/RATE', 'EFX LEVEL', 0.4), K(764, 'LFO', 'PORTA TIME', 0.28, '1'), K(893, 'CUTOFF', 'LEVEL', 0.66, '2'), K(1000, 'RESONANCE', 'PANPOT', 0.48, '3'), K(1104, 'ENVELOPE', 'RELEASE', 0.38, '4')];
+var B = (name, x, y, w, h, o) => { o = o || {}; var on = !!o.on, light = o.light; return { name: o.over === false ? '' : name, label: o.label || name, tx: x - 24, tw: w + 48, ty: y - 16, fs: o.fs || 12, x: x, y: y, w: w, h: h, on: on, bg: light ? '#d9dcde' : o.black ? '#25272a' : '#7d8387', hi: light ? '#ffffff' : o.black ? '#44484b' : '#a5abaf', ink: light ? '#17181a' : '#ffffff', led: on ? RED : DARK, glow: on ? 9 : 0, ledShow: o.noled ? 'none' : 'block', glyph: o.glyph || '', glyphShow: o.glyph ? 'block' : 'none', tap: o.tap || (() => {}) }; };
+var keys = [
+B('ON', 270, 82, 44, 30, { on: s.arp, label: 'Arpeggio on', tap: flip('arp'), fs: 11 }), B(['GRID', 'GROOVE', 'SHUFFLE'][s.q], 420, 82, 44, 30, { on: true, label: 'Play quantize type', tap: () => this.setState({ q: (s.q + 1) % 3 }), fs: 11 }),
+B(s.fx ? 'CHORUS' : 'DELAY', 566, 82, 44, 30, { on: !s.fx, label: 'Effect select', tap: () => this.setState({ fx: 1 - s.fx }), fs: 11 }), B(s.func ? 'PORTA' : 'RND PAN', 644, 82, 48, 30, { on: false, label: 'Random pan', fs: 11 }),
+B(s.lfo ? 'RATE' : 'MOD', 808, 82, 40, 30, { on: !s.lfo, label: 'LFO: rate or modulation', tap: () => this.setState({ lfo: 1 - s.lfo }), fs: 11 }), B(s.env ? 'ATTACK' : 'DECAY', 1144, 82, 40, 30, { on: !s.env, label: 'Envelope: attack or decay', tap: () => this.setState({ env: 1 - s.env }), fs: 11 }),
+B('PART SELECT', 14, 184, 102, 38, { on: s.how === 'select', tap: set({ how: 'select' }) }), B('PART MUTE', 14, 240, 102, 38, { on: s.how === 'mute', tap: set({ how: 'mute' }) }), B('RHYTHM MUTE', 14, 296, 102, 38, { on: s.how === 'rhythm', tap: set({ how: 'rhythm' }) }),
+B('- OCTAVE', 134, 280, 60, 36, { black: true, noled: true, glyph: '-' }), B('OCTAVE +', 202, 280, 60, 36, { black: true, noled: true, glyph: '+' }), B('TRANSPOSE', 270, 280, 60, 36, { black: true }),
+B('PTN SET', 134, 338, 60, 36, { black: true, on: s.set === 'ptn', tap: () => this.setState({ set: s.set === 'ptn' ? '' : 'ptn' }) }), B('RPS SET', 202, 338, 60, 36, { black: true, on: s.set === 'rps', tap: () => this.setState({ set: s.set === 'rps' ? '' : 'rps' }) }), B('PLAY MODE', 270, 338, 60, 36, { light: true, noled: true }),
+B('', 736, 212, 58, 36, { black: true, noled: true, glyph: '\u25C0', label: 'Select left', tap: () => this.setState({ sel: (s.sel + 4) % 5 }) }), B('', 870, 212, 58, 36, { black: true, noled: true, glyph: '\u25B6', label: 'Select right', tap: () => this.setState({ sel: (s.sel + 1) % 5 }) }),
+B('BWD / TIE', 954, 182, 112, 38, { noled: true, glyph: '\u25C0\u25C0' }), B('FWD / REST', 1074, 182, 112, 38, { noled: true, glyph: '\u25B6\u25B6' }), B('REC', 954, 238, 112, 38, { on: s.rec, tap: flip('rec') }),
+B('STOP', 954, 294, 112, 38, { noled: true, glyph: '\u25A0', tap: () => { clearInterval(this.clock); this.setState({ play: false, step: 0 }); } }), B('PLAY', 1074, 294, 112, 38, { on: s.play, tap: () => this.go() }),
+B('', 954, 340, 112, 36, { noled: true, glyph: 'ENTER', label: 'Enter' }), B('', 1074, 340, 112, 36, { noled: true, glyph: 'EXIT', label: 'Exit', tap: set({ set: '', shift: false, func: false }) }),
+B('SCALE / MEASURE', 14, 354, 102, 34, { on: true, tap: () => this.setState({ scale: (s.scale + 1) % 3 }) }), B('FUNC', 14, 409, 102, 38, { light: true, on: s.func, tap: flip('func') }), B('SHIFT', 14, 468, 102, 44, { light: true, on: s.shift, tap: flip('shift') }),
+B('TAP', 1112, 412, 74, 98, { black: true, noled: true, over: false, glyph: 'TAP' })];
+var hot = s.play ? s.step : -1;
+for (var i = 0; i < 8; i++) (function (i, me) {
+var sounding = hot >= 0 && s.trig[i].indexOf(hot) >= 0 && !s.mute[i], on = s.how === 'select' ? s.part === i : s.how === 'mute' ? !s.mute[i] : !s.rmute[i];
+var b = B(i ? '' + i : 'R', 134 + i * 73, 192, 66, 44, { on: on || sounding, label: i ? 'Part ' + i : 'Rhythm part', fs: 17, tap: () => { if (s.how === 'select') me.setState({ part: i }); else { var k = s.how === 'mute' ? 'mute' : 'rmute', o = {}, m = Object.assign({}, s[k]); m[i] = !m[i]; o[k] = m; me.setState(o); } } });
+b.ty = 172; if (s.part === i) b.bg = '#4d5256'; keys.push(b);
+})(i, this);
+var pads = [];
+for (var j = 0; j < 16; j++) (function (j, me) {
+var dark = BLACK.indexOf(j) >= 0, rps = s.set === 'rps', ps = s.set === 'ptn', st = s.trig[s.part].indexOf(j) >= 0, on = rps ? !!s.rps[j] : ps ? j === s.ptn % 16 : st;
+if (hot === j) on = !on;
+pads.push({ x: 132 + j * 60.6, h: dark ? 116 : 98, bg: dark ? '#26282b' : '#e9ebec', hi: dark ? '#4a4e52' : '#ffffff', lo: dark ? '#131416' : '#b9bdc0', ink: dark ? '#eceeef' : '#17181a', on: on, led: on ? RED : dark ? '#5a2420' : '#8b5b56', glow: on ? 10 : 0, label: 'Pad ' + (j + 1), text: s.shift ? EDIT[j] : rps ? PHR[j] : ps ? ptn(Math.floor(s.ptn / 16) * 16 + j) : ' ',
+tap: () => { if (rps) { var r = Object.assign({}, s.rps); r[j] = !r[j]; me.setState({ rps: r }); } else if (ps) me.setState({ ptn: Math.floor(s.ptn / 16) * 16 + j }); else { var t = Object.assign({}, s.trig), a = t[s.part].slice(), k = a.indexOf(j); if (k < 0) a.push(j); else a.splice(k, 1); t[s.part] = a; me.setState({ trig: t }); } } });
+})(j, this);
+var lamp = (x, name, on) => ({ x: x, name: name, led: on ? RED : '#4a1916', glow: on ? 7 : 0 }), G = [4, 3, 8][s.scale];
+return { boxes: boxes, knobs: knobs, keys: keys, pads: pads, digits: digits, readout: 'Current ' + now + ', next ' + nxt, arrow: s.play && s.step % 4 < 2 ? RED : '#8c1f18', turn: () => this.setState((q) => ({ ptn: (q.ptn + 1) % 128 })), dialRot: 'rotate(' + (s.ptn * 24 - 230) + ')',
+selects: ['TEMPO', 'PTN SET', 'PTN/ SONG', 'RPS SET', 'TONE'].map((n, i) => ({ x: 716 + i * 46.5, name: n, led: s.sel === i ? RED : DARK, glow: s.sel === i ? 8 : 0 })),
+drumNames: ['BD', 'SD', 'HH', 'CLP', 'CYM', 'TOM/PERC', 'HIT', 'OTHERS'].map((n, i) => ({ x: 130 + i * 73, name: n, ink: s.how === 'rhythm' ? '#a81410' : '#17181a' })),
+lamps: [lamp(16, 'SONG', false), lamp(88, 'PATTERN', true), lamp(204, 'BEAT', s.play && s.step % 4 === 0), lamp(272, 'STEP REC', s.rec)],
+marks: Array.from({ length: 16 }, (_, i) => ({ x: 132 + i * 60.6, n: i + 1, ink: i % G === 0 ? '#ffffff' : '#9da2a6' })) };
+}
+}
+</script>
+</body>
+</html>

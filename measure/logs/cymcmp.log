@@ -1,0 +1,20 @@
+CH909     bands 4.7 grain 0.7
+OH909     bands 4.1 grain 0.8
+606ch     bands 3.3 grain 1.3 before: bands 3.5 grain 2.7
+707ch     bands 4.1 grain 0.8 before: bands 4.1 grain 3.0
+78ch      bands 4.8 grain 1.6 before: bands 4.8 grain 2.6
+Realch1   bands 4.5 grain 0.5 before: bands 3.9 grain 3.5
+Roomch    bands 11.6 grain nan before: bands 4.3 grain 0.9
+707oh     bands 4.3 grain 0.9 before: bands 4.7 grain 2.7
+78oh      bands 12.9 grain nan before: bands 5.7 grain 1.5
+Realoh1   bands 4.7 grain 1.1 before: bands 5.7 grain 2.1
+Roomoh    bands 9.7 grain nan before: bands 4.6 grain 1.7
+Tambouri  bands 3.5 grain 1.0 before: bands 4.4 grain 2.8
+Shaketam  bands 4.6 grain 1.5 before: bands 5.7 grain 3.0
+78tamb    bands 3.5 grain 1.0 before: bands 4.7 grain 1.1
+Cabasaup  bands 4.1 grain 0.5 before: bands 5.8 grain 0.7
+Shaker    bands 4.1 grain nan before: bands 4.7 grain nan
+Maracas   bands 5.6 grain 1.4 before: bands 5.3 grain 1.3
+CR909     bands 4.5 grain 0.8
+RD909     bands 3.9 grain 0.9
+median 4.472557097644163 before 4.667905711558463
