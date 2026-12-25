@@ -6,12 +6,12 @@ import ctypes as C, json, struct, sys, numpy as np
 from pathlib import Path
 import n8, tones, make_patterns as mp
 from concurrent.futures import ProcessPoolExecutor
-GOAL = [-19.5, -21., -21.5, -21., -21.5, -21.5, -24.]; DRUMS = -13.5
+from levels import GOAL; DRUMS = -13.5                           # bass, lead, stab, pad, keys, brass and voice, sound effects; why so: levels.py
 EDGE = (25, 60, 120, 250, 500, 1000, 2000, 4000, 8000, 16000)
 def full(p):                                                     # the 4 KB the sequencer holds
     r = p.raw(); n = struct.unpack("<H", r[252:254])[0]; ev = r[256:256 + 4 * n]; g = r[256 + 4 * n:256 + 5 * n]
     return r[:252] + b"\0" * 4 + ev + b"\xff" * (4 * (768 - n)) + g + b"\0" * (768 - n)
-def play(p, bars=None, mute=0, boost=.41):
+def play(p, bars=None, mute=0, boost=.29):
     L = n8.lib(); L.sq_init(); C.memmove(C.addressof((C.c_uint8 * 4096).in_dll(L, "sq_pat")), full(p), 4096); L.sq_index(); L.sq_locate(0); L.vc_boost(boost)
     pat = (C.c_uint8 * 4096).in_dll(L, "sq_pat")
     for i in range(8):
@@ -23,7 +23,7 @@ def bands(x):
 def balance(p):
     out = {}
     for i in sorted({e[2] for e in p.ev}):
-        g = (DRUMS if i == 0 else GOAL[tones.T[p.q[i]["tone"] | p.q[i]["toneh"] << 7][0]]) + p.off.get(i, 0)
+        t = tones.T[p.q[i]["tone"] | p.q[i]["toneh"] << 7]; g = (DRUMS if i == 0 else -22. if t[1].startswith('ACID') else GOAL[t[0]]) + p.off.get(i, 0)
         for _ in range(3):
             l = n8.loudness(play(p, mute=255 & ~(1 << i))[0]); v = min(127, max(20, round(p.q[i]["level"] * 10 ** ((g - l) / 40))))
             if v == p.q[i]["level"]: break

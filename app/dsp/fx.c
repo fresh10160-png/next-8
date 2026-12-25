@@ -1,7 +1,10 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 /* two effects: a reverb or a delay; a chorus or a flanger. And the bass boost. */
+#include "plat.h"
 #include "n8.h"
+#define inline __inline__ __attribute__((always_inline))        /* code that runs from RAM may call none in the flash */
 #include "fastmath.h"
+#undef inline
 #define AI static inline __attribute__((always_inline))
 static int16_t *M; static uint32_t MN;
 static struct {
@@ -25,7 +28,7 @@ void fx_set(const fxset_t *p)
     F.rate = p->b1 / SR; F.dep = p->b2; F.cfb = p->cfb;
 }
 AI int16_t s16(float x) { x = x > 32000.0f ? 32000.0f : x < -32000.0f ? -32000.0f : x; return (int16_t)x; }
-void fx_run(const float *a, const float *b, float *l, float *r, uint32_t n)
+PLAT_RAM_CODE void fx_run(const float *a, const float *b, float *l, float *r, uint32_t n)
 {
     uint32_t i, j, at = F.at;
     int16_t *C = M + MN - LN;            /* the chorus's line */

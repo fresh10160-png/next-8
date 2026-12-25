@@ -1,0 +1,148 @@
+# name	file	how it is kept: rate, bits, tail in dB | crossover in Hz, rate, bits, rate, bits, tail | = another one, quarter tones, fall in s	loudness, dB	pan	reverb	choke	kind (1 metal, 2 wide)
+k_box	k_box	3600 10000 4 44100 2 -46	0	0	3	0	0
+k_stomp	k_stomp	17000 2 -36	0	0	3	0	0
+k_cave	-	= k_dry -6 0.0000	0	0	3	0	0
+k_dirt	k_dirt	21000 2 -28	0	0	3	0	0
+k_dirt2	k_dirt2	21000 3 -44	0	0	3	0	0
+k_dry	k_dry	3600 10000 4 23500 3 -36	0	0	3	0	0
+k_dry2	k_dry2	700 2000 4 44100 2 -36	0	0	3	0	0
+k_dry3	-	= k_dry -19 0.0000	0	0	3	0	0
+k_elec	k_elec	700 2000 4 44100 2 -36	0	0	3	0	0
+k_break2	-	= k_break -20 0.0000	0	0	3	0	0
+k_break	k_break	1600 4500 4 44100 2 -46	0	0	3	0	0
+p_bellold	p_bellold	1600 4500 6 44100 2 -36	-10	14	12	0	0
+p_bell	p_bell	18000 4 -26	-10	14	12	0	0
+c_box	c_box	3600 10000 6 44100 3 -46	-5	0	22	0	2
+c_hard	c_hard	3600 10000 6 44100 2 -46	-5	0	22	0	2
+c_wide	-	= s_hyper2 5 1.2280	-5	0	22	0	2
+c_short	-	= c_hard 6 0.0000	-5	0	22	0	2
+c_dry	c_dry	3600 10000 6 44100 3 -46	-5	0	22	0	2
+c_dry2	-	= c_hard -5 1.9003	-5	0	22	0	2
+c_real	c_real	33500 2 -36	-5	0	22	0	2
+x_noise	x_noise	33500 2 -44	-8	0	10	0	0
+h_box	h_box	38000 4 -44	-13	12	4	1	1
+h_dry	h_dry	44100 4 -44	-13	12	4	1	1
+h_old	h_old	38000 4 -44	-13	12	4	1	1
+h_real	h_real	44100 4 -44	-13	12	4	1	1
+h_real2	h_real2	44100 4 -44	-13	12	4	1	1
+h_room	h_room	38000 4 -44	-13	12	4	1	1
+t_old3	t_old3	3600 10000 4 44100 2 -46	-4.5	-20	12	0	0
+t_room3	-	= t_roomb3 -8 0.0000	-4.5	-20	12	0	0
+t_roomb3	t_roomb3	700 2000 6 44100 2 -46	-4.5	-20	12	0	0
+t_elec3	t_elec3	33500 2 -28	-4.5	-20	12	0	0
+t_old1	-	= t_old2 -11 0.7936	-4.5	18	12	0	0
+t_room1	-	= t_roomb1 -8 0.0000	-4.5	18	12	0	0
+t_roomb1	t_roomb1	21000 2 -44	-4.5	18	12	0	0
+t_syn1	t_syn1	3600 10000 4 44100 2 -36	-4.5	18	12	0	0
+x_ghost	-	= s_hard 4 1.2280	-6	0	16	0	0
+t_old2	t_old2	21000 4 -44	-4.5	-2	12	0	0
+t_roomb2	t_roomb2	26500 2 -44	-4.5	-2	12	0	0
+t_room2	-	= t_roomb2 -8 0.0000	-4.5	-2	12	0	0
+t_elec2	t_elec2	21000 2 -28	-4.5	-2	12	0	0
+t_syn2	-	= t_syn1 7 0.0000	-4.5	-2	12	0	0
+o_dry	-	= o_real 4 0.0000	-10.5	12	6	1	3
+o_old	o_old	38000 4 -44	-10.5	12	6	1	3
+o_real	o_real	38000 6 -34	-10.5	12	6	1	3
+o_real2	-	= o_real 5 0.0000	-10.5	12	6	1	3
+o_room	o_room	40000 3 -44	-10.5	12	6	1	3
+p_clave	p_clave	3600 10000 6 44100 2 -36	-8.5	-16	14	0	0
+t_elec1	t_elec1	21000 2 -28	-4.5	18	12	0	0
+p_snap	-	= s_hyper2 -1 0.0000	-8.5	-16	14	0	0
+p_agogo2	p_agogo2	29000 6 -26	-8.5	-16	14	0	0
+p_bongo2	p_bongo2	3600 10000 6 44100 3 -36	-8.5	-16	14	0	0
+p_conga2	p_conga2	29000 4 -44	-8.5	-16	14	0	0
+p_congaslap	p_congaslap	3600 10000 4 44100 2 -36	-8.5	16	14	0	0
+t_syn3	t_syn3	3600 10000 4 44100 2 -36	-4.5	-20	12	0	0
+p_timb2	p_timb2	21000 3 -44	-8.5	-16	14	0	0
+p_block2	p_block2	3600 10000 6 44100 3 -36	-8.5	-16	14	0	0
+p_agogo	-	= p_agogo2 -9 0.0000	-8.5	16	14	0	0
+p_bongo	p_bongo	3600 10000 4 44100 2 -46	-8.5	16	14	0	0
+p_conga	p_conga	21000 4 -44	-8.5	16	14	0	0
+p_scrape	p_scrape	21000 3 -44	-8.5	16	14	0	0
+p_timb	-	= p_timb2 -10 1.9003	-8.5	16	14	0	0
+p_block	-	= p_block2 -11 0.0000	-8.5	16	14	0	0
+p_pand	p_pand	700 2000 6 44100 3 -36	-8.5	-16	14	0	0
+p_surdo	p_surdo	21000 2 -44	-8.5	-16	14	0	0
+p_pand2	p_pand2	700 2000 6 44100 2 -36	-8.5	16	14	0	0
+p_surdo2	p_surdo2	700 2000 4 44100 2 -36	-8.5	16	14	0	0
+p_tri2	-	= x_noise 0 0.0000	-15	-16	14	0	1
+p_tabla	p_tabla	1600 4500 4 23500 2 -46	-8.5	-16	14	0	0
+y_ride3	y_ride3	38000 4 -44	-13	16	8	0	3
+y_ride2	-	= y_ride3 0 0.0000	-13	16	8	0	3
+r_snare	r_snare	26500 2 -36	-8	-10	16	0	0
+r_snare2	r_snare2	21000 2 -44	-8	-10	16	0	0
+r_shot	r_shot	1600 4500 4 44100 2 -36	-8	-10	16	0	0
+r_tiny	r_tiny	700 2000 4 44100 3 -36	-8	-10	16	0	0
+r_tiny2	r_tiny2	1600 4500 4 44100 2 -46	-8	-10	16	0	0
+r_tiny3	r_tiny3	700 2000 4 44100 2 -46	-8	-10	16	0	0
+s_box	s_box	3600 10000 6 44100 3 -46	-3.5	0	15	0	0
+s_box2	s_box2	21000 3 -36	-3.5	0	15	0	0
+s_old	s_old	1600 4500 4 44100 2 -36	-3.5	0	15	0	0
+s_both	s_both	1600 4500 6 44100 3 -36	-3.5	0	15	0	0
+s_brush	s_brush	33500 2 -36	-3.5	0	15	0	0
+s_tap	s_tap	3600 10000 6 44100 3 -36	-3.5	0	15	0	0
+s_clip	s_clip	1600 4500 4 44100 2 -36	-3.5	0	15	0	0
+s_dry	s_dry	700 2000 4 44100 3 -46	-3.5	0	15	0	0
+s_dry2	s_dry2	21000 2 -44	-3.5	0	15	0	0
+s_funk	s_funk	1600 4500 6 44100 2 -36	-3.5	0	15	0	0
+s_funk2	-	= s_break4 -14 0.0000	-3.5	0	15	0	0
+s_hard	s_hard	26500 3 -44	-3.5	0	15	0	0
+s_hyper	s_hyper	1600 4500 4 44100 2 -36	-3.5	0	15	0	0
+s_hyper2	s_hyper2	26500 2 -44	-3.5	0	15	0	0
+s_break	s_break	18000 6 -44	-3.5	0	15	0	0
+s_break2	s_break2	1600 4500 6 44100 3 -46	-3.5	0	15	0	0
+s_break3	s_break3	3600 10000 4 44100 2 -36	-3.5	0	15	0	0
+s_break4	s_break4	33500 2 -44	-3.5	0	15	0	0
+s_fat	s_fat	3600 10000 6 44100 3 -46	-3.5	0	15	0	0
+s_tight	s_tight	700 2000 4 44100 2 -36	-3.5	0	15	0	0
+p_shake	p_shake	44100 4 -44	-15	-26	6	0	1
+p_cabasa	p_cabasa	44100 4 -44	-15	-26	6	0	1
+p_maraca	p_maraca	44100 4 -34	-15	-26	6	0	1
+h_foot	h_foot	44100 4 -44	-14	12	4	1	1
+h_foot2	-	= h_room 11 0.0000	-14	12	4	1	1
+p_shake2	p_shake2	38000 4 -44	-15	-26	6	0	1
+p_tambold	-	= o_room -8 0.0000	-14	24	8	0	1
+p_tambhit	-	= o_boom 0 0.3314	-14	24	8	0	1
+p_tambbrk	-	= o_real 4 1.2280	-14	24	8	0	1
+p_tambshk	-	= o_boom2 1 1.2280	-14	24	8	0	1
+p_tamb	p_tamb	38000 4 -44	-14	24	8	0	1
+k_club	k_club	3600 10000 4 23500 2 -36	0	0	3	0	0
+k_club2	k_club2	3600 10000 4 29500 2 -36	0	0	3	0	0
+k_club3	k_club3	3600 10000 4 44100 2 -46	0	0	3	0	0
+k_boom	-	= k_boom2 0 0.5128	0	0	3	0	0
+k_boom2	k_boom2	3600 10000 4 44100 2 -46	0	0	3	0	0
+k_boom3	k_boom3	1600 4500 4 44100 2 -46	0	0	3	0	0
+s_club	s_club	38000 4 -44	-3.5	0	15	0	0
+s_club2	s_club2	1600 4500 6 44100 3 -46	-3.5	0	15	0	0
+s_club3	-	= s_club4 1 0.0000	-3.5	0	15	0	0
+s_club4	s_club4	29000 6 -44	-3.5	0	15	0	0
+s_boom	-	= s_boom2 0 0.0000	-3.5	0	15	0	0
+s_boom2	s_boom2	3600 10000 6 44100 2 -46	-3.5	0	15	0	0
+s_boom3	s_boom3	3600 10000 6 44100 2 -36	-3.5	0	15	0	0
+c_club	c_club	3600 10000 4 44100 3 -46	-5	0	22	0	2
+c_boom	c_boom	3600 10000 6 44100 2 -36	-5	0	22	0	2
+r_club	r_club	3600 10000 4 44100 3 -36	-8	-10	16	0	0
+r_boom	r_boom	1600 4500 6 44100 3 -36	-8	-10	16	0	0
+h_club	-	= h_club2 0 0.2141	-13	12	4	1	1
+h_club2	h_club2	38000 6 -44	-13	12	4	1	1
+o_club	o_club	38000 4 -34	-10.5	12	6	1	3
+h_boom	h_boom	44100 4 -44	-13	12	4	1	1
+o_boom	o_boom	38000 4 -44	-10.5	12	6	1	3
+o_boom2	o_boom2	38000 4 -44	-10.5	12	6	1	3
+y_crash	y_crash	38000 4 -44	-9	-12	12	0	3
+y_ride	y_ride	40000 2 -44	-13	16	8	0	3
+y_boom	y_boom	38000 4 -44	-9	-12	12	0	3
+t_club1	-	= t_club2 -12 0.0000	-4.5	18	12	0	0
+t_club2	t_club2	1600 4500 4 44100 2 -46	-4.5	-2	12	0	0
+t_club3	-	= t_club2 0 0.0000	-4.5	-20	12	0	0
+t_boom1	-	= t_boom2 -15 0.0000	-4.5	18	12	0	0
+t_boom2	t_boom2	1600 4500 4 44100 2 -46	-4.5	-2	12	0	0
+t_boom3	-	= t_old2 -13 0.5128	-4.5	-20	12	0	0
+p_cboom1	p_cboom1	26500 3 -44	-8.5	16	14	0	0
+p_cboom2	-	= p_cboom1 10 1.9003	-8.5	-16	14	0	0
+p_cboom3	-	= p_pand2 16 0.5128	-8.5	-16	14	0	0
+p_clavebox	p_clavebox	3600 10000 6 44100 2 -46	-8.5	-16	14	0	0
+p_bellbox	-	= s_hyper2 4 0.0000	-10	14	12	0	0
+p_marbox	-	= p_shake2 5 0.0000	-16	-26	6	0	1
+k_old	-	= k_box -1 0.7936	0	0	3	0	0
+h_old2	-	= o_boom 6 0.3314	-13	12	4	1	1

@@ -435,6 +435,7 @@ void app_frame(void)
     static uint32_t drawn, seen_b, seen_p;
     uint32_t now = plat_ms(), k, asked = ui.redraw;
     ui.redraw = 0;
+    vc_load(plat_cpu_pct());
     input();
     if (intro_on && (ui.redraw || ui.keys || ui.btn || ui.msg_until || sq_playing() || now - intro_t0 >= INTRO_MS)) { intro_on = 0; asked = 1; }
     ui.redraw |= (uint8_t)asked;

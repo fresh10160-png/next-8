@@ -8,7 +8,7 @@ _so = None
 def lib():                                                       # a fresh one each time: nothing left sounding, the same start
     global _so
     if not _so:
-        _so = Path(tempfile.mkdtemp()) / "n8.so"; g = Path(tempfile.gettempdir()) / "n8_data.o"; src = [R / "app/dsp/waves.c", R / "app/dsp/drums.c"]; sh = _so.with_suffix(".c")
+        _so = Path(tempfile.mkdtemp()) / "n8.so"; g = Path(tempfile.gettempdir()) / "n8_data.o"; src = [R / "app/dsp/waves.c", R / "app/dsp/rom.c", R / "app/dsp/drums.c"]; sh = _so.with_suffix(".c")
         sh.write_text('#include "voice.h"\nvoid n8_song(float *l, float *r, uint32_t n, uint32_t *most) { while (n--) { uint32_t v; sq_run(32); vc_render(l, r, 32); l += 32; r += 32; if ((v = vc_voices()) > *most) *most = v; } }\n')
         if not g.exists() or g.stat().st_mtime < max(x.stat().st_mtime for x in src + [R / "app/dsp/n8.h"]):
             subprocess.run(["gcc", "-r", "-nostdlib", "-O1", "-fPIC", f"-I{R}/base/include", "-o", g, *src], check=True)
