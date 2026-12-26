@@ -39,7 +39,7 @@ typedef struct {
     float ga[3], gf[3];                                  /* what the envelopes do in a tick: amplifier, filter */
 } ch_t;
 static ch_t C[NCH];
-static float bL, bR, bg, bpm = 130.0f;
+static float bL, bR, bg, bpm = 130.0f; static float dcL, dcR;
 static float bus[2][4][CT];
 static warm_t warm; uint8_t vc_dry;     /* the last touch: warm.h */
 
@@ -413,7 +413,8 @@ void vc_render(float *l, float *r, uint32_t n)           /* n: thirty-twos */
         for (i = 0; i < CT; i++) { l[i] = bus[0][0][i] + bus[1][0][i]; r[i] = bus[0][1][i] + bus[1][1][i]; A[i] = bus[0][2][i] + bus[1][2][i]; B[i] = bus[0][3][i] + bus[1][3][i]; }
         PLAT_FAR(fx_run)(A, B, l, r, CT);
         for (i = 0; i < CT; i++) {       /* the boost: what lies under 95 Hz again. No ceiling here: the limiter on the way out has the peaks (out.h) */
-            float x = l[i], y = r[i];
+            float x = l[i] - dcL, y = r[i] - dcR;
+            dcL += x * 0.00057f; dcR += y * 0.00057f;                 /* no offset (4 Hz): it took room, and ticked at a stop */
             bL += (x - bL) * 0.0135f; bR += (y - bR) * 0.0135f;
             l[i] = (x + bL * bg) * 0.62f; r[i] = (y + bR * bg) * 0.62f;
         }
