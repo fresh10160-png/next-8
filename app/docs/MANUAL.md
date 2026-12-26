@@ -47,8 +47,9 @@ labels say: glide, level, panpot, release. The red numbers 1 to 4 are the FM-1's
 - **EFFECT**: a reverb or delay, and a chorus or flanger. SHIFT and pads 5 to 8 set their types and how much of the part goes there.
 
 SHIFT and a pad open a page of settings, FUNC, SHIFT and a pad a command, such as LENGTH or INIT PATTERN.
-Pad 16 has the machine's own settings, SELECT goes from one to the next: METRONOME, PAD VELOCITY, SYNC OUT, SPEAKER, and FINISH, a soft
-curve over the whole mix, as on tape.
+Pad 16 has the machine's own settings, SELECT goes from one to the next: METRONOME, PAD VELOCITY, SYNC OUT, SPEAKER; FINISH, a soft
+curve over the whole mix, as on tape; and VOICED: with no headphones in (AUTO), the FM-1's own small loudspeaker is spared what lies under
+165 Hz and gets its overtones instead. FLAT leaves the sound alone.
 
 ## The keys of the FM-1
 

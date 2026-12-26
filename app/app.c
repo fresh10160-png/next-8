@@ -6,13 +6,14 @@
 #include "patterns.h"
 #include "fastmath.h"
 #include "dsp/out.h"
+#include "dsp/spk.h"
 #define P sq_pat
 #define NPAT (NFACT + NUSER)
 #define NSETS 30u
 #define NSONG 10u
 #define SONGLEN 100u
 #define SET_MAGIC 0x3153384Eu
-static struct { uint32_t magic; uint8_t speaker, vel, sync_out, metro, boost, quiet, dry, nf; } set;           /* nf: how many factory patterns there were when the sets were kept (0: 16) */
+static struct { uint32_t magic; uint8_t speaker, vel, sync_out, metro, boost, quiet, fin, nf; } set;           /* fin: 1 without the finish, 16 and 32 the voicing: AUTO, for the loudspeaker, FLAT; nf: how many factory patterns there were when the sets were kept (0: 16) */
 static uint32_t set_t, sets_t;                                   /* changed: to be kept a moment later */
 static struct { uint32_t magic; uint8_t p[NSETS][NPAD]; struct { uint8_t pat, part; } r[NSETS][NPAD]; } sets;                      /* 255 an empty pad */
 static struct { uint32_t magic; uint8_t s[NSONG][SONGLEN]; } song;                                                              /* 255 the end */
@@ -326,7 +327,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     uint32_t i, on = (uint32_t)sq_playing(), k;
     float want = (float)master_q12 * (1.0f / 4096.0f) * 7600000.0f, full = 7600000.0f, dg, vo = (float)(127u - set.quiet) * (1.0f / 127.0f);
     vo *= vo;
-    vc_boost((float)set.boost * (1.4f / 127.0f)); vc_dry = set.dry;
+    vc_boost((float)set.boost * (1.4f / 127.0f)); vc_dry = set.fin & 1u;
     midi_in();
     for (i = 0; i < n; i += 32u) { k = n - i > 32u ? 32u : n - i; sq_run(k); vc_render(l + i, r + i, k); }
     if (sq_click) { if ((set.metro == 1u) || (set.metro >= 2u && sq_rec) || (set.metro == 3u && on) || sq_count()) { cenv = sq_click == 2u ? 0.5f : 0.3f; cph = sq_click == 2u ? 0.0f : 0.5f; } sq_click = 0; }
@@ -338,8 +339,10 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         l[i] = (l[i] + c) * vo; r[i] = (r[i] + c) * vo;
     }
     out_run(&out, l, r, n, ROOM);
+    for (i = 0; i < n; i++) { cap[2u * i] = (int32_t)(l[i] * full); cap[2u * i + 1u] = (int32_t)(r[i] * full); }   /* the cable has the sound even while the speaker rests, and never its voicing */
+    k = set.fin >> 4 & 3u;
+    spk_run(l, r, n, !spk_quiet && (k == 1u || (k == 0u && plat_headphones() != 1)));       /* the FM-1's own loudspeaker: spared what it cannot play */
     for (i = 0; i < n; i++) {
-        cap[2u * i] = (int32_t)(l[i] * full); cap[2u * i + 1u] = (int32_t)(r[i] * full);          /* the cable has the sound even while the speaker rests */
         gain += dg; lr[2u * i] = spk_quiet ? 0 : (int32_t)(l[i] * gain); lr[2u * i + 1u] = spk_quiet ? 0 : (int32_t)(r[i] * gain);
     }
     if (set.sync_out && !sq_ext()) {

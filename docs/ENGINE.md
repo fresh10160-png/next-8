@@ -45,6 +45,9 @@ HOUSE BASS: numbers searched against the original's house bass line at 55 Hz, ov
 A soft curve for all that lies below three and a half kilohertz, as on tape (`app/dsp/warm.h`), then a limiter that sees a peak 32 samples before it
 comes and turns the level, never the wave (`out.h`). SHIFT and pad 16, FINISH turns the curve off.
 
+With nothing in the headphone jack the FM-1's own loudspeaker gets a voicing of its own (`spk.h`): under 165 Hz only the overtones, and a
+limiter. The cable never has it.
+
 ## Levels
 
 - `app/tools/levels.py` plays every tone alone and sets it so that LEVEL 100 stands where its kind belongs (bass -14.8 LUFS, the others about -25), and
@@ -52,7 +55,16 @@ comes and turns the level, never the wave (`out.h`). SHIFT and pad 16, FINISH tu
 - `app/tools/mix.py --balance` sets each part's LEVEL in the patterns the same way: the drums at -13.5 LUFS, basses -14.8, chords about -25; `tuned.json` has what was turned after that.
 - `app/tools/mix.py` prints what came out: loudness, octaves, voices, each part alone.
 
-@MIX@
+## The mix
+
+Levels by octave, dB under the loudest, 25-60 60-120 120-250 250-500 500-1k 1-2k 2-4k 4-8k 8-16k Hz, the middle of each set:
+
+| | |
+| --- | --- |
+| NEXT-8's nineteen patterns | 0 -1 -7 -10 -12 -14 -15 -15 -16 |
+| 39 recordings of the original's own | 0 0 -9 -13 -17 -19 -21 -19 -18 |
+
+All patterns are within 0.3 dB of -17.4 LUFS at full MASTER; the drums stand 1 to 5 dB below the whole, the original's 2 to 4.
 
 ## What it was measured against
 
