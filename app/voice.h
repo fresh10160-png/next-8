@@ -7,6 +7,7 @@ void vc_init(void *mem, uint32_t bytes);
 void vc_part(uint32_t ch, const uint8_t *q);                 /* a channel's PT_* bytes, all of them */
 void vc_prm(uint32_t ch, uint32_t prm, uint32_t v);          /* one */
 void vc_fx(const uint8_t *fx, uint32_t bpm10);
+void vc_loud(uint32_t q);                                    /* the whole louder, quarters of a decibel */
 void vc_on(uint32_t ch, uint32_t key, uint32_t vel);         /* channel 0 and a phrase of the rhythm part: key is the drum's */
 void vc_off(uint32_t ch, uint32_t key);
 void vc_drums(uint32_t ch, int on);                          /* the channel plays the rhythm set, or a tone */

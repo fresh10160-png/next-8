@@ -25,7 +25,7 @@ typedef struct {
     char name[8];
     uint16_t bpm10;                      /* 200..2400 */
     uint8_t meas, beat;                  /* 1..32; 2..4 quarters */
-    uint8_t rmute, rest[3];              /* drums muted, a bit a group */
+    uint8_t rmute, loud, rest[2];        /* drums muted, a bit a group; the whole pattern louder, quarters of a decibel, for one whose quiet parts are at the top already */
     uint8_t fx[NFP], qz[NQP], arp[NAP];
     uint8_t part[NPART][NPT];
     uint8_t pad[8];

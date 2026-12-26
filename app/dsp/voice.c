@@ -39,7 +39,7 @@ typedef struct {
     float ga[3], gf[3];                                  /* what the envelopes do in a tick: amplifier, filter */
 } ch_t;
 static ch_t C[NCH];
-static float bL, bR, bg, bpm = 130.0f; static float dcL, dcR;
+static float bL, bR, bg, bpm = 130.0f; static float dcL, dcR, loud = 1.0f, loud_to = 1.0f;
 static float bus[2][4][CT];
 static warm_t warm; uint8_t vc_dry;     /* the last touch: warm.h */
 
@@ -132,6 +132,7 @@ void vc_bend(uint32_t ch, float semi) { C[ch & 15u].bend = semi; }
 void vc_boost(float g) { bg = g; }
 
 /* effects: the eight macros of each, bent by their knobs (64 leaves them) */
+void vc_loud(uint32_t q) { loud_to = q ? fm_exp2f((float)(q > 48u ? 48u : q) * 0.0415241f) : 1.0f; }
 void vc_fx(const uint8_t *f, uint32_t b)
 {
     static const float RT[6] = {0.45f, 0.8f, 1.2f, 1.8f, 2.8f, 1.5f}, RD[6] = {0.62f, 0.52f, 0.42f, 0.45f, 0.36f, 0.80f};                      /* rooms 1..3, halls 1..2, plate: seconds, brightness */
@@ -419,6 +420,10 @@ void vc_render(float *l, float *r, uint32_t n)           /* n: thirty-twos */
             l[i] = (x + bL * bg) * 0.62f; r[i] = (y + bR * bg) * 0.62f;
         }
         if (!vc_dry) warm_run(&warm, l, r, CT, 2.75f);
+        if (loud != 1.0f || loud_to != 1.0f) {                                          /* from one pattern's loudness to the next in thirty milliseconds */
+            loud += (loud_to - loud) * 0.024f; if (fm_fabsf(loud - loud_to) < 0.0005f) loud = loud_to;
+            for (i = 0; i < CT; i++) { l[i] *= loud; r[i] *= loud; }
+        }
         l += CT; r += CT; n -= CT;
     }
 }

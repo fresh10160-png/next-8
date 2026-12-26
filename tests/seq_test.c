@@ -12,6 +12,7 @@ void vc_part(uint32_t c, const uint8_t *q) { (void)c; (void)q; }
 static uint8_t prm[16][NPT];
 void vc_prm(uint32_t c, uint32_t p, uint32_t v) { prm[c][p] = (uint8_t)v; }
 void vc_fx(const uint8_t *f, uint32_t b) { (void)f; (void)b; }
+void vc_loud(uint32_t q) { }
 void vc_on(uint32_t c, uint32_t k, uint32_t v) { if (ln < 200000) { lg[ln].at = now; lg[ln].ch = (uint8_t)c; lg[ln].k = (uint8_t)k; lg[ln].v = (uint8_t)v; lg[ln++].on = 1; } held[c][k]++; }
 void vc_off(uint32_t c, uint32_t k) { if (ln < 200000) { lg[ln].at = now; lg[ln].ch = (uint8_t)c; lg[ln].k = (uint8_t)k; lg[ln++].on = 0; } held[c][k] = 0; }
 void vc_drums(uint32_t c, int o) { (void)c; (void)o; }

@@ -11,7 +11,7 @@ BD, BD2, RIM, SD, CLP, SD2, CH, PH, OH, LT, MT, CR, HT, RD, TB, COW, CGS, CGH, C
 def gate(t): return t if t <= 96 else 96 + ((t - 94) >> 2) if t < 512 else min(255, 200 + ((t - 480) >> 6))
 def note(n): return "C C#D D#E F F#G G#A A#B ".index(n[:-1].ljust(2)) // 2 + 12 * (int(n[-1]) + 1) if isinstance(n, str) else n
 class Pat:                                                       # qz: kind, resolution, groove, TIMING, velocity, parts left out. A shuffle of TIMING 0..100 is 50..90 %: 10 is 54 %, not 100
-    def __init__(s, name, bpm, meas=2, qz=(0, 4, 0, 100, 50, 0), arp=(0, 4, 50, 65, 1, 0), fx=(3, 64, 80, 40, 2, 24, 48, 64)): s.off = {}; s.name, s.bpm, s.meas, s.qz, s.arp, s.fx = name, bpm, meas, qz, arp, fx; s.q = [dict(Q0) for _ in range(8)]; s.ev = []
+    def __init__(s, name, bpm, meas=2, qz=(0, 4, 0, 100, 50, 0), arp=(0, 4, 50, 65, 1, 0), fx=(3, 64, 80, 40, 2, 24, 48, 64)): s.off = {}; s.loud = 0; s.name, s.bpm, s.meas, s.qz, s.arp, s.fx = name, bpm, meas, qz, arp, fx; s.q = [dict(Q0) for _ in range(8)]; s.ev = []
     def part(s, p, tone, off=0, **k): s.off[p] = off; tone = (TONE if p else KITS)[tone]; s.q[p].update(k); s.q[p]["tone"] = tone & 127; s.q[p]["toneh"] = tone >> 7; return s
     def add(s, t, p, k, v, g):
         k = note(k); k += 12 * (p > 0 and k < 28)               # a bass stays over 41 Hz, where the original's do
@@ -46,7 +46,7 @@ class Pat:                                                       # qz: kind, res
             for b in range(1, s.meas // bars): s.ev.append((e[0] + b * bars * 384, *e[1:]))
         return s
     def raw(s):
-        ev = sorted(set(s.ev))[:768]; assert len(set(s.ev)) <= 768, (s.name, len(set(s.ev))); h = struct.pack("<I8sHBBB3x", 0x3138584E, s.name.encode().ljust(8)[:8], round(s.bpm * 10), s.meas, 4, 0) + bytes(s.fx) + bytes(s.qz) + bytes(s.arp)
+        ev = sorted(set(s.ev))[:768]; assert len(set(s.ev)) <= 768, (s.name, len(set(s.ev))); h = struct.pack("<I8sHBBBB2x", 0x3138584E, s.name.encode().ljust(8)[:8], round(s.bpm * 10), s.meas, 4, 0, s.loud) + bytes(s.fx) + bytes(s.qz) + bytes(s.arp)
         for q in s.q: h += bytes(q.get(n, 0) for n in PT)
         h = h[:252].ljust(252, b"\0"); return h + struct.pack("<HH", len(ev), 0) + b"".join(struct.pack("<I", t << 18 | p << 15 | k << 14 | a << 7 | v) for t, k, p, a, v, g in ev) + bytes(e[5] for e in ev)
 L = []
@@ -180,6 +180,40 @@ p.vr(BD, "9--67--69--67--6").vr(SD, "----6-----5-6---" "--5-6---5---6-5-").vr(RI
 p.sy(1, "D2!:2.6 .2 D2:.8 A1:2.6 .2 A1:.8 D2:2.6 .2 D2:.8 F2:1.6 . A1:.8 . | G1!:2.6 .2 G1:.8 D2:2.6 .2 D2:.8 G1:2.6 .2 G1:.8 B1:1.6 . D2:.8 . | C2!:2.6 .2 C2:.8 G1:2.6 .2 G1:.8 C2:2.6 .2 C2:.8 E2:1.6 . G1:.8 . | A1!:2.6 .2 A1:.8 E2:2.6 .2 E2:.8 A1:2.6 .2 A1:.8 C#2:1.6 . E2:.8 .", 100).sy(6, "D1:15.4 .15 | G1:15.4 .15 | C1:15.4 .15 | A1:15.4 .15", 86)
 p.sy(2, each("{0}+{3}!:1.4 . {1}:1 {2}+{3}!:1.4 . {1}:1 {0}+{3}:1.4 . . {2}!:1.4 . {1}:1 {0}+{3}!:1.4 . {1}:1 {2}:1", ("D4", "F4", "A4", "D5"), ("D4", "F4", "B4", "D5"), ("E4", "G4", "C5", "E5"), ("E4", "G4", "C#5", "E5")), 92)
 p.sy(3, ".16 | .16 | .2 G4+C5+E5!:1.2 . G4+C5+E5:1.2 .2 A4+C5+F5!:1.2 . G4+C5+E5!:4 .6 | .2 E4+A4+C#5!:1.2 . G4+C#5+E5:1.2 .2 A4+C#5+E5!:5 .8", 100).sy(4, "F4+A4+C5:15.7 .15 | F4+B4+D5:15.7 .15 | E4+G4+B4:15.7 .15 | E4+G4+C#5:15.7 .15", 80).sy(5, each(". {0}! . {0} . {0}! {0} . . {0}! . {0} . {0}! . {0}", ("F4+A4+C5",), ("F4+B4+D5",), ("E4+G4+B4",), ("E4+G4+C#5",)), 82)
+# 19-23: LONG WAY, the song. A slow night drive: one bar, chosen by ear, and four more ways to play it. Song 1 has them in order (app.c, LONGWAY)
+def way(n, drums=(), bass=None, piano=None, pad=None, ep=None, voice=None, high=None, **k):
+    p = P(f"LongWay{n}", 70, 4, fx=(4, 66, 84, 48, 1, 24, 52, 64)); p.loud = 18; p.part(0, "BOOM", rev=22, level=119).part(1, "BOOMER", level=88).part(2, "PIANO", rev=60, cho=20, cut=58, level=127).part(3, "DARK PAD", rev=66, level=101).part(4, "VOICE OH", rev=84, cho=30, level=108).part(5, "E PIANO", rev=50, cho=40, cut=56, level=127).part(6, "STRINGS", rev=80, cho=40, level=101)
+    for key, v, row in drums:                                                    # how hard each bar's drums are struck: the balance of that first bar
+        for t, c in enumerate(row.replace(" ", "")):
+            if c != "-": p.add(t * 24, 0, key, (10 + 13 * int(c)) * v, 12)
+    for t, v in k.get("roll", ()): p.add(t * 24, 0, CH, v * .61, 8)                # hats between the sixteenths
+    for q, x, v in ((1, bass, 104), (2, piano, 100), (3, pad, 80), (4, voice, 80), (5, ep, 84), (6, high, 76)):
+        if x: p.sy(q, "|".join(x) if not isinstance(x, str) else x, v)
+    return p
+BAR_BD, BAR_CP, BAR_SD, BAR_CH, BAR_OH, BAR_RIM, BAR_SHK = "9------8--9-----", "----9-------9---", "----6-------6---", "8686868686868686", "----------7-----", "---4-----4-----5", "-5-5-5-5-5-5-5-5"
+BAR_E = "E1!:6 .6 E1:1 C2!:4 .3 . B1:2.5 .2"; BAR_P = "E3+B3+D4+G4!:7.6 .7 E3+G3+B3+D4!:7.6 .7"; BAR_W = "E3+B3+E4:7.8 .7 E3+C4+E4:7.8 .7"
+BAR_EP = ". . . B4+E5:1.5 .2 B4+D5:1.2 .4 G4+B4:1.5 .2 A4+D5:1.8 ."; BAR_V = ".8 B4:3 .2 A4:3 .4"
+R1 = [(7.5, 70), (14.5, 70), (15.33, 70), (15.67, 70)]
+def rolls(*b): return [(i * 16 + t, v) for i, x in enumerate(b) for t, v in x]
+R2 = [(7.5, 66), (10.67, 60), (11.33, 66), (15.5, 70)]; R4 = [(7.5, 70), (12.5, 50), (13.5, 58), (14.33, 64), (14.67, 70), (15.25, 74), (15.5, 80), (15.75, 86)]
+DR4 = [(BD, .52, BAR_BD * 3 + "9------8--9---7-"), (CLP, .709, BAR_CP * 4), (SD, .784, BAR_SD * 3 + "----6-------6--3"), (CH, .61, BAR_CH * 4), (OH, .61, BAR_OH * 4)]
+MORE = [(RIM, 2, BAR_RIM * 4), (SHK, 1.7, BAR_SHK * 4)]
+BASS = [BAR_E] * 3 + ["E1!:6 .6 E1:1 C2!:4 .3 . B1:1.6 . D2:.9"]
+EPS = [BAR_EP, ". . . B4+E5:1.5 .2 B4+D5:1.2 .4 D5+G5:1.5 .2 B4+E5:1.8 .", BAR_EP, ". . . B4+E5:1.5 .2 G4+D5:1.2 .4 G4+B4:1.5 .2 A4+D5:1.8 ."]
+VOX = [BAR_V, ".8 G4:3 .2 A4:3 .4", BAR_V, ".8 D5:3 .2 B4:4 .4"]
+way(1, DR4 + MORE, BASS, [BAR_P] * 4, [BAR_W] * 4, EPS, VOX, roll=rolls(R1, R2, R1, R4))
+# the turn: up from A, and round again
+TB = ["A1!:6 .6 A1:1 B1!:4 .3 . D2:2.5 .2", "C2!:6 .6 C2:1 B1!:4 .3 . F#1:2.5 .2", "A1!:6 .6 A1:1 B1!:4 .3 . D2:2.5 .2", "C2!:6 .6 C2:1 D2!:4 .3 . D2:1.6 . B1:.9"]
+TP = ["E3+A3+C4+G4!:7.6 .7 F#3+A3+D4+F#4!:7.6 .7", "E3+G3+B3+D4!:7.6 .7 F#3+A3+B3+D4!:7.6 .7", "E3+A3+C4+G4!:7.6 .7 F#3+A3+D4+F#4!:7.6 .7", "E3+G3+B3+E4!:7.6 .7 F#3+A3+D4+E4!:7.6 .7"]
+TW = ["E3+C4+E4:7.8 .7 F#3+B3+D4:7.8 .7", "E3+G3+C4:7.8 .7 F#3+B3+D4:7.8 .7", "E3+C4+E4:7.8 .7 F#3+B3+D4:7.8 .7", "E3+G3+C4:7.8 .7 F#3+A3+D4:7.8 .7"]
+TE = [". . . C5+E5:1.5 .2 G4+C5:1.2 .4 B4+D5:1.5 .2 A4+D5:1.8 .", ". . . B4+E5:1.5 .2 G4+B4:1.2 .4 F#4+B4:1.5 .2 A4+D5:1.8 .", ". . . C5+E5:1.5 .2 G4+C5:1.2 .4 B4+D5:1.5 .2 D5+F#5:1.8 .", ". . . B4+E5:1.5 .2 B4+G5:1.2 .4 A4+F#5:1.5 .2 A4+D5:1.8 ."]
+way(2, DR4 + MORE, TB, TP, TW, TE, [".8 D5:6 .7", ".8 B4:3 .2 F#4:3 .4", ".8 D5:3 .2 E5:4 .4", ".8 A4:6 .7"], roll=rolls(R2, R1, R2, R4))
+# the chords alone: how it begins, breathes and ends
+way(3, [(BD, .52, "-" * 62 + "7-")], None, [BAR_P] * 4, [BAR_W] * 4, [".16", EPS[1], BAR_EP, EPS[3]], [".16", ".16", BAR_V, VOX[3]], roll=[(48 + t, v) for t, v in [(12, 40), (12.5, 40), (13, 46), (13.5, 50)] + R4[3:] + [(14, 58), (15, 66)]]).knob(2, "cut", 40, 58, 0, 1536, 24)
+# the drums, the bass, the piano
+way(4, DR4, BASS, [BAR_P] * 4, [BAR_W] * 4, roll=rolls(R1, R1, R1, R4))
+# all, and a line of strings over it
+way(5, DR4 + [(RIM, 2, BAR_RIM * 4), (SHK, 1.7, "55" * 32), (CR, .55, "7" + "-" * 63), (CGH, .7, "------5-----5---" * 4), (CGL, .7, "-------5-----5--" * 3 + "-------5--5--5-5")], BASS, [BAR_P] * 4, [BAR_W] * 4, EPS, VOX, ["B4:15.7 .15", "D5:15.7 .15", "E5:15.7 .15", "G5:7.7 .7 D5:7.7 .7"], roll=rolls(R1, R2 + [(5.5, 60)], R1 + [(3.5, 60)], R4))
 MIX = Path(__file__).resolve().parent / "mix.json"                 # the levels, set by mix.py --balance
 for p in L:
     for i, v in (json.load(open(MIX)) if MIX.exists() else {}).get(p.name, {}).items(): p.q[int(i)]["level"] = v

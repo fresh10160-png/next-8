@@ -80,7 +80,7 @@ static void pat_take(void)
 {
     uint32_t f = plat_lock();
     next_ready = 0; P = P_next; came = 1; sq_sane(&P); sq_index(); sq_locate(0);
-    { uint32_t i, k; for (i = 0; i < NPART; i++) for (k = 0; k < NPT; k++) sq_knob(i, k, P.part[i][k]); vc_fx(P.fx, P.bpm10); }
+    { uint32_t i, k; for (i = 0; i < NPART; i++) for (k = 0; k < NPT; k++) sq_knob(i, k, P.part[i][k]); vc_fx(P.fx, P.bpm10); vc_loud(P.loud); }
     plat_unlock(f);
 }
 static void pat_ask(int32_t n) { ui.want = n; next_ready = 0; pat_read(n, &P_next); if (sq_playing()) next_ready = 1; else pat_take(); ui.redraw = 1; }
@@ -445,7 +445,7 @@ void app_frame(void)
     for (k = 0; k < 24u && sysex_take(); k++) sysex_do();
     speaker();
     if (sq_stale) { sq_stale = 0; sq_index(); }
-    if (reload) { uint32_t i; reload = 0; k = sq_dirty; for (i = 0; i < NPART; i++) for (uint32_t j = 0; j < NPT; j++) if (sq_live(i, j) != P.part[i][j]) sq_knob(i, j, P.part[i][j]); vc_fx(P.fx, P.bpm10); sq_dirty = (uint8_t)k; }
+    if (reload) { uint32_t i; reload = 0; k = sq_dirty; for (i = 0; i < NPART; i++) for (uint32_t j = 0; j < NPT; j++) if (sq_live(i, j) != P.part[i][j]) sq_knob(i, j, P.part[i][j]); vc_fx(P.fx, P.bpm10); vc_loud(P.loud); sq_dirty = (uint8_t)k; }
     if (came) { came = 0; ui.pat = ui.want; sq_dirty = 0; if (pn.song) song_go(0); { char t[12]; memcpy(t, P.name, 8); t[8] = 0; tell(t, ""); } ui.redraw = 1; }
     phone_tick(now);
     if (pc_ask >= 0) { pat_ask(clamp(pc_ask, 0, (int32_t)NPAT - 1)); pc_ask = -1; }
@@ -457,6 +457,13 @@ void app_frame(void)
     else if (lamps_p != seen_p || lamps_b != seen_b) { seen_p = lamps_p; seen_b = lamps_b; draw_keys(); if (sq_playing()) draw_top(); }
 }
 static int cpu2_go(void (*fn)(uint32_t), uint32_t a) { return plat_cpu2_run(fn, a); }
+/* song 1, as it comes: LONG WAY, the last five patterns in order */
+static void song_first(void)
+{
+    static const uint8_t WAY[] = {3, 4, 1, 2, 1, 3, 5, 2, 5, 3};
+    memset(song.s[0], 255, SONGLEN);
+    for (uint32_t i = 0; i < sizeof WAY; i++) song.s[0][i] = (uint8_t)(NFACT - 6u + WAY[i]);
+}
 void app_init(void)
 {
     uint32_t i, k;
@@ -471,6 +478,8 @@ void app_init(void)
             sets.p[i][k] = (uint8_t)(own ? MOVED(v) : n < NPAT ? n : 255u); sets.r[i][k].pat = (uint8_t)MOVED(q);       /* never touched: as a new one has them */
         }
         for (i = 0; i < NSONG; i++) for (k = 0; k < SONGLEN; k++) { uint32_t v = song.s[i][k]; song.s[i][k] = (uint8_t)MOVED(v); }
+        for (i = 0; i < nf && song.s[0][i] == i; i++) { }
+        if (song.s[0][i] == 255u && (i == nf || !i)) song_first();              /* the list of patterns that stood there, never touched, or nothing */
         sets_t = 1;
     }
     set.nf = NFACT;
@@ -478,7 +487,7 @@ void app_init(void)
         sets.magic = SET_MAGIC;
         for (i = 0; i < NSETS; i++) for (k = 0; k < NPAD; k++) { uint32_t n = i * NPAD + k; sets.p[i][k] = n < NPAT ? (uint8_t)n : 255u; n = (i * 5u + k / 4u) % NFACT; sets.r[i][k].pat = (uint8_t)n; sets.r[i][k].part = (uint8_t)(k % 4u ? k % 4u : 0u); }
     }
-    if (!kept || song.magic != SET_MAGIC) { memset(&song, 255, sizeof song); song.magic = SET_MAGIC; for (i = 0; i < NFACT && i < SONGLEN; i++) song.s[0][i] = (uint8_t)i; }
+    if (!kept || song.magic != SET_MAGIC) { memset(&song, 255, sizeof song); song.magic = SET_MAGIC; song_first(); }
     vc_init(delays, sizeof delays);
     if (plat_cpu2_set(1) == 0) { n8_cpu2_run = cpu2_go; n8_cpu2_wait = plat_cpu2_wait; }
     sq_init();

@@ -73,7 +73,7 @@ void sq_index(void)
 static struct { uint8_t ch, key; uint16_t left; } act[NACT];     /* notes with an end coming */
 static uint8_t live[NPART][NPT], moved[NPART];                   /* a part as it sounds, recorded knobs counted in */
 static void vc_live(uint32_t p) { vc_part(p, live[p]); }
-static void part_all(void) { uint32_t p; for (p = 0; p < NPART; p++) { memcpy(live[p], P.part[p], NPT); moved[p] = 0; vc_live(p); } }
+static void part_all(void) { uint32_t p; for (p = 0; p < NPART; p++) { memcpy(live[p], P.part[p], NPT); moved[p] = 0; vc_live(p); } vc_loud(P.loud); }
 static void note_end(uint32_t i) { vc_off(act[i].ch, act[i].key); act[i].left = 0; }
 static void note_start(uint32_t ch, uint32_t key, uint32_t vel, uint32_t ticks)
 {
@@ -402,7 +402,7 @@ void sq_sane(pat_t *p)
     p->meas = !p->meas ? 1u : p->meas > MEAS_MAX ? MEAS_MAX : p->meas;
     for (i = 0; i < 8u; i++) p->name[i] = p->name[i] >= 32 && p->name[i] < 127 ? p->name[i] : ' ';
     for (i = 0; i < NFP; i++) if (p->fx[i] > 127u) p->fx[i] = 127;
-    p->fx[FP_REV] &= 7u; p->fx[FP_CHO] &= 7u;
+    p->fx[FP_REV] &= 7u; p->fx[FP_CHO] &= 7u; if (p->loud > 48u) p->loud = 48;
     p->qz[QP_TYPE] &= 3u; p->qz[QP_RES] %= 7u; p->qz[QP_TMPL] %= NGROOVE; if (p->qz[QP_TIME] > 100u) p->qz[QP_TIME] = 100; if (p->qz[QP_VEL] > 100u) p->qz[QP_VEL] = 100;
     p->arp[AP_ON] &= 1u; p->arp[AP_STYLE] %= NSTYLE; p->arp[AP_PART] &= 7u; if (p->arp[AP_ACC] > 100u) p->arp[AP_ACC] = 100; if (p->arp[AP_OCT] < 61u || p->arp[AP_OCT] > 67u) p->arp[AP_OCT] = 64;
     for (i = 0; i < NPART; i++) for (k = 0; k < NPT; k++) if (p->part[i][k] > 127u) p->part[i][k] = 127;

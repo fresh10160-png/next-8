@@ -62,11 +62,11 @@ expect edit 33
 tap SAVE
 wait 400
 expect dirty 0
-expect pat 19
+expect pat 24
 shot saved.png
 reboot
 wait 2600
-turn PRESET 19
+turn PRESET 24
 wait 200
-expect pat 19
+expect pat 24
 expect dirty 0
