@@ -62,6 +62,16 @@ p.sy(1, each("{0}!:1.6 .2 {0}:1.2 .2 {1}!:1.6 .2 {2}:1.4 . {1}:1.2 .2 {3}:1.4 ."
 p.sy(3, each(".2 {0}!:1.5 .2 {0}:1.2 . {0}!:2.2 .3 {0}:1.2 . {0}:2.4 .2", ("A3+C4+E4+G4",), ("A3+C4+E4+G4",), ("A3+C4+D4+F4",), ("G#3+B3+D4+E4",)), 92)
 p.sy(4, "E4+A4+C5+E5:15.7 .15 | F4+A4+C5+E5:15.7 .15 | D4+F4+A4+E5:15.7 .15 | E4+G#4+B4+D5:15.7 .15", 84).sy(5, "A3+C4+E4+G4:15.7 .15 | F3+A3+C4+E4:15.7 .15 | D3+A3+C4+F4:15.7 .15 | E3+G#3+B3+D4:15.7 .15", 80)
 p.sy(6, ".6 E5!:3 .2 D5:1.6 . C5:4 .4 | .16 | .6 F5!:3 .2 E5:1.6 . D5:4 .4 | .8 G#4:3.4 .3 B4:4 .3", 80)
+# and where it goes from there: up, and home by the fifth
+p = P("Showtim2", 124, 4, qz=(3, 1, 0, 14, 50, 0), fx=(4, 56, 84, 50, 2, 26, 60, 66))
+p.part(0, "HOUSE", rev=22).part(1, "ORGAN BASS", rev=10).part(2, "SUB BASS", off=-4).part(3, "HOUSE PIANO", rev=44, cho=30).part(4, "STRING PAD", off=2, rev=70, cho=40).part(5, "WARM PAD", rev=60).part(6, "VOICE AH", off=-2, rev=90, cho=40)
+p.vr(BD, "9---9---9---9---" * 3 + "9---9---9-6-9-66").vr(CLP, "----8-------8---" * 3 + "----8-------8--6").vr(SD, "----5-------5---" * 3 + "----5--3-3--5-45").vr(OH, "--9---9---9---9-").vr(CH, "64-764-764-764-7").vr(RD, "6---6---6---6---")
+p.vr(RIM, "---5--6---5-----" "---5--6----5--6-").vr(CGH, "--4--5-----4--5-").vr(CGL, "-----4----5--4--").vr(TB, "--5---5---5---5-").vr(CR, "7" + "-" * 63)
+OR = (("F2", "A2", "C3", "G2"), ("G2", "B2", "D3", "G2"), ("A2", "C3", "E3", "D3"), ("E3", "D3", "B2", "G#2"))
+p.sy(1, each("{0}!:1.6 .2 {0}:1.2 .2 {1}!:1.6 .2 {2}:1.4 . {1}:1.2 .2 {3}:1.4 .", *OR), 100).sy(2, each("{0}!:2.7 .2 {0}:2.7 .2 {0}:4.6 .4 {0}:4.6 .4", ("F1",), ("G1",), ("A1",), ("E1",)), 100)
+p.sy(3, each(".2 {0}!:1.5 .2 {0}:1.2 . {1}!:2.2 .3 {1}:1.2 . {0}:2.4 .2", ("A3+C4+E4+G4", "A3+C4+F4+A4"), ("B3+D4+F4+A4", "B3+D4+G4+B4"), ("C4+E4+G4+B4", "C4+E4+A4+C5"), ("B3+D4+E4+G#4", "B3+E4+G#4+B4")), 92)
+p.sy(4, "A4+C5+E5+A5:15.7 .15 | B4+D5+G5:15.7 .15 | C5+E5+G5+B5:15.7 .15 | B4+D5+G#5:15.7 .15", 84).sy(5, "F3+A3+C4+E4:15.7 .15 | G3+B3+D4+F4:15.7 .15 | A3+C4+E4+G4:15.7 .15 | E3+G#3+B3+D4:15.7 .15", 80)
+p.sy(6, ".6 A5!:3 .2 G5:1.6 . E5:4 .4 | .6 G5!:3 .2 F5:1.6 . D5:4 .4 | .6 E5!:3 .2 G5:1.6 . B5:4 .4 | .8 G#5:3.4 .3 E5:4 .3", 80)
 # 2: warm and late
 p = P("Deep", 121, 4, qz=(3, 1, 0, 22, 50, 0), fx=(3, 66, 82, 46, 1, 26, 60, 70)); p.part(0, "HOUSE", rev=26).part(1, "ROUND BASS").part(2, "E PIANO", off=1, rev=46, cho=50).part(3, "WARM PAD", off=1, rev=66, cho=40).part(4, "STRINGS", off=-3, rev=76, cho=30).part(5, "FLUTE", off=-3, rev=84).part(6, "SUB BASS", off=-5)
 p.vr(BD, "9---9---9---9---").vr(CLP, "----7-------7--4").vr(RIM, "--5--5----5--5--" "--5--5-----5--4-").vr(OH, "--9---9---9---9-").vr(CH, "5-6-56-65-6-5665").vr(CGH, "---5--4----6----").vr(CGL, "4------5-4----55")
@@ -173,6 +183,15 @@ p.sy(3, ".16 | .16 | .2 G4+C5+E5!:1.2 . G4+C5+E5:1.2 .2 A4+C5+F5!:1.2 . G4+C5+E5
 MIX = Path(__file__).resolve().parent / "mix.json"                 # the levels, set by mix.py --balance
 for p in L:
     for i, v in (json.load(open(MIX)) if MIX.exists() else {}).get(p.name, {}).items(): p.q[int(i)]["level"] = v
+TUNED = MIX.with_name("tuned.json")                                # what was turned after that, knob by knob, while a measuring ear listened
+for p in L:
+    for k, v in (json.load(open(TUNED)) if TUNED.exists() else {}).get(p.name, {}).items():
+        if k == "all":                                             # last: every part by so many dB, so that the patterns are as loud as each other (mix.py --even)
+            for q in p.q: q["level"] = max(1, min(127, round(q["level"] * 10 ** (v / 40))))
+            continue
+        a, b = k.split("."); v = max(0, min(127, v))
+        if a == "fx": p.fx = tuple(v if j == int(b) else w for j, w in enumerate(p.fx))
+        else: p.q[int(a)][b] = v
 if __name__ == "__main__":
     raw = [p.raw() for p in L]; off = [0]; data = b""
     for r in raw: data += r.ljust((len(r) + 3) // 4 * 4, b"\0"); off.append(len(data))

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """a pattern as the FM-1 plays it: how loud, which octaves, each part alone; with a folder, WAV files too.  mix.py [folder] [name ...]
-mix.py --balance [name ...]: sets every part's LEVEL by how loud it stands alone -> mix.json (GOAL, and the pattern's own `off`, in dB)"""
+mix.py --even: every pattern as loud as the next one.  mix.py --balance [name ...]: sets every part's LEVEL by how loud it stands alone -> mix.json (GOAL, and the pattern's own `off`, in dB)"""
 import ctypes as C, json, struct, sys, numpy as np
 from pathlib import Path
 import n8, tones, make_patterns as mp
 from concurrent.futures import ProcessPoolExecutor
-from levels import GOAL; DRUMS = -13.5                           # bass, lead, stab, pad, keys, brass and voice, sound effects; why so: levels.py
+from levels import GOAL; DRUMS = -13.5; WHOLE = -12.3                           # bass, lead, stab, pad, keys, brass and voice, sound effects; why so: levels.py
 EDGE = (25, 60, 120, 250, 500, 1000, 2000, 4000, 8000, 16000)
 def full(p):                                                     # the 4 KB the sequencer holds
     r = p.raw(); n = struct.unpack("<H", r[252:254])[0]; ev = r[256:256 + 4 * n]; g = r[256 + 4 * n:256 + 5 * n]
@@ -36,6 +36,10 @@ if __name__ == "__main__":
         f = Path(mp.__file__).parent / "mix.json"; d = json.load(open(f)) if f.exists() else {}
         with ProcessPoolExecutor(2) as ex: d.update(ex.map(balance, [p for p in mp.L if not a[1:] or p.name in a[1:]]))
         json.dump(d, open(f, "w"), indent=0); print(d); sys.exit()
+    if a[:1] == ["--even"]:                                      # the whole of each pattern to WHOLE, as "all" in tuned.json
+        d = json.load(open(mp.TUNED)); g = {p.name: WHOLE - n8.loudness(play(p)[0]) for p in mp.L}
+        for n, v in g.items(): t = d.setdefault(n, {}); v = round(t.pop("all", 0) + v, 1); t["all"] = v
+        json.dump(d, open(mp.TUNED, "w"), indent=0); print({n: d[n]["all"] for n in g}); sys.exit()
     out = Path(a[0]) if a and "/" in a[0] else None; pick = a[1:] if out else a
     for p in mp.L:
         if pick and p.name not in pick: continue

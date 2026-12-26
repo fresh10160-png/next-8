@@ -12,7 +12,7 @@
 #define NSONG 10u
 #define SONGLEN 100u
 #define SET_MAGIC 0x3153384Eu
-static struct { uint32_t magic; uint8_t speaker, vel, sync_out, metro, boost, quiet, dry, rsv; } set;
+static struct { uint32_t magic; uint8_t speaker, vel, sync_out, metro, boost, quiet, dry, nf; } set;           /* nf: how many factory patterns there were when the sets were kept (0: 16) */
 static uint32_t set_t, sets_t;                                   /* changed: to be kept a moment later */
 static struct { uint32_t magic; uint8_t p[NSETS][NPAD]; struct { uint8_t pat, part; } r[NSETS][NPAD]; } sets;                      /* 255 an empty pad */
 static struct { uint32_t magic; uint8_t s[NSONG][SONGLEN]; } song;                                                              /* 255 the end */
@@ -459,6 +459,18 @@ void app_init(void)
     uint32_t i, k;
     int kept = keep_load();
     if (!kept || set.magic != SET_MAGIC) { memset(&set, 0, sizeof set); set.magic = SET_MAGIC; set.sync_out = 1; set.metro = 2; set.boost = 26; }
+    if (kept && set.nf != NFACT) {       /* another version's factory patterns come before one's own: the sets and songs still mean the same of these */
+        uint32_t nf = set.nf ? set.nf : 16u, own = 0;
+#define MOVED(v) ((v) == 255u ? 255u : (v) >= nf ? ((v) - nf + NFACT < NPAT ? (v) - nf + NFACT : 255u) : (v) < NFACT ? (v) : 0u)
+        for (i = 0; i < NSETS * NPAD; i++) own |= sets.p[i / NPAD][i % NPAD] != (i < nf + NUSER ? i : 255u);
+        for (i = 0; i < NSETS; i++) for (k = 0; k < NPAD; k++) {
+            uint32_t n = i * NPAD + k, v = sets.p[i][k], q = sets.r[i][k].pat;
+            sets.p[i][k] = (uint8_t)(own ? MOVED(v) : n < NPAT ? n : 255u); sets.r[i][k].pat = (uint8_t)MOVED(q);       /* never touched: as a new one has them */
+        }
+        for (i = 0; i < NSONG; i++) for (k = 0; k < SONGLEN; k++) { uint32_t v = song.s[i][k]; song.s[i][k] = (uint8_t)MOVED(v); }
+        sets_t = 1;
+    }
+    set.nf = NFACT;
     if (!kept || sets.magic != SET_MAGIC) {
         sets.magic = SET_MAGIC;
         for (i = 0; i < NSETS; i++) for (k = 0; k < NPAD; k++) { uint32_t n = i * NPAD + k; sets.p[i][k] = n < NPAT ? (uint8_t)n : 255u; n = (i * 5u + k / 4u) % NFACT; sets.r[i][k].pat = (uint8_t)n; sets.r[i][k].part = (uint8_t)(k % 4u ? k % 4u : 0u); }
