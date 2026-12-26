@@ -17,7 +17,7 @@ The FM-1 makes the sound and plays on its own; the phone is the whole front pane
 ## What it does
 
 - A rhythm part and seven more, 36 voices, 75 tones in seven kinds, twelve rhythm sets, two effects.
-- Patterns of 1 to 32 measures: 18 to start with, 21 places of your own on the FM-1, as many as you like on the phone.
+- Patterns of 1 to 32 measures: 19 to start with, 21 places of your own on the FM-1, as many as you like on the phone.
 - Sixteen pads: notes, steps, patterns, or phrases that play along with the pattern (RPS), eight at once.
 - Play Quantize that never touches the notes: a grid, 71 grooves, shuffle. An arpeggiator with 34 styles.
 - Realtime Modify: LFO, cutoff, resonance, envelope; what you turn while recording is recorded.

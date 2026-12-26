@@ -2,8 +2,8 @@
 
 ## Where the flash goes
 
-- App area 0x4000..0xE0000, the most an FM-1 allows: the image may be 896,956 bytes. It is about 885 KB: drums, waves, eighteen patterns
-  (35 KB), tones and rhythm sets, the platform and the program.
+- App area 0x4000..0xE0000, the most an FM-1 allows: the image may be 896,956 bytes. It is about 885 KB: drums, waves, nineteen patterns
+  (37 KB), tones and rhythm sets, the platform and the program.
 - The user's 21 patterns at 0xE7000..0xFBFFF, a sector each; calibration at 0xE5000; settings, pattern sets and songs together at 0xFC000.
 
 ## The engine
