@@ -70,7 +70,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; font-weig
   </section>
   <section class="sec"><h2 class="tag">Put it together</h2>
     <div class="steps">
-      <div><h3><span class="num">1</span> App</h3><p>Android 8 or newer. Android asks you to allow installs from the browser.</p><a class="key" href="app/{{APK}}" download>Download the app</a></div>
+      <div><h3><span class="num">1</span> App</h3><p>Android 8 or newer. Android asks you to allow installs from the browser.</p><a class="key" href="{{REPO}}/releases/download/v{{VERSION}}/{{APK}}" download>Download the app</a></div>
       <div><h3><span class="num">2</span> Firmware</h3><p>The app puts it on the FM-1 over the same cable: tap the name NEXT-8, then Install. Or do it from Chrome or Edge.</p><a class="key" href="install/">Open the installer</a></div>
       <div><h3><span class="num">3</span> Guide</h3><p>Press the ? key. Eight things to try, one touch at a time; it goes on when you have done it.</p><a class="key" href="manual/">Read the manual</a></div>
     </div>
@@ -104,7 +104,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; font-weig
   </section>
 </main>
 <footer><div class="wrap">
-  <nav aria-label="Pages"><a href="install/">Install</a><a href="emu/">Emulator</a><a href="manual/">Manual</a><a href="{{REPO}}">Source</a><a href="firmware/{{PKG}}">{{PKG}}</a></nav>
+  <nav aria-label="Pages"><a href="install/">Install</a><a href="emu/">Emulator</a><a href="manual/">Manual</a><a href="{{REPO}}">Source</a><a href="{{REPO}}/releases/download/v{{VERSION}}/{{PKG}}">{{PKG}}</a></nav>
   <p class="small">You install it at your own risk; the installer can put M-VAVE's own firmware back. MPL-2.0. Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. Roland, MC-303, Yamaha, AN200, Korg, EMX-1, M-VAVE and FM-1 are names of their owners. NEXT-8 is not affiliated with any of them.</p>
 </div></footer>
 <script>
