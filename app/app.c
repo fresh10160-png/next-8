@@ -466,12 +466,12 @@ void app_frame(void)
     else if (lamps_p != seen_p || lamps_b != seen_b) { seen_p = lamps_p; seen_b = lamps_b; draw_keys(); if (sq_playing()) draw_top(); }
 }
 static int cpu2_go(void (*fn)(uint32_t), uint32_t a) { return plat_cpu2_run(fn, a); }
-/* song 1, as it comes: ROOFTOP, the last six patterns in order */
+/* song 1, as it comes: ROOFTOP, the first six patterns in order */
 static void song_first(void)
 {
     static const uint8_t WAY[] = {3, 4, 1, 2, 1, 2, 5, 6, 2, 6, 1, 4, 5};
     memset(song.s[0], 255, SONGLEN);
-    for (uint32_t i = 0; i < sizeof WAY; i++) song.s[0][i] = (uint8_t)(NFACT - 7u + WAY[i]);
+    for (uint32_t i = 0; i < sizeof WAY; i++) song.s[0][i] = (uint8_t)(WAY[i] - 1u);
 }
 void app_init(void)
 {

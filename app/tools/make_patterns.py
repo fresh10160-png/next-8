@@ -181,7 +181,7 @@ p.vr(BD, "9--67--69--67--6").vr(SD, "----6-----5-6---" "--5-6---5---6-5-").vr(RI
 p.sy(1, "D2!:2.6 .2 D2:.8 A1:2.6 .2 A1:.8 D2:2.6 .2 D2:.8 F2:1.6 . A1:.8 . | G1!:2.6 .2 G1:.8 D2:2.6 .2 D2:.8 G1:2.6 .2 G1:.8 B1:1.6 . D2:.8 . | C2!:2.6 .2 C2:.8 G1:2.6 .2 G1:.8 C2:2.6 .2 C2:.8 E2:1.6 . G1:.8 . | A1!:2.6 .2 A1:.8 E2:2.6 .2 E2:.8 A1:2.6 .2 A1:.8 C#2:1.6 . E2:.8 .", 100).sy(6, "D1:15.4 .15 | G1:15.4 .15 | C1:15.4 .15 | A1:15.4 .15", 86)
 p.sy(2, each("{0}+{3}!:1.4 . {1}:1 {2}+{3}!:1.4 . {1}:1 {0}+{3}:1.4 . . {2}!:1.4 . {1}:1 {0}+{3}!:1.4 . {1}:1 {2}:1", ("D4", "F4", "A4", "D5"), ("D4", "F4", "B4", "D5"), ("E4", "G4", "C5", "E5"), ("E4", "G4", "C#5", "E5")), 92)
 p.sy(3, ".16 | .16 | .2 G4+C5+E5!:1.2 . G4+C5+E5:1.2 .2 A4+C5+F5!:1.2 . G4+C5+E5!:4 .6 | .2 E4+A4+C#5!:1.2 . G4+C#5+E5:1.2 .2 A4+C#5+E5!:5 .8", 100).sy(4, "F4+A4+C5:15.7 .15 | F4+B4+D5:15.7 .15 | E4+G4+B4:15.7 .15 | E4+G4+C#5:15.7 .15", 80).sy(5, each(". {0}! . {0} . {0}! {0} . . {0}! . {0} . {0}! . {0}", ("F4+A4+C5",), ("F4+B4+D5",), ("E4+G4+B4",), ("E4+G4+C#5",)), 82)
-# 19-24: ROOFTOP, the song. One bar, chosen by ear: a bass that walks, chords behind a filter that opens. And five more ways to play it. Song 1 has them in order (app.c, WAY)
+# ROOFTOP, the song. One bar, chosen by ear: a bass that walks, chords behind a filter that opens. And five more ways to play it. Song 1 has them in order (app.c, WAY)
 RF = {CH: .6, OH: .6, BD: .62, CLP: .95, SHK: 1.69, TB: 1.69, CGH: 1.69, CGL: 1.69, CR: .5, RD: .48}          # how hard that bar's drums are struck
 def roof(n, drums, bass=None, sub=None, chords=None, strings=None, voice=None, cut=(58, 52, 50), **k):
     p = P(f"Rooftop{n}", 123, 4, qz=(3, 1, 0, 16, 50, 0), fx=(3, 58, 82, 46, 2, 26, 56, 66)); p.loud = 11
@@ -214,9 +214,13 @@ roof(4, [(BD, RB4 * 3 + "9---9---9-----7-"), (CLP, RCP)] + RTOP, RBS, RSB, None,
 roof(5, [(BD, "9" + "-" * 63), RCRASH, (CLP, "-" * 48 + "--------7-7-7777"), (CH, "-" * 32 + "3-3-3-3-3-3-3-3-" + "4444555566667777")], None, None, RC2, RST2, RVO2, cut=(58, 52, 50), open=[(2, 58, 34, 0, 2), (2, 34, 72, 2, 4), (5, 50, 28, 0, 2), (5, 28, 66, 2, 4), (3, 52, 40, 0, 2), (3, 40, 64, 2, 4)])
 # all of it, wide open
 roof(6, [(BD, RB4 * 3 + "9---9---9-------"), (CLP, RCP * 3 + "----9-------9-57"), RCRASH, (RD, "6---6---6---6---")] + RTOP, RBS * 3 + [("D2", "D3", "A1", "E2", "G2", "A2", "E2")], RSB, RC, ["A4+C5:5.8 .5 G4+C5:9.7 .9", "A4+D5:5.8 .5 C5+E5:9.7 .9"], [RVO[0], ".4 E5!:1.6 . G5:.8 . E5:3 .7", RVO[0], ".4 A5!:1.6 . G5:.8 . E5:5 .7"], cut=(72, 62, 66))
+# where a new one begins: nothing in it, the parts balanced for a bass (1, and 6 under it), keys (2, 5), strings (3) and a voice (4)
+p = P("Init", 123, 1, qz=(0, 1, 0, 0, 50, 0), fx=(3, 58, 82, 46, 2, 26, 56, 66)); p.loud = 11
+p.part(0, "HOUSE", rev=22).part(1, "HOUSE BASS", rev=8, level=59).part(6, "ROUND BASS", level=59).part(2, "ORGAN", rev=30, cho=44, cut=58, level=127).part(5, "ORGAN", rev=30, cho=20, cut=50, level=127).part(3, "WARM PAD", rev=56, cho=50, cut=52, rel=46, level=122).part(4, "CHOIR", rev=78, cho=30, level=125)
 MIX = Path(__file__).resolve().parent / "mix.json"                 # the levels, set by mix.py --balance
 for p in L:
     for i, v in (json.load(open(MIX)) if MIX.exists() else {}).get(p.name, {}).items(): p.q[int(i)]["level"] = v
+L.sort(key=lambda p: 0 if p.name.startswith("Rooftop") else 2 if p.name == "Init" else 1)      # the song comes first, the empty one last
 TUNED = MIX.with_name("tuned.json")                                # what was turned after that, knob by knob, while a measuring ear listened
 for p in L:
     for k, v in (json.load(open(TUNED)) if TUNED.exists() else {}).get(p.name, {}).items():
