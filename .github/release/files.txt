@@ -1,0 +1,2 @@
+a2920ac23672316d2871ccfcb7b6e4651098e3d9074c763774290988a1563cf4 https://fresh10160-png.github.io/next-8/app/NEXT-8-0.2.0.apk
+a6d581578661eebd28b3a6927f0b75c7facd4f634cf6b2bcab9014301fc10257 https://fresh10160-png.github.io/next-8/firmware/next-8-0.2.0.fwsc
