@@ -64,13 +64,22 @@ static int pat_read(int32_t n, pat_t *p)
 {
     uint32_t i;
     if (n < 0 || n >= (int32_t)NPAT) { sq_defaults(p); return -1; }
-    if (n < (int32_t)NFACT) {                                    /* the header, how many, the events, their gates */
+    if (n < (int32_t)NFACT) {                                    /* packed: tools/make_patterns.py, pack */
         const uint8_t *d = FACT_DATA + FACT[n];
-        uint32_t m = (uint32_t)d[252] | (uint32_t)d[253] << 8;
+        uint32_t m = (uint32_t)d[252] | (uint32_t)d[253] << 8, t = 0;
+        uint8_t last[128];
         memcpy(p, d, 252); memset((uint8_t *)p + 252, 0, 4);
         for (i = 0; i < NEV; i++) p->ev[i] = EV_FREE;
         memset(p->gate, 0, NEV);
-        memcpy(p->ev, d + 256, m * 4u); memcpy(p->gate, d + 256 + m * 4u, m);
+        memset(last, 0, sizeof last);
+        for (d += 254, i = 0; i < m && i < NEV; i++) {
+            uint32_t k, a;
+            while (*d == 255u) { t += 255u; d++; }
+            t += *d++; k = *d++; a = *d++;
+            p->gate[i] = (k & 15u) == 15u ? *d++ : FACT_GATE[k & 15u];
+            if (!(a & 128u)) last[a] = *d++;
+            a &= 127u; p->ev[i] = t << 18 | (k >> 4) << 14 | a << 7 | last[a];
+        }
     } else { const pat_t *u = user_pat((uint32_t)n - NFACT); if (!u) { sq_defaults(p); return -1; } memcpy(p, u, sizeof *p); }
     sq_sane(p);
     return 0;
@@ -457,12 +466,12 @@ void app_frame(void)
     else if (lamps_p != seen_p || lamps_b != seen_b) { seen_p = lamps_p; seen_b = lamps_b; draw_keys(); if (sq_playing()) draw_top(); }
 }
 static int cpu2_go(void (*fn)(uint32_t), uint32_t a) { return plat_cpu2_run(fn, a); }
-/* song 1, as it comes: LONG WAY, the last five patterns in order */
+/* song 1, as it comes: ROOFTOP, the last six patterns in order */
 static void song_first(void)
 {
-    static const uint8_t WAY[] = {3, 4, 1, 2, 1, 3, 5, 2, 5, 3};
+    static const uint8_t WAY[] = {3, 4, 1, 2, 1, 2, 5, 6, 2, 6, 1, 4, 5};
     memset(song.s[0], 255, SONGLEN);
-    for (uint32_t i = 0; i < sizeof WAY; i++) song.s[0][i] = (uint8_t)(NFACT - 6u + WAY[i]);
+    for (uint32_t i = 0; i < sizeof WAY; i++) song.s[0][i] = (uint8_t)(NFACT - 7u + WAY[i]);
 }
 void app_init(void)
 {

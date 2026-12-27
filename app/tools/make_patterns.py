@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """app/patterns.h: the first patterns, written here. 96 ticks a quarter; a drum's key as in the General MIDI map."""
 import json, struct
+from collections import Counter
 from pathlib import Path
 import kits, tones
 TONE = {n: i for i, (_, n, _) in enumerate(tones.T)}; KITS = {n: i for i, (n, _) in enumerate(kits.K)}
@@ -180,40 +181,39 @@ p.vr(BD, "9--67--69--67--6").vr(SD, "----6-----5-6---" "--5-6---5---6-5-").vr(RI
 p.sy(1, "D2!:2.6 .2 D2:.8 A1:2.6 .2 A1:.8 D2:2.6 .2 D2:.8 F2:1.6 . A1:.8 . | G1!:2.6 .2 G1:.8 D2:2.6 .2 D2:.8 G1:2.6 .2 G1:.8 B1:1.6 . D2:.8 . | C2!:2.6 .2 C2:.8 G1:2.6 .2 G1:.8 C2:2.6 .2 C2:.8 E2:1.6 . G1:.8 . | A1!:2.6 .2 A1:.8 E2:2.6 .2 E2:.8 A1:2.6 .2 A1:.8 C#2:1.6 . E2:.8 .", 100).sy(6, "D1:15.4 .15 | G1:15.4 .15 | C1:15.4 .15 | A1:15.4 .15", 86)
 p.sy(2, each("{0}+{3}!:1.4 . {1}:1 {2}+{3}!:1.4 . {1}:1 {0}+{3}:1.4 . . {2}!:1.4 . {1}:1 {0}+{3}!:1.4 . {1}:1 {2}:1", ("D4", "F4", "A4", "D5"), ("D4", "F4", "B4", "D5"), ("E4", "G4", "C5", "E5"), ("E4", "G4", "C#5", "E5")), 92)
 p.sy(3, ".16 | .16 | .2 G4+C5+E5!:1.2 . G4+C5+E5:1.2 .2 A4+C5+F5!:1.2 . G4+C5+E5!:4 .6 | .2 E4+A4+C#5!:1.2 . G4+C#5+E5:1.2 .2 A4+C#5+E5!:5 .8", 100).sy(4, "F4+A4+C5:15.7 .15 | F4+B4+D5:15.7 .15 | E4+G4+B4:15.7 .15 | E4+G4+C#5:15.7 .15", 80).sy(5, each(". {0}! . {0} . {0}! {0} . . {0}! . {0} . {0}! . {0}", ("F4+A4+C5",), ("F4+B4+D5",), ("E4+G4+B4",), ("E4+G4+C#5",)), 82)
-# 19-23: LONG WAY, the song. A slow night drive: one bar, chosen by ear, and four more ways to play it. Song 1 has them in order (app.c, LONGWAY)
-def way(n, drums=(), bass=None, piano=None, pad=None, ep=None, voice=None, high=None, **k):
-    p = P(f"LongWay{n}", 70, 4, fx=(4, 66, 84, 48, 1, 24, 52, 64)); p.loud = 18; p.part(0, "BOOM", rev=22, level=119).part(1, "BOOMER", level=88).part(2, "PIANO", rev=60, cho=20, cut=58, level=127).part(3, "DARK PAD", rev=66, level=101).part(4, "VOICE OH", rev=84, cho=30, level=108).part(5, "E PIANO", rev=50, cho=40, cut=56, level=127).part(6, "STRINGS", rev=80, cho=40, level=101)
-    for key, v, row in drums:                                                    # how hard each bar's drums are struck: the balance of that first bar
-        for t, c in enumerate(row.replace(" ", "")):
-            if c != "-": p.add(t * 24, 0, key, (10 + 13 * int(c)) * v, 12)
-    for t, v in k.get("roll", ()): p.add(t * 24, 0, CH, v * .61, 8)                # hats between the sixteenths
-    for q, x, v in ((1, bass, 104), (2, piano, 100), (3, pad, 80), (4, voice, 80), (5, ep, 84), (6, high, 76)):
-        if x: p.sy(q, "|".join(x) if not isinstance(x, str) else x, v)
+# 19-24: ROOFTOP, the song. One bar, chosen by ear: a bass that walks, chords behind a filter that opens. And five more ways to play it. Song 1 has them in order (app.c, WAY)
+RF = {CH: .6, OH: .6, BD: .62, CLP: .95, SHK: 1.69, TB: 1.69, CGH: 1.69, CGL: 1.69, CR: .5, RD: .48}          # how hard that bar's drums are struck
+def roof(n, drums, bass=None, sub=None, chords=None, strings=None, voice=None, cut=(58, 52, 50), **k):
+    p = P(f"Rooftop{n}", 123, 4, qz=(3, 1, 0, 16, 50, 0), fx=(3, 58, 82, 46, 2, 26, 56, 66)); p.loud = 11
+    p.part(0, "HOUSE", rev=22).part(1, "PICKED", rev=8, level=58).part(6, "SUB BASS", level=58).part(2, "E PIANO", rev=30, cho=44, cut=cut[0], level=126).part(5, "HOUSE PIANO", rev=30, cho=20, cut=cut[2], level=126).part(3, "STRINGS", rev=56, cho=50, cut=cut[1], rel=46, level=127).part(4, "VOICE AH", rev=78, cho=30, level=127)
+    for key, row in drums:
+        row = row.replace(" ", "") * (64 // len(row.replace(" ", "")))
+        for t, c in enumerate(row):
+            if c != "-": p.add(t * 24, 0, key, (10 + 13 * int(c)) * RF[key], 12)
+    ST = "{0}!:1.6 .2 {0}:1 .2 {1}!:2.4 .3 {1}:1 .2 {1}:1.6 .2"; four = lambda x: x * (4 // len(x))
+    if bass: p.sy(1, each("{0}!:1.4 .2 {0}:.7 . {1}:.5 {2}!:1.5 . {2}:.9 . {3}:.7 {4}:.9 . {5}:.7 . {6}:.8", *four(bass)), 100)
+    if sub: p.sy(6, each("{0}!:2.6 .2 {0}:2.4 .2 {1}!:3.4 .3 {1}:2.6 .5", *four(sub)), 94)
+    if chords: p.sy(2, each(ST, *four(chords)), 90).sy(5, each(ST, *[["+".join(c.split("+")[2:]) for c in r] for r in four(chords)]), 90)     # the piano strikes the chord's upper two
+    if strings: p.sy(3, "|".join(four(strings)), 84)
+    if voice: p.sy(4, "|".join(four(voice)), 88)
+    for q, a, b, t0, t1 in k.get("open", ()): p.knob(q, "cut", a, b, round(t0 * 384), round(t1 * 384), 24)
     return p
-BAR_BD, BAR_CP, BAR_SD, BAR_CH, BAR_OH, BAR_RIM, BAR_SHK = "9------8--9-----", "----9-------9---", "----6-------6---", "8686868686868686", "----------7-----", "---4-----4-----5", "-5-5-5-5-5-5-5-5"
-BAR_E = "E1!:6 .6 E1:1 C2!:4 .3 . B1:2.5 .2"; BAR_P = "E3+B3+D4+G4!:7.6 .7 E3+G3+B3+D4!:7.6 .7"; BAR_W = "E3+B3+E4:7.8 .7 E3+C4+E4:7.8 .7"
-BAR_EP = ". . . B4+E5:1.5 .2 B4+D5:1.2 .4 G4+B4:1.5 .2 A4+D5:1.8 ."; BAR_V = ".8 B4:3 .2 A4:3 .4"
-R1 = [(7.5, 70), (14.5, 70), (15.33, 70), (15.67, 70)]
-def rolls(*b): return [(i * 16 + t, v) for i, x in enumerate(b) for t, v in x]
-R2 = [(7.5, 66), (10.67, 60), (11.33, 66), (15.5, 70)]; R4 = [(7.5, 70), (12.5, 50), (13.5, 58), (14.33, 64), (14.67, 70), (15.25, 74), (15.5, 80), (15.75, 86)]
-DR4 = [(BD, .52, BAR_BD * 3 + "9------8--9---7-"), (CLP, .709, BAR_CP * 4), (SD, .784, BAR_SD * 3 + "----6-------6--3"), (CH, .61, BAR_CH * 4), (OH, .61, BAR_OH * 4)]
-MORE = [(RIM, 2, BAR_RIM * 4), (SHK, 1.7, BAR_SHK * 4)]
-BASS = [BAR_E] * 3 + ["E1!:6 .6 E1:1 C2!:4 .3 . B1:1.6 . D2:.9"]
-EPS = [BAR_EP, ". . . B4+E5:1.5 .2 B4+D5:1.2 .4 D5+G5:1.5 .2 B4+E5:1.8 .", BAR_EP, ". . . B4+E5:1.5 .2 G4+D5:1.2 .4 G4+B4:1.5 .2 A4+D5:1.8 ."]
-VOX = [BAR_V, ".8 G4:3 .2 A4:3 .4", BAR_V, ".8 D5:3 .2 B4:4 .4"]
-way(1, DR4 + MORE, BASS, [BAR_P] * 4, [BAR_W] * 4, EPS, VOX, roll=rolls(R1, R2, R1, R4))
-# the turn: up from A, and round again
-TB = ["A1!:6 .6 A1:1 B1!:4 .3 . D2:2.5 .2", "C2!:6 .6 C2:1 B1!:4 .3 . F#1:2.5 .2", "A1!:6 .6 A1:1 B1!:4 .3 . D2:2.5 .2", "C2!:6 .6 C2:1 D2!:4 .3 . D2:1.6 . B1:.9"]
-TP = ["E3+A3+C4+G4!:7.6 .7 F#3+A3+D4+F#4!:7.6 .7", "E3+G3+B3+D4!:7.6 .7 F#3+A3+B3+D4!:7.6 .7", "E3+A3+C4+G4!:7.6 .7 F#3+A3+D4+F#4!:7.6 .7", "E3+G3+B3+E4!:7.6 .7 F#3+A3+D4+E4!:7.6 .7"]
-TW = ["E3+C4+E4:7.8 .7 F#3+B3+D4:7.8 .7", "E3+G3+C4:7.8 .7 F#3+B3+D4:7.8 .7", "E3+C4+E4:7.8 .7 F#3+B3+D4:7.8 .7", "E3+G3+C4:7.8 .7 F#3+A3+D4:7.8 .7"]
-TE = [". . . C5+E5:1.5 .2 G4+C5:1.2 .4 B4+D5:1.5 .2 A4+D5:1.8 .", ". . . B4+E5:1.5 .2 G4+B4:1.2 .4 F#4+B4:1.5 .2 A4+D5:1.8 .", ". . . C5+E5:1.5 .2 G4+C5:1.2 .4 B4+D5:1.5 .2 D5+F#5:1.8 .", ". . . B4+E5:1.5 .2 B4+G5:1.2 .4 A4+F#5:1.5 .2 A4+D5:1.8 ."]
-way(2, DR4 + MORE, TB, TP, TW, TE, [".8 D5:6 .7", ".8 B4:3 .2 F#4:3 .4", ".8 D5:3 .2 E5:4 .4", ".8 A4:6 .7"], roll=rolls(R2, R1, R2, R4))
-# the chords alone: how it begins, breathes and ends
-way(3, [(BD, .52, "-" * 62 + "7-")], None, [BAR_P] * 4, [BAR_W] * 4, [".16", EPS[1], BAR_EP, EPS[3]], [".16", ".16", BAR_V, VOX[3]], roll=[(48 + t, v) for t, v in [(12, 40), (12.5, 40), (13, 46), (13.5, 50)] + R4[3:] + [(14, 58), (15, 66)]]).knob(2, "cut", 40, 58, 0, 1536, 24)
-# the drums, the bass, the piano
-way(4, DR4, BASS, [BAR_P] * 4, [BAR_W] * 4, roll=rolls(R1, R1, R1, R4))
-# all, and a line of strings over it
-way(5, DR4 + [(RIM, 2, BAR_RIM * 4), (SHK, 1.7, "55" * 32), (CR, .55, "7" + "-" * 63), (CGH, .7, "------5-----5---" * 4), (CGL, .7, "-------5-----5--" * 3 + "-------5--5--5-5")], BASS, [BAR_P] * 4, [BAR_W] * 4, EPS, VOX, ["B4:15.7 .15", "D5:15.7 .15", "E5:15.7 .15", "G5:7.7 .7 D5:7.7 .7"], roll=rolls(R1, R2 + [(5.5, 60)], R1 + [(3.5, 60)], R4))
+RB4, RCP, RCH, ROH, RSH, RTB, RCG, RCL = "9---9---9---9---", "----9-------9---", "7-476-486-477-48", "--9---9---9---9-", "5353535353535353", "--5---5---5---5-", "---4--5----4----", "----------5---4-"
+RTOP = [(CH, RCH), (OH, ROH), (SHK, RSH), (TB, RTB), (CGH, RCG), (CGL, RCL)]; RCRASH = (CR, "6" + "-" * 63)
+RC = [("F3+C4+E4+A4", "A3+C4+E4+G4")]; RBS = [("D2", "D3", "A1", "E2", "G2", "A2", "C2")]; RSB = [("D2", "A1")]; RST = ["A4+C5:5.8 .5 G4+C5:9.7 .9"]; RVO = [".4 E5!:1.6 . D5:.8 . C5:3 .7"]
+RC2 = [("A3+C4+E4+G4", "B3+D4+E4+G4"), ("A3+C4+E4+G4", "G3+C4+D4+A4"), ("A3+C4+E4+G4", "B3+D4+F4+A4"), ("G3+B3+D4+E4", "G3+C4+E4+A4")]
+RST2 = ["A4+C5:5.8 .5 G4+B4:9.7 .9", "G4+C5:15.7 .15", "A4+C5:5.8 .5 G4+D5:9.7 .9", "G4+B4:5.8 .5 A4+C5:9.7 .9"]; RVO2 = [".4 E5!:1.6 . G5:.8 . D5:3 .7", ".4 E5!:1.6 . D5:.8 . C5:3 .7", ".4 E5!:1.6 . G5:.8 . A5:3 .7", ".4 G5!:1.6 . E5:.8 . C5:3 .7"]
+roof(1, [(BD, RB4 * 3 + "9---9---9-----7-"), (CLP, RCP * 3 + "----9-------9--5")] + RTOP, RBS, RSB, RC, RST, RVO)
+# the turn: up through F and G, and home
+roof(2, [(BD, RB4 * 3 + "9---9---9-------"), (CLP, RCP * 3 + "----9-------9-57"), RCRASH] + RTOP, [("F1", "F2", "G1", "D2", "F2", "G2", "B1"), ("A1", "A2", "A1", "E2", "G2", "A2", "C2"), ("F1", "F2", "G1", "D2", "F2", "G2", "D2"), ("E1", "E2", "A1", "E2", "G2", "A2", "C2")], [("F1", "G1"), ("A1", "A1"), ("F1", "G1"), ("E1", "A1")], RC2, RST2, RVO2)
+# how it begins: a kick, and the chords behind a closed filter
+roof(3, [(BD, RB4 * 3 + "9---9---9-------"), (CH, "-" * 32 + "5-354-364-355-36" + "6-465-475-466-7-"), (OH, "-" * 48 + "--5---6---7-----"), (CLP, "-" * 60 + "--57")], None, None, RC, RST, None, cut=(26, 24, 22), open=[(2, 26, 58, 0, 4), (3, 24, 52, 0, 4), (5, 22, 50, 0, 4)])
+# drums and the bass, and the strings coming up from below
+roof(4, [(BD, RB4 * 3 + "9---9---9-----7-"), (CLP, RCP)] + RTOP, RBS, RSB, None, RST, [".16", ".16", ".16", RVO[0]], cut=(58, 22, 50), open=[(3, 22, 50, 1, 4)])
+# the drums go: the chords close, and open all the way
+roof(5, [(BD, "9" + "-" * 63), RCRASH, (CLP, "-" * 48 + "--------7-7-7777"), (CH, "-" * 32 + "3-3-3-3-3-3-3-3-" + "4444555566667777")], None, None, RC2, RST2, RVO2, cut=(58, 52, 50), open=[(2, 58, 34, 0, 2), (2, 34, 72, 2, 4), (5, 50, 28, 0, 2), (5, 28, 66, 2, 4), (3, 52, 40, 0, 2), (3, 40, 64, 2, 4)])
+# all of it, wide open
+roof(6, [(BD, RB4 * 3 + "9---9---9-------"), (CLP, RCP * 3 + "----9-------9-57"), RCRASH, (RD, "6---6---6---6---")] + RTOP, RBS * 3 + [("D2", "D3", "A1", "E2", "G2", "A2", "E2")], RSB, RC, ["A4+C5:5.8 .5 G4+C5:9.7 .9", "A4+D5:5.8 .5 C5+E5:9.7 .9"], [RVO[0], ".4 E5!:1.6 . G5:.8 . E5:3 .7", RVO[0], ".4 A5!:1.6 . G5:.8 . E5:5 .7"], cut=(72, 62, 66))
 MIX = Path(__file__).resolve().parent / "mix.json"                 # the levels, set by mix.py --balance
 for p in L:
     for i, v in (json.load(open(MIX)) if MIX.exists() else {}).get(p.name, {}).items(): p.q[int(i)]["level"] = v
@@ -226,9 +226,17 @@ for p in L:
         a, b = k.split("."); v = max(0, min(127, v))
         if a == "fx": p.fx = tuple(v if j == int(b) else w for j, w in enumerate(p.fx))
         else: p.q[int(a)][b] = v
+def pack(r, G):                                                    # as it lies in flash (pat_read in app.c): the header, how many; an event is the ticks since the last (255: more to come), its part, kind and length, its key, how hard - or a bit that says as hard as this key was before
+    n = r[252] | r[253] << 8; o = bytearray(r[:254]); last = [0] * 128; t0 = 0
+    for i in range(n):
+        w = struct.unpack_from("<I", r, 256 + i * 4)[0]; g = r[256 + n * 4 + i]; t, pk, a, v = w >> 18, w >> 14 & 15, w >> 7 & 127, w & 127; d = t - t0; t0 = t
+        while d >= 255: o.append(255); d -= 255
+        same = last[a] == v; last[a] = v; o += bytes((d, pk << 4 | (G.index(g) if g in G else 15), a | same << 7)) + (b"" if g in G else bytes((g,))) + (b"" if same else bytes((v,)))
+    return bytes(o)
 if __name__ == "__main__":
     raw = [p.raw() for p in L]; off = [0]; data = b""
-    for r in raw: data += r.ljust((len(r) + 3) // 4 * 4, b"\0"); off.append(len(data))
-    o = ["/* SPDX-License-Identifier: MPL-2.0 */", "/* made by tools/make_patterns.py */", f"#define NFACT {len(L)}u", "static const uint32_t FACT[NFACT + 1] = {" + ", ".join(map(str, off)) + "};", f"static const uint8_t FACT_DATA[{len(data)}] __attribute__((aligned(4))) = {{"]
+    G = [g for g, _ in Counter(g for p in L for g in (e[5] for e in set(p.ev))).most_common(15)]              # the fifteen lengths met most: half a byte each
+    for r in raw: data += pack(r, G); off.append(len(data))
+    o = ["/* SPDX-License-Identifier: MPL-2.0 */", "/* made by tools/make_patterns.py */", f"#define NFACT {len(L)}u", "static const uint8_t FACT_GATE[15] = {" + ", ".join(map(str, G)) + "};", "static const uint32_t FACT[NFACT + 1] = {" + ", ".join(map(str, off)) + "};", f"static const uint8_t FACT_DATA[{len(data)}] __attribute__((aligned(4))) = {{"]
     o += ["    " + ",".join(map(str, data[i:i + 40])) + "," for i in range(0, len(data), 40)] + ["};"]
     (Path(__file__).resolve().parent.parent / "patterns.h").write_text("\n".join(o) + "\n"); print(len(L), "patterns,", len(data), "bytes:", [(p.name, len(set(p.ev))) for p in L])
