@@ -40,6 +40,8 @@ p = out / "manual/index.html"; s = p.read_text(encoding="utf-8")
 s = re.sub(r"--paper: #\w+; --sheet: #\w+; --rule: #\w+; --ink: #\w+; --muted: #\w+;", "--paper: #eceeef; --sheet: #dcdfe1; --rule: #b2b6b9; --ink: #17191b; --muted: #4a4f53;", s)
 s = re.sub(r"--hot: #\w+; --hot-t: #\w+; --cool: #\w+; --cool-t: #\w+;", "--hot: #e0301f; --hot-t: #f7d3ce; --cool: #17191b; --cool-t: #d2d5d8;", s); s = re.sub(r"--hot-ink: #\w+;", "--hot-ink: #a3170b;", s)
 s = once(s, "</style>", 'figure.shot { flex-basis: 100%; } figure.shot img { width: 100%; image-rendering: auto; border-radius: 8px; box-shadow: none; } figure.shot img[src$="fm1.png"] { width: 280px; image-rendering: pixelated; } figcaption { max-width: none; } td:first-child { font-weight: 700; padding-right: 1.2rem; }\n</style>', None)
+# the pages in the order the front page has them
+s = once(s, '<a href="../emu/">Emulator</a><a href="../install/">Install</a>', '<a href="../install/">Install</a><a href="../emu/">Emulator</a>')
 # the way in: the chapters, before the first one
 heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', s); assert heads[0][0] == "install", heads
 s = once(s, '<h2 id="install">', '<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2><ol>' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads) + '</ol></nav>\n<h2 id="install">')
