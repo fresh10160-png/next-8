@@ -14,7 +14,7 @@
   four poles, an amplifier, two envelopes, an LFO. A drum is a one-shot, or two that sound together.
 - Tables are read by a four-point cubic: 8 to 13 dB cleaner than a straight line, which left overtones that do not belong at -45 dB.
 - The loops of the voices and of the effects run from RAM, unrolled by four.
-- Emulated at 240 MHz with the chip's own timing: no buffer missed, up to 82 % busy on the fullest patterns. Not run on a real FM-1.
+- Emulated at 240 MHz with the chip's own timing: no buffer missed, up to 82 % busy on the fullest patterns. Version 0.2.0 has not been run on a real FM-1 yet.
 
 ## The drums
 

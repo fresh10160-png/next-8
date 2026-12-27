@@ -30,7 +30,7 @@ The FM-1 makes the sound and plays on its own; the phone is the whole front pane
 It is a big firmware: it takes the place of the one on the FM-1 and of the patterns and sounds that one keeps there. Save those first.
 Going back is installing the other firmware again.
 
-[Manual](app/docs/MANUAL.md)
+[Manual](app/docs/MANUAL.md) · [All of the playground](https://ungiftedkids.github.io/)
 
 ## Build
 

@@ -6,7 +6,7 @@
 import hashlib, json, re, shutil, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent
-TESTED = "In a simulator, on an emulation of the FM-1's chip, and the app against the same firmware. Nothing of it has been confirmed on a real FM-1 yet."
+TESTED = "In a simulator, on an emulation of the FM-1's chip, and the app against the same firmware. Version {{VERSION}} has not been confirmed on a real FM-1 yet."
 MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9v20H2z" fill="currentColor"/><path d="M14.25 3.25h6.5v17.5h-6.5z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>'
 version, apk, demo, film, out = sys.argv[1], *map(Path, sys.argv[2:6])
 read = lambda n: (HERE / n).read_text(encoding="utf-8")
@@ -33,13 +33,16 @@ en = once(en, 'close other apps and browser tabs that use MIDI (another firmware
 script = head + en
 body = fill(read("install.html"))
 for i in set(re.findall(r'\$\("([\w-]+)"\)', script)): assert f'id="{i}"' in body, f"installer: no #{i}"
-p.write_text('<!doctype html>\n<!-- SPDX-License-Identifier: MPL-2.0. The script: Copyright (C) 2026 Charles Vestal, Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments (fm1-base, web/installer.html) -->\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Install NEXT-8</title>\n<meta name="theme-color" content="#c1c5c8">\n<style>\n'
+p.write_text('<!doctype html>\n<!-- SPDX-License-Identifier: MPL-2.0. The script: Copyright (C) 2026 Charles Vestal, Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments (fm1-base, web/installer.html) -->\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Install NEXT-8</title>\n<meta name="description" content="Put NEXT-8 on an M-VAVE FM-1 from Chrome or Edge, and its app on an Android phone.">\n<meta name="theme-color" content="#c1c5c8">\n<style>\n'
              + theme("../") + read("install.css") + "</style>\n</head>\n" + body + script + "\n<script>\n" + read("panel.js") + read("install.js") + "</script>\n</body>\n</html>\n", encoding="utf-8")
 # the manual, in the same colours
 p = out / "manual/index.html"; s = p.read_text(encoding="utf-8")
 s = re.sub(r"--paper: #\w+; --sheet: #\w+; --rule: #\w+; --ink: #\w+; --muted: #\w+;", "--paper: #eceeef; --sheet: #dcdfe1; --rule: #b2b6b9; --ink: #17191b; --muted: #4a4f53;", s)
 s = re.sub(r"--hot: #\w+; --hot-t: #\w+; --cool: #\w+; --cool-t: #\w+;", "--hot: #e0301f; --hot-t: #f7d3ce; --cool: #17191b; --cool-t: #d2d5d8;", s); s = re.sub(r"--hot-ink: #\w+;", "--hot-ink: #a3170b;", s)
 s = once(s, "</style>", 'figure.shot { flex-basis: 100%; } figure.shot img { width: 100%; image-rendering: auto; border-radius: 8px; box-shadow: none; } figure.shot img[src$="fm1.png"] { width: 280px; image-rendering: pixelated; } figcaption { max-width: none; } td:first-child { font-weight: 700; padding-right: 1.2rem; }\n</style>', None)
+# the way in: the chapters, before the first one
+heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', s); assert heads[0][0] == "install", heads
+s = once(s, '<h2 id="install">', '<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2><ol>' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads) + '</ol></nav>\n<h2 id="install">')
 p.write_text(s, encoding="utf-8")
 # the emulator, in the same colours, whatever the browser's theme, with a way home
 p = out / "emu/index.html"; s = p.read_text(encoding="utf-8")
