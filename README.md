@@ -1,10 +1,11 @@
 # NEXT-8
 
-> **Version 0.1.2 is a test version.** It runs in a simulator and on an emulated FM-1. Nobody has tried it on a real one yet.
+> **Version 0.2.0 is a test version.** It runs in a simulator and on an emulated FM-1. Nobody has tried it on a real one yet.
+> New in 0.2.0: all drums made anew, sampled instruments worked out here, a limiter and a soft curve over the whole mix, 25 new patterns in place of the 16, and a tune to make yourself, Rooftop. The app: how hard a note is struck, PLAY beside the notes, and drums and sounds by their right names. Your own patterns and songs stay. Where a song of yours plays a factory pattern, it plays the one that has that number now.
 > It takes the place of the firmware on your FM-1 and of what that one has saved there, so back that up first.
 > Please report what goes wrong in the [issues](https://github.com/fresh10160-png/next-8/issues).
 
-![NEXT-8: the front on a phone, the FM-1's screen beside it](docs/img/cover.jpg)
+[![NEXT-8: the front, close. Watch: one bar from nothing, under three minutes](site/img/film-play.jpg)](https://fresh10160-png.github.io/next-8/#watch)
 
 A mid-nineties groovebox for the M-VAVE FM-1 and an Android phone, played as one instrument. Third in the HALFBOX series, after
 [APM-5](https://github.com/fresh10160-png/apm5) and [TRIODE](https://github.com/fresh10160-png/triode).
@@ -17,12 +18,12 @@ The FM-1 makes the sound and plays on its own; the phone is the whole front pane
 ## What it does
 
 - A rhythm part and seven more, 36 voices, 75 tones in seven kinds, twelve rhythm sets, two effects.
-- Patterns of 1 to 32 measures: 19 to start with, 21 places of your own on the FM-1, as many as you like on the phone.
+- Patterns of 1 to 32 measures: 25 and an empty one to start with, 21 places of your own on the FM-1, as many as you like on the phone.
 - Sixteen pads: notes, steps, patterns, or phrases that play along with the pattern (RPS), eight at once.
 - Play Quantize that never touches the notes: a grid, 71 grooves, shuffle. An arpeggiator with 34 styles.
 - Realtime Modify: LFO, cutoff, resonance, envelope; what you turn while recording is recorded.
 - A guide on the phone: eight things to try, one touch at a time; what every key does; what the FM-1's own keys are.
-- On the phone also: the notes to draw in, patterns as files, the FM-1's sound over the cable and as a WAV, the installer.
+- On the phone also: the notes to tap in, soft or hard, while it plays; patterns as files, the FM-1's sound over the cable and as a WAV, the installer.
 
 ## Before you install it
 
@@ -35,7 +36,7 @@ Going back is installing the other firmware again.
 
     git clone --recursive https://github.com/fresh10160-png/next-8
     base/tools/setup_toolchain.sh          # JieLi's compiler and SDK
-    ./build.sh --release 0.1.2             # app/build/next-8-0.1.2.fwsc
+    ./build.sh --release 0.2.0             # app/build/next-8-0.2.0.fwsc
     cd android && gradle :app:assembleDebug
 
 `tests/run_tests.sh` tests the sequencer and the firmware on this computer; in `android/`, `gradle :app:testDebugUnitTest` tests the app

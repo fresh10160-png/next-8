@@ -3,7 +3,7 @@
 NEXT-8 makes one groovebox of an FM-1 and an Android phone. The FM-1 makes the sound and plays on its own; the phone is the whole
 front. It follows Roland's MC-303 of 1996 in what it has and how it is worked.
 
-![The front on the phone](img/phone.png "The front on the phone")
+![The front on the phone](img/panel.webp "The front on the phone")
 
 ## Start
 
@@ -18,7 +18,8 @@ WHAT DOES THIS DO?, in the same list, names every key and knob you tap. Nothing 
 A pattern has eight parts: R, the drums, and 1 to 7. It is 1 to 32 measures long and holds 768 notes and knob movements.
 
 - **PTN SET**: the pads are sixteen patterns. The one you tap comes when this one has played its last measure.
-- **VALUE** goes through all of them: A01 to A16 to start with, U01 to U21 your own.
+- **VALUE** goes through all of them: A01 to A26 to start with, U01 to U21 your own. A26, Init, is empty: a place to begin from.
+- **PLAY MODE** goes from patterns to songs, patterns one after another. Song 1 is Rooftop, if you had not changed that one.
 - **PART MUTE**: the eight keys take parts out and in. **RHYTHM MUTE**: they do the same with the kinds of drums written under them.
 - **ENTER** asks where to write the pattern, ENTER again writes it on the FM-1. On the phone: tap the display, then KEEP.
 
@@ -34,10 +35,19 @@ labels say: glide, level, panpot, release. The red numbers 1 to 4 are the FM-1's
 - **As it plays**: press REC, play the pads. It goes round and keeps what you play, and what you turn. REC again ends it.
 - **In steps**: with nothing playing press REC twice. For drums each pad is a sixteenth; hold SHIFT and tap a pad to choose the drum.
   For a part each pad you play goes one step on; FWD is a rest, BWD makes the last note longer.
-- **In the note view**: tap the display, then NOTES. A tap adds a note or takes it away, a slide makes it longer. LONGER doubles the
-  pattern and copies what is there.
+- **In the note view**: tap the display, then NOTES. A tap adds a note or takes it away, a slide makes it longer. VELOCITY says how hard
+  the next ones are struck. PLAY is at the top. LONGER doubles the pattern and copies what is there.
+
+![The note view: the chords of Rooftop](img/notes.webp "The note view: the chords of Rooftop")
 
 **Play Quantize** pulls the timing to a grid, one of 71 grooves or a shuffle, as far as TIMING says. Your notes are not changed.
+
+### One bar, from an empty pattern
+
+The [film](https://fresh10160-png.github.io/next-8/#watch) makes one bar of Rooftop from nothing, and the recipe stands at its end. Start from Init, A26: its levels, places and
+effects are set so that what you tap in sits together at once. The whole tune is patterns A01 to A06, and Song 1 plays them in order.
+
+![Song 1, Rooftop](img/song.webp "Song 1, Rooftop")
 
 ## Phrases, arpeggio, effects
 

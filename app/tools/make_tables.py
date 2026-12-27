@@ -17,6 +17,7 @@ package hr.juso.next8
 object Tables {{
     val TONES = arrayOf({q(n for _, n, _ in tones.T)})
     val TCAT = intArrayOf({", ".join(str(k) for k, _, _ in tones.T)})
+    val ORDER = intArrayOf({", ".join(map(str, tones.ORDER))})      // as they are shown, kind by kind
     val CATS = arrayOf({q(tones.CAT)})
     val KITS = arrayOf({q(n for n, _ in kits.K)})
     val PAGES = arrayOf({q(arr("PG_NM"))})

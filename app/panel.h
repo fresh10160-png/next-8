@@ -202,7 +202,8 @@ static void cmd_do(void)
 static void tone_step(int32_t e)
 {
     uint8_t *q = P.part[pn.part];
-    int32_t n = clamp((int32_t)(q[PT_TONE] | (uint32_t)q[PT_TONEH] << 7) + e, 0, (int32_t)(pn.part ? vc_ntones() : vc_nkits()) - 1);
+    int32_t n = (int32_t)(q[PT_TONE] | (uint32_t)q[PT_TONEH] << 7);
+    n = clamp((pn.part ? (int32_t)vc_place((uint32_t)n) : n) + e, 0, (int32_t)(pn.part ? vc_ntones() : vc_nkits()) - 1); if (pn.part) n = (int32_t)vc_placed((uint32_t)n);
     sq_knob(pn.part, PT_TONEH, (uint32_t)n >> 7); sq_knob(pn.part, PT_TONE, (uint32_t)n & 127u);
     tell(pn.part ? vc_tone((uint32_t)n, 0) : vc_kit((uint32_t)n), "");
 }
@@ -429,7 +430,7 @@ static void pn_text(void)                                        /* the two halv
     case SL_TEMPO: three(P.bpm10 / 10, cur3); nxt3[0] = '-'; nxt3[1] = ' '; nxt3[2] = (char)('0' + P.bpm10 % 10u); nxt3[3] = 0; break;
     case SL_PSET: cur3[0] = 'S'; two(pn.pset + 1u, cur3 + 1); pat3(ui.pat, nxt3); break;
     case SL_RSET: cur3[0] = 'r'; two(pn.rset + 1u, cur3 + 1); nxt3[0] = 'n'; nxt3[1] = '-'; nxt3[2] = (char)('0' + (uint32_t)__builtin_popcount(sq_rps_on())); nxt3[3] = 0; break;
-    case SL_TONE: (void)vc_tone(n, &c); cur3[0] = pn.part ? 't' : 'd'; two(c + 1u, cur3 + 1); three((int32_t)n + 1, nxt3); break;
+    case SL_TONE: (void)vc_tone(n, &c); cur3[0] = pn.part ? 't' : 'd'; two(c + 1u, cur3 + 1); three((int32_t)(pn.part ? vc_place(n) : n) + 1, nxt3); break;
     default: if (pn.song) { cur3[0] = 'S'; two(pn.song, cur3 + 1); three(pn.songat + 1, nxt3); } else { pat3(ui.pat, cur3); pat3(ui.want == ui.pat && ui.pat + 1 < (int32_t)NPAT && !sq_playing() ? ui.pat : ui.want, nxt3); } break;
     }
 }

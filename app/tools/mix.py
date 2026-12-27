@@ -16,7 +16,7 @@ def play(p, bars=None, mute=0, boost=.29):
     pat = (C.c_uint8 * 4096).in_dll(L, "sq_pat")
     for i in range(8):
         for k in range(n8.NPT): L.sq_knob(i, k, pat[40 + i * n8.NPT + k])
-    L.vc_fx(C.c_void_p(C.addressof(pat) + 20), round(p.bpm * 10)); C.c_uint8.in_dll(L, "sq_mute").value = mute; L.sq_play(1)
+    L.vc_fx(C.c_void_p(C.addressof(pat) + 20), round(p.bpm * 10)); L.vc_loud(p.loud); C.c_uint8.in_dll(L, "sq_mute").value = mute; L.sq_play(1)
     return n8.song(L, (bars or p.meas) * 240 / p.bpm + .02)
 def bands(x):
     S = np.abs(np.fft.rfft(x, axis=0)) ** 2; f = np.fft.rfftfreq(len(x), 1 / n8.SR); b = np.array([S[(f >= a) & (f < c)].sum() for a, c in zip(EDGE, EDGE[1:])]); return np.round(10 * np.log10(b / b.max() + 1e-12)).astype(int)

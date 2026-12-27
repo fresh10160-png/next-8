@@ -100,6 +100,8 @@ PLAT_RAM_CODE static void pull(vo_t *s, float *o, uint32_t n)          /* the ne
 /* ---------------------------------------------------------------- channels --- */
 uint32_t vc_ntones(void) { return NTONE; }
 uint32_t vc_nkits(void) { return NKIT; }
+uint32_t vc_placed(uint32_t at) { return TN_ORDER[at < NTONE ? at : NTONE - 1u]; }
+uint32_t vc_place(uint32_t n) { uint32_t i = 0; while (i < NTONE - 1u && TN_ORDER[i] != n) i++; return i; }
 const char *vc_tone(uint32_t n, uint32_t *cat) { if (n >= NTONE) n = 0; if (cat) *cat = TN_CAT[n]; return TN_NAME[n]; }
 const char *vc_kit(uint32_t n) { return KIT_NAME[n < NKIT ? n : 0]; }
 static void rates(float *g, float a, float d, float r) { const float T = (float)CT / SR; g[0] = T / (a + 0.0015f); g[1] = 1.0f - fm_exp2f(-6.6f * T / (d + 0.004f)); g[2] = 1.0f - fm_exp2f(-6.6f * T / (r + 0.006f)); }

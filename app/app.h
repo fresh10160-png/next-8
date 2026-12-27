@@ -6,7 +6,7 @@
 #include "plat.h"
 #define APP_NAME "NEXT-8"
 #ifndef APP_VERSION
-#define APP_VERSION "0.1.2"
+#define APP_VERSION "0.2.0"
 #endif
 #define APP_SPLASH
 #define APP_BLOCK 128u

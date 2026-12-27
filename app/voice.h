@@ -22,6 +22,8 @@ void vc_boost(float g);                                      /* LOW BOOST: how m
 extern uint8_t vc_dry;                   /* 1: without the soft curve on the way out (dsp/warm.h) */
 uint32_t vc_ntones(void);
 const char *vc_tone(uint32_t n, uint32_t *cat);
+uint32_t vc_place(uint32_t n);                               /* where a tone stands among its kind, as they are shown; and which one stands there */
+uint32_t vc_placed(uint32_t at);
 uint32_t vc_nkits(void);
 const char *vc_kit(uint32_t n);
 extern int (*n8_cpu2_run)(void (*)(uint32_t), uint32_t);         /* the second core, where there is one */

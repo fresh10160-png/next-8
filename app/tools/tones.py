@@ -94,12 +94,16 @@ t(6, "ALARM", w0=P25, w1=P25, s1=.5, l0=.6, l1=.5, cut=8.2, ad=1., as_=1., ar=.0
 t(6, "WIND", w0=NOI, w1=AIR, s1=-12, l0=1., l1=.35, cut=5.8, res=.62, aa=.9, ad=2., as_=1., ar=1.6, vamp=.2, key=.6, lrate=.19, lcut=1.1)
 t(6, "RISER", w0=STR, w1=NOI, l0=.7, l1=.3, p0=-.3, p1=.3, cut=4.4, res=.45, fenv=5., fa=3.6, fd=2., fs=1., aa=.6, ad=1., as_=1., ar=.5, vamp=.2)
 t(6, "DUST", w0=DST, l0=1., cut=9.6, ad=1., as_=1., ar=.3, vamp=.2)
+# a tone's number is in the patterns people have made: it never changes. One that came later stands last (0.2.0: these six), and is shown among its kind: ORDER
+LATER = ["UPRIGHT", "BIG HIT", "STRINGS", "PIANO", "WIRE", "DUST"]
+SHOWN = [n for _, n, _ in T]; T.sort(key=lambda t: LATER.index(t[1]) + 1 if t[1] in LATER else 0); ORDER = [[n for _, n, _ in T].index(n) for n in SHOWN]
 f = D / "levels.json"; LV = json.load(open(f)) if f.exists() else {}
 if __name__ == "__main__":
     def c(v): i = round(v * 1000); assert -32768 <= i < 32768, v; return str(i)
     assert len({n for _, n, _ in T}) == len(T) and all(len(n) <= 12 for _, n, _ in T)
     o = ["/* SPDX-License-Identifier: MPL-2.0 */", "/* made by tools/tones.py: a tone_t's fields, in thousandths */", f"#define NTONE {len(T)}u",
          "static const char *const TN_NAME[NTONE] = {" + ", ".join(f'"{n}"' for _, n, _ in T) + "};", "static const uint8_t TN_CAT[NTONE] = {" + ", ".join(str(k) for k, _, _ in T) + "};",
+         "static const uint8_t TN_ORDER[NTONE] = {" + ", ".join(map(str, ORDER)) + "};      /* as they are shown, kind by kind */",
          f"static const int16_t TN[NTONE][{len(FL)}] = {{"] + ["    {" + ", ".join(c(LV.get(n, .5) if x == "lev" else d[x] / 100 if x == "lpit" else d[x]) for x in FL) + "}," for _, n, d in T] + ["};"]
     DEF = ["HOUSE BASS", "HOUSE STAB", "STRING PAD", "TRANCE LEAD", "HOUSE PIANO", "ACID SAW", "BELL"]      # an empty pattern's parts 1..7
     (D.parent / "tones0.h").write_text("/* SPDX-License-Identifier: MPL-2.0 */\n/* made by tools/tones.py: the tones of an empty pattern */\nstatic const uint8_t TONE0[8] = {0, " + ", ".join(str([n for _, n, _ in T].index(x)) for x in DEF) + "};\n")
