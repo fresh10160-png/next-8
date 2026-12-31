@@ -16,7 +16,7 @@ def once(s, a, b, n=1):
 subprocess.run([sys.executable, str(ROOT / "base/tools/make_site.py"), str(ROOT / "app"), str(ROOT / f"app/build/next-8-{version}.fwsc"), version, str(out)], check=True)
 shutil.rmtree(out / "emu/o2", ignore_errors=True)
 (out / "app").mkdir(); name = apk.name; shutil.copy(apk, out / "app" / name); shutil.copy(demo, out / "app/demo.mp3"); shutil.copy(film, out / "app/next-8.mp4"); shutil.copytree(HERE / "img", out / "img")
-val = {"TESTED": TESTED, "VERSION": version, "PKG": f"next-8-{version}.fwsc", "APK": name, "APKSIZE": str(round(apk.stat().st_size / 1024)), "APKSHA": hashlib.sha256(apk.read_bytes()).hexdigest(), "REPO": "https://github.com/fresh10160-png/next-8", "SITE": "https://fresh10160-png.github.io/next-8/", "DEMO": json.dumps(json.loads(read("demo.json"))), "MARK": MARK}
+val = {"TESTED": TESTED, "VERSION": version, "PKG": f"next-8-{version}.fwsc", "APK": name, "APKMB": f"{apk.stat().st_size / 1048576:.1f}", "APKSIZE": str(round(apk.stat().st_size / 1024)), "APKSHA": hashlib.sha256(apk.read_bytes()).hexdigest(), "REPO": "https://github.com/fresh10160-png/next-8", "SITE": "https://fresh10160-png.github.io/next-8/", "DEMO": json.dumps(json.loads(read("demo.json"))), "MARK": MARK}
 def fill(s):
     for k, v in val.items(): s = s.replace("{{" + k + "}}", v)
     assert "{{" not in s, re.findall(r"\{\{\w+\}\}", s)
@@ -28,7 +28,7 @@ p = out / "install/index.html"; s = p.read_text(encoding="utf-8")
 script = s[s.index('<script type="module">'):s.index("</script>", s.index('<script type="module">')) + 9]
 en = script.index("  en: {"); head, en = script[:en], script[en:]
 en = once(en, 'confirmbak: "Installing can lose what NEXT-8 has saved."', 'confirmbak: "Installing can lose sounds and patterns saved on the FM-1, by NEXT-8 or by the firmware on it now. That firmware\'s own page may offer a backup."')
-en = once(en, 'reboot: "Restarting", done: "Done"', 'reboot: "Restarting", done: "Done. NEXT-8 is on the FM-1. Now step 2, the app."')
+en = once(en, 'reboot: "Restarting", done: "Done"', 'reboot: "Restarting", done: "Done. NEXT-8 is on the FM-1. That is one half. The other is the app on your phone."')
 en = once(en, 'close other apps and browser tabs that use MIDI (another firmware\'s installer or editor)', 'close the NEXT-8 app and any other app or browser tab that uses MIDI')
 script = head + en
 body = fill(read("install.html"))

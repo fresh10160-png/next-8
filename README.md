@@ -1,5 +1,7 @@
 # NEXT-8
 
+**It comes in two halves. [1. The firmware, for the FM-1](https://fresh10160-png.github.io/next-8/install/) · [2. The app, for the Android phone](https://github.com/fresh10160-png/next-8/releases/download/v0.2.0/NEXT-8-0.2.0.apk)**
+
 > **Version 0.2.0 is a test version.** It runs in a simulator and on an emulated FM-1. Nobody has tried it on a real one yet.
 > New in 0.2.0: all drums made anew, sampled instruments worked out here, a limiter and a soft curve over the whole mix, 25 new patterns in place of the 16, and a tune to make yourself, Rooftop. The app: how hard a note is struck, PLAY beside the notes, and drums and sounds by their right names. Your own patterns and songs stay. Where a song of yours plays a factory pattern, it plays the one that has that number now.
 > It takes the place of the firmware on your FM-1 and of what that one has saved there, so back that up first.
